@@ -6,7 +6,7 @@ import time
 import uuid
 from dataclasses import dataclass
 
-from sqlalchemy import and_, or_, select, update
+from sqlalchemy import and_, func, or_, select, text, update
 from sqlalchemy.exc import IntegrityError
 
 from .catalog import DEFAULT_APPLICATION
@@ -33,6 +33,12 @@ class NotFound(Exception):
 
 class LostLease(Exception):
     pass
+
+
+class AdmissionRejected(Exception):
+    def __init__(self, reason, retry_after):
+        super().__init__(reason)
+        self.retry_after = retry_after
 
 
 @dataclass(frozen=True)
@@ -90,6 +96,37 @@ class Repository:
                 return self._existing(db, old, digest, legacy_digest, scoped_digest)
         try:
             with self.sessions.begin() as db:
+                # Serialize count-and-insert across API processes. Exact retries
+                # are rechecked under the same lock before consuming capacity.
+                if db.bind.dialect.name == "postgresql":
+                    db.execute(text("SET LOCAL lock_timeout = '2s'"))
+                    db.execute(text("SET LOCAL statement_timeout = '5s'"))
+                    db.execute(
+                        text("SELECT pg_advisory_xact_lock(hashtext(current_schema()), 8304)")
+                    )
+                elif db.bind.dialect.name == "sqlite":
+                    db.execute(text("BEGIN IMMEDIATE"))
+                old = db.scalar(select(Incident).where(Incident.idempotency_key == key))
+                if old:
+                    return self._existing(db, old, digest, legacy_digest, scoped_digest)
+                now = time.time()
+                pending = db.scalar(
+                    select(func.count())
+                    .select_from(Job)
+                    .where(Job.status.in_(["queued", "running"]))
+                )
+                if pending >= self.settings.admission_max_pending:
+                    raise AdmissionRejected("Investigation backlog is full. Retry later.", 30)
+                recent, oldest = db.execute(
+                    select(func.count(), func.min(Incident.created_at)).where(
+                        Incident.created_at > now - 60
+                    )
+                ).one()
+                if recent >= self.settings.admission_per_minute:
+                    raise AdmissionRejected(
+                        "New-investigation submission rate exceeded.",
+                        max(1, min(60, int(oldest + 60 - now) + 1)),
+                    )
                 scoped_request = request
                 if request.snapshot_id:
                     snapshot = SnapshotStore.resolve(db, request)
@@ -232,9 +269,11 @@ class Repository:
                 for r in rows
             ]
 
-    def claim(self, now=None):
+    def claim(self, now=None, *, investigation_id=None):
         now = time.time() if now is None else now
         eligible = or_(Job.status == "queued", and_(Job.status == "running", Job.lease_until < now))
+        if investigation_id is not None:
+            eligible = and_(eligible, Job.investigation_id == investigation_id)
         with self.sessions.begin() as db:
             job = db.scalar(
                 select(Job)

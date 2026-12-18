@@ -1,4 +1,5 @@
 import hmac
+import json
 import os
 from contextlib import asynccontextmanager
 from threading import BoundedSemaphore
@@ -10,7 +11,7 @@ from pydantic import ValidationError
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.concurrency import run_in_threadpool
-from starlette.responses import RedirectResponse, StreamingResponse
+from starlette.responses import JSONResponse, RedirectResponse, StreamingResponse
 
 from . import __version__
 from .alerts import AlertDelivery, AlertmanagerDelivery
@@ -18,13 +19,16 @@ from .artifacts import configured_artifacts
 from .catalog import DEFAULT_APPLICATION, ApplicationConfiguration, Identifier
 from .config import Settings
 from .db import make_engine, sessions_for
+from .exports import ExportOptions, ReviewedExport, preview, reviewed_bytes
 from .knowledge.diagnostics import cache_status
 from .knowledge.store import KnowledgeConflict, KnowledgeUnavailable, SearchRequest
 from .knowledge.tool import configured_store
 from .knowledge.uploads import KnowledgeUpload, publish_upload
+from .operations import operations_snapshot
 from .progress import event_stream
 from .registry import Registry
-from .repository import Conflict, NotFound, Repository
+from .repository import AdmissionRejected, Conflict, NotFound, Repository
+from .request_limits import RequestBodyLimit
 from .schemas import IncidentCreate
 from .snapshots import SnapshotCreate, SnapshotStore
 
@@ -61,6 +65,28 @@ def create_app(settings=None, engine=None, knowledge=None, artifacts=None):
     app.state.settings = settings
     app.state.knowledge = knowledge
     app.state.artifacts = artifacts
+    app.add_middleware(RequestBodyLimit)
+
+    @app.get("/api/diagnostics/operations")
+    def operations(response: Response):
+        response.headers["Cache-Control"] = "no-store"
+        return operations_snapshot(repo)
+
+    @app.exception_handler(AdmissionRejected)
+    async def rejected_admission(request, exc):
+        return JSONResponse(
+            {"detail": str(exc)},
+            status_code=429,
+            headers={"Retry-After": str(exc.retry_after), "Cache-Control": "no-store"},
+        )
+
+    @app.exception_handler(SQLAlchemyError)
+    async def database_unavailable(request, exc):
+        return JSONResponse(
+            {"detail": "Database operation unavailable; retry later."},
+            status_code=503,
+            headers={"Retry-After": "2", "Cache-Control": "no-store"},
+        )
 
     def artifact_manager():
         if app.state.artifacts is None:
@@ -68,6 +94,58 @@ def create_app(settings=None, engine=None, knowledge=None, artifacts=None):
                 503, "Server-side archive is not configured; JSON export remains available"
             )
         return app.state.artifacts
+
+    @app.post("/api/investigations/{iid}/sharing-preview")
+    def sharing_preview(iid: str, options: ExportOptions):
+        try:
+            return Response(
+                content=json.dumps(
+                    {
+                        **preview(repo.investigation(iid), options),
+                        "archive_available": app.state.artifacts is not None,
+                    }
+                ),
+                media_type="application/json",
+                headers={"Cache-Control": "no-store"},
+            )
+        except NotFound as exc:
+            raise HTTPException(404, str(exc)) from None
+        except Conflict as exc:
+            raise HTTPException(409, str(exc)) from None
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from None
+
+    @app.post("/api/investigations/{iid}/sharing-download")
+    def sharing_download(iid: str, review: ReviewedExport):
+        try:
+            payload = reviewed_bytes(repo.investigation(iid), review)
+        except NotFound as exc:
+            raise HTTPException(404, str(exc)) from None
+        except Conflict as exc:
+            raise HTTPException(409, str(exc)) from None
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from None
+        return Response(
+            payload,
+            media_type="application/json",
+            headers={
+                "Cache-Control": "no-store",
+                "Content-Disposition": f'attachment; filename="investigation-{iid}-sanitized.json"',
+            },
+        )
+
+    @app.post("/api/investigations/{iid}/sharing-archive", status_code=202)
+    def sharing_archive(iid: str, review: ReviewedExport):
+        try:
+            return artifact_manager().create(iid, review=review)
+        except NotFound as exc:
+            raise HTTPException(404, str(exc)) from None
+        except Conflict as exc:
+            raise HTTPException(409, str(exc)) from None
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from None
+        except OSError:
+            raise HTTPException(503, "Artifact spool is unavailable") from None
 
     @app.get("/api/investigations/{iid}/artifacts")
     def list_artifacts(iid: str):
@@ -351,6 +429,17 @@ def create_app(settings=None, engine=None, knowledge=None, artifacts=None):
             except Conflict:
                 results.append({"index": index, "status": "conflict"})
                 status_code = 409
+            except AdmissionRejected as exc:
+                results.append(
+                    {
+                        "index": index,
+                        "status": "rate_limited",
+                        "reason": str(exc),
+                        "retry_after": exc.retry_after,
+                    }
+                )
+                status_code = 429
+                response.headers["Retry-After"] = str(exc.retry_after)
             except ValueError:
                 results.append(
                     {"index": index, "status": "rejected", "reason": "invalid_registered_scope"}
@@ -358,6 +447,8 @@ def create_app(settings=None, engine=None, knowledge=None, artifacts=None):
                 if status_code != 409:
                     status_code = 422
         # Each entry commits independently. Exact batch retries reuse admitted jobs.
+        if any(item["status"] == "rate_limited" for item in results):
+            status_code = 429
         response.status_code = status_code
         return {"items": results, "atomicity": "per_alert"}
 

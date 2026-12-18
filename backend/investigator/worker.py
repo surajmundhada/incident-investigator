@@ -1,15 +1,17 @@
-"""First slice: evidence collection, not a simulated AI diagnosis."""
+"""Leased evidence reports by default; agent orchestration is explicit experimental mode."""
 
 import argparse
 import logging
+import os
+import re
 import time
-from contextlib import nullcontext
 
 from .agent.lease import keep_lease
 from .agent.provider import configured_provider
 from .config import Settings
 from .db import make_engine, sessions_for
 from .knowledge.tool import RunbookTool, configured_store
+from .operations import runtime_pulse
 from .repository import LostLease, Repository
 from .snapshots import EvidenceTools
 from .tools import LogTool
@@ -77,13 +79,28 @@ def collect_report(evidence, knowledge=None):
     return report
 
 
-def run_once(repo, tool, runbooks=None, provider=None, limits=None):
-    claim = repo.claim()
+def run_once(
+    repo,
+    tool,
+    runbooks=None,
+    provider=None,
+    limits=None,
+    *,
+    investigation_id=None,
+    workflow="evidence_report",
+):
+    if workflow not in {"evidence_report", "experimental_agent"}:
+        raise ValueError("Unknown investigation workflow")
+    claim = (
+        repo.claim(investigation_id=investigation_id)
+        if investigation_id is not None
+        else repo.claim()
+    )
     if claim is None:
         return False
     try:
-        with keep_lease(repo, claim) if provider is not None else nullcontext():
-            _process(repo, tool, runbooks, provider, limits, claim)
+        with keep_lease(repo, claim):
+            _process(repo, tool, runbooks, provider, limits, claim, workflow)
     except LostLease:
         logger.warning("Job ownership changed; stale worker stopped")
     except Exception:
@@ -95,7 +112,8 @@ def run_once(repo, tool, runbooks=None, provider=None, limits=None):
     return True
 
 
-def _process(repo, tool, runbooks, provider, limits, claim):
+def _process(repo, tool, runbooks, provider, limits, claim, workflow):
+    started_at = time.time()
     incident = repo.investigation(claim.investigation_id)["incident"]
     # Persisted observations survive a crash between collection and final report creation.
     evidence = repo.evidence_for(claim.investigation_id, "logs.v1")
@@ -107,7 +125,15 @@ def _process(repo, tool, runbooks, provider, limits, claim):
     if knowledge is None and runbooks is not None:
         incident = repo.investigation(claim.investigation_id)["incident"]
         knowledge = repo.record_evidence(claim, "runbooks.v1", runbooks.collect(incident, evidence))
-    if provider is None:
+    if workflow == "evidence_report":
+        from .agent.tools import Toolset
+        from .reporting import EvidenceReporter
+
+        initial = [evidence] + ([knowledge] if knowledge is not None else [])
+        report = EvidenceReporter(repo, Toolset(tool), provider, limits).run(
+            claim, incident, initial, started_at=started_at
+        )
+    elif provider is None:
         report = collect_report(evidence, knowledge)
     else:
         from .agent.tools import Toolset
@@ -130,10 +156,19 @@ def _process(repo, tool, runbooks, provider, limits, claim):
     repo.finish(claim, report)
 
 
+def selected_investigation_id(value):
+    if not re.fullmatch(r"[a-f0-9]{32}", value):
+        raise argparse.ArgumentTypeError("Expected a 32-character lowercase investigation ID")
+    return value
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--once", action="store_true")
+    parser.add_argument("--investigation-id", type=selected_investigation_id)
     args = parser.parse_args()
+    if args.investigation_id is not None and not args.once:
+        parser.error("Selected investigation requires --once; queue draining is forbidden")
     settings = Settings.from_env()
     engine = make_engine(settings)
     repo = Repository(sessions_for(engine), settings)
@@ -142,15 +177,31 @@ def main():
     )
     store = configured_store(engine)
     runbooks = RunbookTool(store) if store is not None else None
-    provider = configured_provider()
+    workflow = os.environ.get("INVESTIGATION_WORKFLOW", "evidence_report")
+    if workflow not in {"evidence_report", "experimental_agent"}:
+        raise ValueError("Unknown investigation workflow")
+    if workflow == "experimental_agent":
+        provider = configured_provider()
+    else:
+        from .report_provider import configured_report_provider
+
+        provider = configured_report_provider()
     logging.basicConfig(level=logging.INFO)
     try:
-        while True:
-            worked = run_once(repo, tool, runbooks, provider)
-            if args.once:
-                break
-            if not worked:
-                time.sleep(0.5)
+        with runtime_pulse(repo.sessions, "worker"):
+            while True:
+                worked = run_once(
+                    repo,
+                    tool,
+                    runbooks,
+                    provider,
+                    workflow=workflow,
+                    investigation_id=args.investigation_id,
+                )
+                if args.once:
+                    break
+                if not worked:
+                    time.sleep(0.5)
     except KeyboardInterrupt:
         pass
     finally:

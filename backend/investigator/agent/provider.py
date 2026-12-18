@@ -15,10 +15,10 @@ from .security import application_context, redact
 
 
 class ModelFailure(Exception):
-    def __init__(self, code, usage=None, status_code=None):
+    def __init__(self, code, usage=None, status_code=None, provider_code=None):
         super().__init__(code)
         self.code, self.usage = code, usage
-        self.status_code = status_code
+        self.status_code, self.provider_code = status_code, provider_code
 
 
 @dataclass(frozen=True)
@@ -176,8 +176,16 @@ def configured_provider():
     mode = os.environ.get("AGENT_MODE", "disabled")
     if mode == "disabled":
         return None
+    if mode == "groq":
+        from .groq import GroqProvider
+
+        return GroqProvider(
+            model=os.environ.get("GROQ_MODEL", ""),
+            api_key=os.environ.get("GROQ_API_KEY", ""),
+            free_tier_confirmed=os.environ.get("GROQ_FREE_TIER_CONFIRMED") == "1",
+        )
     if mode != "gemini":
-        raise ValueError("AGENT_MODE must be disabled or gemini; no implicit fallback")
+        raise ValueError("AGENT_MODE must be disabled, gemini or groq; no implicit fallback")
     return GeminiProvider(
         model=os.environ.get("GEMINI_MODEL", ""),
         api_key=os.environ.get("GEMINI_API_KEY", ""),

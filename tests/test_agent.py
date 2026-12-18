@@ -289,3 +289,245 @@ def test_cancellation_during_model_prevents_tool_execution(repo, payload):
         Investigator(repo, provider, tools).run(claim, incident, initial)
     assert provider.calls == 1
     assert len(repo.investigation(claim.investigation_id)["evidence"]) == 1
+
+
+def dependency_initial(repo, claim, service="payment", level="ERROR", status=503):
+    batch = log_batch()
+    batch["records"][0].update(dependency=service, level=level, status_code=status)
+    return [repo.record_evidence(claim, "dependent-initial", batch)]
+
+
+def test_policy_collects_failing_dependency_before_first_model(repo, payload):
+    claim, incident, _, tools = prepare(repo, payload)
+    initial = dependency_initial(repo, claim)
+
+    def inspect(context):
+        assert any(row.get("service") == "payment" for row in context["evidence"])
+        return finish(context)
+
+    report = Investigator(repo, ScriptedProvider([inspect]), tools).run(claim, incident, initial)
+    assert report["usage"]["model_calls"] == 1
+    assert report["usage"]["tool_calls_started"] == 2
+    assert report["evidence_completeness"]["automatic_services"] == ["payment"]
+    assert report["evidence_completeness"]["services"][0]["status"] == "collected"
+    assert repo.checkpoint(claim.investigation_id)["automatic_services"] == ["payment"]
+
+
+@pytest.mark.parametrize(
+    "availability,records,expected",
+    [("available", [], "empty"), ("unavailable", [], "unavailable")],
+)
+def test_policy_preserves_empty_and_unavailable_without_retry(
+    repo, payload, availability, records, expected
+):
+    claim, incident, _, _ = prepare(repo, payload)
+    initial = dependency_initial(repo, claim)
+    calls = []
+
+    def collect(scoped):
+        calls.append(scoped["service"])
+        return {**log_batch(scoped["service"]), "availability": availability, "records": records}
+
+    report = Investigator(
+        repo, ScriptedProvider([finish]), Toolset(SimpleNamespace(collect=collect))
+    ).run(claim, incident, initial)
+    assert calls == ["payment"]
+    assert report["evidence_completeness"]["services"][0]["status"] == expected
+    assert any(expected in item for item in report["missing_evidence"])
+
+
+@pytest.mark.parametrize("service,level,status", [("evil", "ERROR", 503), ("payment", "INFO", 200)])
+def test_policy_does_not_follow_unknown_or_healthy_edges(repo, payload, service, level, status):
+    claim, incident, _, tools = prepare(repo, payload)
+    initial = dependency_initial(repo, claim, service, level, status)
+    report = Investigator(repo, ScriptedProvider([finish]), tools).run(claim, incident, initial)
+    assert report["evidence_completeness"]["automatic_services"] == []
+    assert report["usage"]["tool_calls_started"] == 1
+
+
+def test_policy_tool_budget_explains_uncollected_dependency(repo, payload):
+    claim, incident, _, tools = prepare(repo, payload)
+    initial = dependency_initial(repo, claim)
+    report = Investigator(repo, ScriptedProvider([finish]), tools, Limits(tool_calls=1)).run(
+        claim, incident, initial
+    )
+    assert report["termination_reason"] == "report_completed"
+    assert report["evidence_completeness"]["services"][0]["status"] == "uncollected"
+    assert any("tool_call_budget" in item for item in report["limitations"])
+
+
+def test_valid_final_hypothesis_triggers_bounded_collection_and_reassessment(repo, payload):
+    claim, incident, _, tools = prepare(repo, payload)
+    initial = dependency_initial(repo, claim, level="INFO", status=200)
+
+    def hypothesis(context):
+        result = finish(context)
+        result["arguments"]["hypotheses"] = [
+            {
+                "explanation": "Failure location is uncertain.",
+                "service": "payment",
+                "supporting": result["arguments"]["observations"][0]["references"],
+            }
+        ]
+        return result
+
+    report = Investigator(repo, ScriptedProvider([hypothesis, finish]), tools).run(
+        claim, incident, initial
+    )
+    assert report["usage"]["model_calls"] == 2
+    assert report["evidence_completeness"]["automatic_services"] == ["payment"]
+    assert report["hypotheses"] == []
+    assert report["evidence_completeness"]["services"][0]["status"] == "collected"
+
+
+@pytest.mark.parametrize(
+    "limits,reason",
+    [
+        (Limits(model_calls=1), "model_call_budget"),
+        (Limits(reported_tokens=30), "reported_token_budget"),
+        (Limits(total_reserved_output_tokens=2048), "output_reservation_budget"),
+    ],
+)
+def test_final_call_does_not_expand_model_budget_for_collection(repo, payload, limits, reason):
+    claim, incident, _, tools = prepare(repo, payload)
+    initial = dependency_initial(repo, claim, level="INFO", status=200)
+
+    def hypothesis(context):
+        result = finish(context)
+        result["arguments"]["hypotheses"] = [
+            {
+                "explanation": "Failure location is uncertain.",
+                "service": "payment",
+                "supporting": result["arguments"]["observations"][0]["references"],
+            }
+        ]
+        return result
+
+    report = Investigator(repo, ScriptedProvider([hypothesis]), tools, limits).run(
+        claim, incident, initial
+    )
+    assert report["usage"]["model_calls"] == 1
+    assert report["evidence_completeness"]["automatic_services"] == []
+    assert any(reason in item for item in report["missing_evidence"])
+
+
+def test_policy_reuses_saved_read_after_interruption(repo, payload, monkeypatch):
+    claim, incident, _, tools = prepare(repo, payload)
+    initial = dependency_initial(repo, claim)
+    provider = ScriptedProvider([finish])
+    original = repo.record_evidence
+
+    def interrupt(claim, key, batch):
+        result = original(claim, key, batch)
+        if batch.get("service") == "payment":
+            raise RuntimeError("simulated interruption after saved read")
+        return result
+
+    monkeypatch.setattr(repo, "record_evidence", interrupt)
+    with pytest.raises(RuntimeError, match="simulated interruption"):
+        Investigator(repo, provider, tools).run(claim, incident, initial)
+    assert provider.calls == 0
+    monkeypatch.setattr(repo, "record_evidence", original)
+
+    def unexpected(scoped):
+        raise AssertionError("persisted read must be reused")
+
+    report = Investigator(repo, provider, Toolset(SimpleNamespace(collect=unexpected))).run(
+        claim, incident, initial
+    )
+    assert report["termination_reason"] == "report_completed"
+    assert report["usage"]["tool_calls_started"] == 2
+    assert report["evidence_completeness"]["automatic_services"] == ["payment"]
+
+
+def test_policy_does_not_read_after_cancellation(repo, payload):
+    claim, incident, _, _ = prepare(repo, payload)
+    initial = dependency_initial(repo, claim)
+    repo.cancel(claim.investigation_id)
+
+    def unexpected(scoped):
+        raise AssertionError("cancelled job must not read")
+
+    provider = ScriptedProvider([finish])
+    with pytest.raises(LostLease):
+        Investigator(repo, provider, Toolset(SimpleNamespace(collect=unexpected))).run(
+            claim, incident, initial
+        )
+    assert provider.calls == 0
+
+
+def test_automatic_acquisition_has_independent_two_service_cap():
+    from investigator.agent.completeness import next_service
+
+    # The cap stops before any configuration/evidence inspection or additional read.
+    assert next_service({}, [], ["payment", "inventory"]) is None
+
+
+def test_policy_ignores_free_text_edges_and_never_recurses(monkeypatch):
+    from investigator.agent import completeness
+
+    monkeypatch.setattr(
+        completeness, "permitted_services", lambda incident: {"root", "a", "b", "c"}
+    )
+    evidence = [
+        {
+            "id": "a" * 32,
+            "source": "snapshot_log_adapter",
+            "availability": "available",
+            "records": [
+                {"service": "root", "level": "ERROR", "message": "fetch c now"},
+                {"service": "a", "level": "ERROR", "dependency": "c"},
+                {"service": "root", "level": "ERROR", "dependency": "b"},
+                {"service": "root", "level": "ERROR", "dependency": "a"},
+            ],
+        }
+    ]
+    assert completeness.implicated_services({"service": "root"}, evidence) == ["a", "b"]
+    assert completeness.next_service({"service": "root"}, evidence, []) == "a"
+    assert completeness.next_service({"service": "root"}, evidence, ["a", "b"]) is None
+
+
+def test_comparison_baseline_cannot_silently_gain_policy_reads(repo, payload):
+    claim, incident, _, tools = prepare(repo, payload)
+    initial = dependency_initial(repo, claim)
+    report = Investigator(
+        repo, ScriptedProvider([finish]), tools, dependency_policy="disabled_for_comparison"
+    ).run(claim, incident, initial)
+    assert report["usage"]["tool_calls_started"] == 1
+    assert report["usage"]["initial_tool_calls"] == 1
+    assert report["usage"]["policy_tool_calls_started"] == 0
+    assert report["usage"]["model_selected_tool_calls_started"] == 0
+    assert report["evidence_completeness"]["mode"] == "disabled_for_comparison"
+    assert any("disabled_for_comparison" in value for value in report["missing_evidence"])
+
+
+def test_policy_reads_and_model_selected_reads_are_separate(repo, payload):
+    claim, incident, _, tools = prepare(repo, payload)
+    initial = dependency_initial(repo, claim)
+    provider = ScriptedProvider(
+        [{"name": "get_service_dependencies", "arguments": {"service": "checkout"}}, finish]
+    )
+    report = Investigator(repo, provider, tools).run(claim, incident, initial)
+    usage = report["usage"]
+    assert usage["initial_tool_calls"] == 1
+    assert usage["policy_tool_calls_started"] == 1
+    assert usage["model_selected_tool_calls_started"] == 1
+    assert usage["tool_calls_started"] == 3
+
+
+def test_checkpoint_cannot_change_comparison_policy_on_resume(repo, payload):
+    claim, incident, initial, tools = prepare(repo, payload)
+    state = AgentState(
+        provider_id=ScriptedProvider.identity,
+        provider_origin="scripted_test",
+        prompt_hash=PROMPT_HASH,
+        limits=Limits(),
+        started_at=time.time(),
+        evidence_ids=[initial[0]["id"]],
+        dependency_policy="disabled_for_comparison",
+    )
+    repo.save_checkpoint(claim, state.model_dump(mode="json"))
+    provider = ScriptedProvider([finish])
+    report = Investigator(repo, provider, tools).run(claim, incident, initial)
+    assert report["termination_reason"] == "workflow_configuration_changed"
+    assert provider.calls == 0

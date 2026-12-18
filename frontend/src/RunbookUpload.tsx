@@ -1,3 +1,4 @@
+import { SectionCard, LoadingSkeleton } from "./components/workspace";
 import { useEffect, useState } from "react";
 import { api } from "./api";
 import type { ApplicationConfiguration } from "./types";
@@ -118,7 +119,7 @@ export function RunbookUpload({
     }
   }
   return (
-    <section className="card upload-panel">
+    <SectionCard className="upload-panel">
       <div className="row">
         <h2>Runbooks for {configuration.application}</h2>
         <button
@@ -148,6 +149,7 @@ export function RunbookUpload({
         </p>
       )}
       {success && <p role="status">{success}</p>}
+      {!head && !error && <LoadingSkeleton label="Loading runbooks" />}
       <form className="onboarding-form" onSubmit={publish}>
         <fieldset disabled={busy}>
           <label>
@@ -212,6 +214,6 @@ export function RunbookUpload({
           </button>
         </fieldset>
       </form>
-    </section>
+    </SectionCard>
   );
 }

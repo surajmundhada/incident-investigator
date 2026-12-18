@@ -61,7 +61,41 @@ export type Evidence = {
   records?: RecordEntry[];
   hits?: Passage[];
 };
+export type ReportReviewFlag = {
+  code: string;
+  field: string;
+  message: string;
+};
 export type Report = {
+  analysis_error?: {
+    code: string;
+    http_status: number | null;
+    provider_code: string | null;
+  };
+  analysis_status?:
+    "disabled" | "complete" | "unavailable" | "unknown" | "rejected";
+  evidence_timeline?: {
+    timestamp: string | null;
+    service: string;
+    level?: string;
+    status_code?: number;
+    dependency?: string;
+    request_id?: string;
+    duration_ms?: number | null;
+    reference: Reference;
+  }[];
+  timeline_omitted_records?: number;
+  retrieved_guidance?: (Passage & { evidence_id: string })[];
+  collection_summary?: {
+    evidence_id: string;
+    service: string;
+    availability: string;
+    records: number;
+    passages: number;
+    truncated: boolean;
+  }[];
+  review_policy_version?: string;
+  review_flags?: ReportReviewFlag[];
   summary: string;
   mode: string;
   provider_origin?: string;
@@ -80,6 +114,7 @@ export type Report = {
     model_calls: number;
     tool_calls_started: number;
     model_tokens: number;
+    unknown_model_outcomes?: number;
   };
 };
 export type Investigation = {

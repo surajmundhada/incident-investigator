@@ -1,0 +1,14 @@
+{
+  "workflow_version": "bounded-investigator-v8",
+  "policy_version": "dependency-evidence-v1",
+  "backend_integration_passed": 413,
+  "backend_seconds": 50.09,
+  "skips": 0,
+  "environment": "fresh local source export, isolated PostgreSQL/Redis, all SDKs, scripted model",
+  "lint": "passed",
+  "format_files": 134,
+  "new_hosted_calls": 0,
+  "runtime_updated": false,
+  "source_check_record": "work/evidence-completeness/source-checks.json",
+  "limits": "No new live-model qualification or comparative result. Existing frontend 30-check result is historical and was not rerun."
+}

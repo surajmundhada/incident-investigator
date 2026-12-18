@@ -1,3 +1,9 @@
+# Release candidate verification scope
+
+This candidate was prepared from the newer cleaned workspace, whose latest recorded checks are 483 backend/integration passes with real PostgreSQL/Redis and no skips, plus 31 browser passes. See verification/local-project-final.json. The 286/18 checks below are the earlier source-release checkpoint, and 249-test paragraphs elsewhere are historical. Fresh candidate-specific observations are recorded in verification/RELEASE_CANDIDATE.md; do not infer new tests from an old count.
+
+The default is evidence-report-v2 with optional structured reporting disabled; the native LangGraph workflow is experimental. The eight-request development comparison completed separately with 32,193 reported tokens and disclosed citation gaps. The older held-out workflow comparison remains incomplete. No hosted calls, cloud writes or publishing are part of candidate preparation.
+
 # Local release verification — 5 November 2026
 
 This is an author/AI-assisted self-review, not an independent audit. Verification used a separate freshly initialized local checkout populated by direct-path Git fetch/checkout from the cleaned repository. No named remote was registered. This is the local clone equivalent chosen to preserve the no-remotes constraint; it is not a different-machine test or remote CI.

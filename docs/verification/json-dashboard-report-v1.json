@@ -1,0 +1,52 @@
+{
+  "kind": "json-dashboard-report-v1",
+  "date": "2026-11-06",
+  "investigation_id": "b53dbc98258c4543b35b20d49fe3666e",
+  "model": "groq-json:openai/gpt-oss-120b",
+  "served_model_versions": [
+    "openai/gpt-oss-120b"
+  ],
+  "workflow": "evidence-report-v1",
+  "mode": "structured_ai_report",
+  "analysis_status": "complete",
+  "termination_reason": "report_completed",
+  "provider_starts": 1,
+  "usage": {
+    "model_calls": 1,
+    "tool_calls_started": 3,
+    "initial_tool_calls": 2,
+    "policy_tool_calls_started": 1,
+    "model_selected_tool_calls_started": 0,
+    "model_tokens": 4538,
+    "reported_input_tokens": 3477,
+    "reported_output_tokens": 855,
+    "reported_thought_tokens": 206,
+    "unknown_model_outcomes": 0,
+    "request_bytes": 13347
+  },
+  "knowledge_revision": "78eb353e0c3c82ab99ecfd98f492a01cefcc5d79a21dde86979363cbe314782e",
+  "retrieval_profile": "baseline",
+  "evidence_counts": {
+    "checkout_records": 4,
+    "payment_records": 2,
+    "runbook_passages": 6
+  },
+  "native_tool_calls": 0,
+  "review_flags": [],
+  "assistant_review": {
+    "reviewer_relationship": "project coding assistant, not independent",
+    "observations": "The four listed status observations match their cited rows. Observation 2 uses same request ID as a comparison but cites only the completion row; the related dependency row is elsewhere, not in that field.",
+    "hypothesis": "Payment 503 and checkout 502 form a supported failure boundary in the saved records. The compound hypothesis describes both requests, but its own references omit checkout records 2 and 3 for the second request. The underlying reason for payment 503 is not established.",
+    "missing_evidence": "Inventory logs are uncollected, not shown unavailable; network telemetry was not supplied. Missing-evidence wording does not explicitly identify the unknown underlying payment trigger.",
+    "interpretation": "One complete, structurally accepted real JSON dashboard report. It is not independent semantic certification, complete per-claim citation coverage, general reliability or a comparative result."
+  },
+  "result_file_digest": "ba87546ee47ad48e598b7d3c5026210332d5c6c1de31c6d8784d0e9c07445cc1",
+  "authorization_status": "consumed after exactly one request; no retry or transferable capacity",
+  "recording": "read-only saved actual report; no additional generation",
+  "capture_checks": {
+    "page_errors": 0,
+    "mobile_overflow": false,
+    "recording": "read-only saved report from the single approved actual request",
+    "new_provider_starts": 0
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "status": "HOLD_PUBLICATION",
+  "scope": "Local candidate self-review; no original-runtime, model, cloud or GitHub mutations",
+  "python_dependencies": 95,
+  "python_advisory_entries": 34,
+  "python_affected": [
+    {
+      "package": "orjson",
+      "version": "3.13.0",
+      "advisories": [
+        {
+          "id": "PYSEC-2026-4404",
+          "fixed_versions": []
+        },
+        {
+          "id": "PYSEC-2026-4405",
+          "fixed_versions": []
+        },
+        {
+          "id": "PYSEC-2026-4403",
+          "fixed_versions": []
+        },
+        {
+          "id": "PYSEC-2026-4406",
+          "fixed_versions": []
+        }
+      ]
+    },
+    {
+      "package": "filelock",
+      "version": "4.2.7",
+      "advisories": [
+        {
+          "id": "CVE-2026-144352",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144336",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144404",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144391",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144393",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144386",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144385",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144333",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144382",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144335",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144342",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144350",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144395",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144403",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144353",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144340",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144394",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144349",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144387",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144405",
+          "fixed_versions": [
+            "4.2.12"
+          ]
+        },
+        {
+          "id": "CVE-2026-144383",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144384",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144389",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144392",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144351",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144339",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144334",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144338",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144381",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144388",
+          "fixed_versions": [
+            "4.3.0"
+          ]
+        }
+      ]
+    }
+  ],
+  "npm_counts": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 1,
+    "total": 1
+  },
+  "npm_affected": [
+    {
+      "package": "vite",
+      "severity": "critical",
+      "range": "8.3.0 - 8.3.6",
+      "fix_available": {
+        "name": "vite",
+        "version": "8.4.4",
+        "isSemVerMajor": false
+      },
+      "advisories": [
+        "https://github.com/advisories/GHSA-p4f5-76q4-ffq7"
+      ]
+    }
+  ],
+  "limits": "Advisory-feed checks only, not exploitability assessment or OS/image scanning. No broad allowlist, force-update or dependency swap was applied. Frozen evaluation artifacts and dependency locks remain unchanged pending a tested security remediation."
+}

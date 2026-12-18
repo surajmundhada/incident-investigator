@@ -11,7 +11,12 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
         : Array.isArray(body?.detail)
           ? body.detail.map((x: { msg: string }) => x.msg).join("; ")
           : `Request failed (${response.status}). Check that the local API is running.`;
-    throw new Error(detail);
+    const retry = response.headers.get("Retry-After");
+    throw new Error(
+      response.status === 429 && retry && /^\d+$/.test(retry)
+        ? `${detail} Try again in ${retry} seconds.`
+        : detail,
+    );
   }
   return body as T;
 }

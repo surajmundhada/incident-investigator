@@ -1,0 +1,691 @@
+{
+  "retrieval_diagnostic": {
+    "kind": "authored_development_retrieval_diagnostic_v1",
+    "cases": [
+      [
+        "checkout",
+        "Customers receive a bad gateway while placing their order; which downstream boundary should I inspect?",
+        "checkout-downstream"
+      ],
+      [
+        "payment",
+        "The payment endpoint is temporarily unavailable and returns 503; what evidence is needed?",
+        "payment-errors"
+      ],
+      [
+        "inventory",
+        "Stock lookup is failing during checkout; where should we start investigating?",
+        "inventory-errors"
+      ],
+      [
+        "checkout",
+        "A dependency takes too long to answer; how do I distinguish timeout from a rejected request?",
+        "network-timeouts"
+      ],
+      [
+        "checkout",
+        "There are no captured error records for the requested interval; can we conclude the system was healthy?",
+        "missing-evidence"
+      ],
+      [
+        "checkout",
+        "Errors started near a deployment; does timing alone establish that the new release caused them?",
+        "release-correlation"
+      ],
+      [
+        "checkout",
+        "An invalid shopping cart gives a client error; should this be diagnosed as a payment outage?",
+        "http-validation"
+      ],
+      [
+        "checkout",
+        "How do I join the caller and downstream HTTP records for one customer request?",
+        "request-correlation"
+      ],
+      [
+        "checkout",
+        "The evidence adapter cannot be reached; is missing telemetry the same as a healthy service?",
+        "source-failures"
+      ],
+      [
+        "payment",
+        "The process health endpoint is green but customer requests fail; what does liveness actually prove?",
+        "health-semantics"
+      ],
+      [
+        "payment",
+        "Is it safe for an investigation agent to repeat a payment transaction to verify a failure?",
+        "retry-safety"
+      ],
+      [
+        "checkout",
+        "A runbook belongs to another environment or release; should its guidance be used for this incident?",
+        "configuration-scope"
+      ]
+    ],
+    "modes": [
+      "lexical",
+      "semantic",
+      "hybrid"
+    ],
+    "cutoff": 5,
+    "profile": "baseline",
+    "rows": [
+      {
+        "query": "Customers receive a bad gateway while placing their order; which downstream boundary should I inspect?",
+        "service": "checkout",
+        "expected_document": "checkout-downstream",
+        "mode": "lexical",
+        "expected_rank": null,
+        "returned_documents": [],
+        "elapsed_ms": 25.17840001382865
+      },
+      {
+        "query": "Customers receive a bad gateway while placing their order; which downstream boundary should I inspect?",
+        "service": "checkout",
+        "expected_document": "checkout-downstream",
+        "mode": "semantic",
+        "expected_rank": 1,
+        "returned_documents": [
+          "checkout-downstream",
+          "checkout-downstream",
+          "checkout-downstream",
+          "network-timeouts",
+          "service-map"
+        ],
+        "elapsed_ms": 57.00279999291524
+      },
+      {
+        "query": "Customers receive a bad gateway while placing their order; which downstream boundary should I inspect?",
+        "service": "checkout",
+        "expected_document": "checkout-downstream",
+        "mode": "hybrid",
+        "expected_rank": 1,
+        "returned_documents": [
+          "checkout-downstream",
+          "checkout-downstream",
+          "checkout-downstream",
+          "network-timeouts",
+          "service-map"
+        ],
+        "elapsed_ms": 22.356499976012856
+      },
+      {
+        "query": "The payment endpoint is temporarily unavailable and returns 503; what evidence is needed?",
+        "service": "payment",
+        "expected_document": "payment-errors",
+        "mode": "lexical",
+        "expected_rank": null,
+        "returned_documents": [],
+        "elapsed_ms": 9.988499979954213
+      },
+      {
+        "query": "The payment endpoint is temporarily unavailable and returns 503; what evidence is needed?",
+        "service": "payment",
+        "expected_document": "payment-errors",
+        "mode": "semantic",
+        "expected_rank": 1,
+        "returned_documents": [
+          "payment-errors",
+          "payment-errors",
+          "payment-errors",
+          "health-semantics",
+          "health-semantics"
+        ],
+        "elapsed_ms": 16.44119998672977
+      },
+      {
+        "query": "The payment endpoint is temporarily unavailable and returns 503; what evidence is needed?",
+        "service": "payment",
+        "expected_document": "payment-errors",
+        "mode": "hybrid",
+        "expected_rank": 1,
+        "returned_documents": [
+          "payment-errors",
+          "payment-errors",
+          "payment-errors",
+          "health-semantics",
+          "health-semantics"
+        ],
+        "elapsed_ms": 19.382999977096915
+      },
+      {
+        "query": "Stock lookup is failing during checkout; where should we start investigating?",
+        "service": "inventory",
+        "expected_document": "inventory-errors",
+        "mode": "lexical",
+        "expected_rank": null,
+        "returned_documents": [],
+        "elapsed_ms": 9.786999988136813
+      },
+      {
+        "query": "Stock lookup is failing during checkout; where should we start investigating?",
+        "service": "inventory",
+        "expected_document": "inventory-errors",
+        "mode": "semantic",
+        "expected_rank": 1,
+        "returned_documents": [
+          "inventory-errors",
+          "inventory-errors",
+          "service-map",
+          "network-timeouts",
+          "service-map"
+        ],
+        "elapsed_ms": 18.306399986613542
+      },
+      {
+        "query": "Stock lookup is failing during checkout; where should we start investigating?",
+        "service": "inventory",
+        "expected_document": "inventory-errors",
+        "mode": "hybrid",
+        "expected_rank": 1,
+        "returned_documents": [
+          "inventory-errors",
+          "inventory-errors",
+          "service-map",
+          "network-timeouts",
+          "service-map"
+        ],
+        "elapsed_ms": 17.221000016434118
+      },
+      {
+        "query": "A dependency takes too long to answer; how do I distinguish timeout from a rejected request?",
+        "service": "checkout",
+        "expected_document": "network-timeouts",
+        "mode": "lexical",
+        "expected_rank": null,
+        "returned_documents": [],
+        "elapsed_ms": 8.219099981943145
+      },
+      {
+        "query": "A dependency takes too long to answer; how do I distinguish timeout from a rejected request?",
+        "service": "checkout",
+        "expected_document": "network-timeouts",
+        "mode": "semantic",
+        "expected_rank": 1,
+        "returned_documents": [
+          "network-timeouts",
+          "network-timeouts",
+          "network-timeouts",
+          "release-correlation",
+          "checkout-downstream"
+        ],
+        "elapsed_ms": 20.01489998656325
+      },
+      {
+        "query": "A dependency takes too long to answer; how do I distinguish timeout from a rejected request?",
+        "service": "checkout",
+        "expected_document": "network-timeouts",
+        "mode": "hybrid",
+        "expected_rank": 1,
+        "returned_documents": [
+          "network-timeouts",
+          "network-timeouts",
+          "network-timeouts",
+          "release-correlation",
+          "checkout-downstream"
+        ],
+        "elapsed_ms": 22.70430000498891
+      },
+      {
+        "query": "There are no captured error records for the requested interval; can we conclude the system was healthy?",
+        "service": "checkout",
+        "expected_document": "missing-evidence",
+        "mode": "lexical",
+        "expected_rank": null,
+        "returned_documents": [],
+        "elapsed_ms": 8.743099984712899
+      },
+      {
+        "query": "There are no captured error records for the requested interval; can we conclude the system was healthy?",
+        "service": "checkout",
+        "expected_document": "missing-evidence",
+        "mode": "semantic",
+        "expected_rank": 1,
+        "returned_documents": [
+          "missing-evidence",
+          "missing-evidence",
+          "missing-evidence",
+          "source-failures",
+          "health-semantics"
+        ],
+        "elapsed_ms": 13.843099994119257
+      },
+      {
+        "query": "There are no captured error records for the requested interval; can we conclude the system was healthy?",
+        "service": "checkout",
+        "expected_document": "missing-evidence",
+        "mode": "hybrid",
+        "expected_rank": 1,
+        "returned_documents": [
+          "missing-evidence",
+          "missing-evidence",
+          "missing-evidence",
+          "source-failures",
+          "health-semantics"
+        ],
+        "elapsed_ms": 16.100000008009374
+      },
+      {
+        "query": "Errors started near a deployment; does timing alone establish that the new release caused them?",
+        "service": "checkout",
+        "expected_document": "release-correlation",
+        "mode": "lexical",
+        "expected_rank": null,
+        "returned_documents": [],
+        "elapsed_ms": 7.623800018336624
+      },
+      {
+        "query": "Errors started near a deployment; does timing alone establish that the new release caused them?",
+        "service": "checkout",
+        "expected_document": "release-correlation",
+        "mode": "semantic",
+        "expected_rank": 1,
+        "returned_documents": [
+          "release-correlation",
+          "release-correlation",
+          "release-correlation",
+          "network-timeouts",
+          "configuration-scope"
+        ],
+        "elapsed_ms": 15.51530000870116
+      },
+      {
+        "query": "Errors started near a deployment; does timing alone establish that the new release caused them?",
+        "service": "checkout",
+        "expected_document": "release-correlation",
+        "mode": "hybrid",
+        "expected_rank": 1,
+        "returned_documents": [
+          "release-correlation",
+          "release-correlation",
+          "release-correlation",
+          "network-timeouts",
+          "configuration-scope"
+        ],
+        "elapsed_ms": 19.27869999781251
+      },
+      {
+        "query": "An invalid shopping cart gives a client error; should this be diagnosed as a payment outage?",
+        "service": "checkout",
+        "expected_document": "http-validation",
+        "mode": "lexical",
+        "expected_rank": null,
+        "returned_documents": [],
+        "elapsed_ms": 8.169200009433553
+      },
+      {
+        "query": "An invalid shopping cart gives a client error; should this be diagnosed as a payment outage?",
+        "service": "checkout",
+        "expected_document": "http-validation",
+        "mode": "semantic",
+        "expected_rank": 1,
+        "returned_documents": [
+          "http-validation",
+          "http-validation",
+          "checkout-downstream",
+          "checkout-downstream",
+          "checkout-downstream"
+        ],
+        "elapsed_ms": 13.667200022609904
+      },
+      {
+        "query": "An invalid shopping cart gives a client error; should this be diagnosed as a payment outage?",
+        "service": "checkout",
+        "expected_document": "http-validation",
+        "mode": "hybrid",
+        "expected_rank": 1,
+        "returned_documents": [
+          "http-validation",
+          "http-validation",
+          "checkout-downstream",
+          "checkout-downstream",
+          "checkout-downstream"
+        ],
+        "elapsed_ms": 13.126200006809086
+      },
+      {
+        "query": "How do I join the caller and downstream HTTP records for one customer request?",
+        "service": "checkout",
+        "expected_document": "request-correlation",
+        "mode": "lexical",
+        "expected_rank": null,
+        "returned_documents": [],
+        "elapsed_ms": 8.069300005445257
+      },
+      {
+        "query": "How do I join the caller and downstream HTTP records for one customer request?",
+        "service": "checkout",
+        "expected_document": "request-correlation",
+        "mode": "semantic",
+        "expected_rank": 1,
+        "returned_documents": [
+          "request-correlation",
+          "checkout-downstream",
+          "request-correlation",
+          "checkout-downstream",
+          "service-map"
+        ],
+        "elapsed_ms": 18.08869998785667
+      },
+      {
+        "query": "How do I join the caller and downstream HTTP records for one customer request?",
+        "service": "checkout",
+        "expected_document": "request-correlation",
+        "mode": "hybrid",
+        "expected_rank": 1,
+        "returned_documents": [
+          "request-correlation",
+          "checkout-downstream",
+          "request-correlation",
+          "checkout-downstream",
+          "service-map"
+        ],
+        "elapsed_ms": 17.360900004860014
+      },
+      {
+        "query": "The evidence adapter cannot be reached; is missing telemetry the same as a healthy service?",
+        "service": "checkout",
+        "expected_document": "source-failures",
+        "mode": "lexical",
+        "expected_rank": null,
+        "returned_documents": [],
+        "elapsed_ms": 8.576399995945394
+      },
+      {
+        "query": "The evidence adapter cannot be reached; is missing telemetry the same as a healthy service?",
+        "service": "checkout",
+        "expected_document": "source-failures",
+        "mode": "semantic",
+        "expected_rank": 2,
+        "returned_documents": [
+          "missing-evidence",
+          "source-failures",
+          "network-timeouts",
+          "retry-safety",
+          "health-semantics"
+        ],
+        "elapsed_ms": 16.926699987379834
+      },
+      {
+        "query": "The evidence adapter cannot be reached; is missing telemetry the same as a healthy service?",
+        "service": "checkout",
+        "expected_document": "source-failures",
+        "mode": "hybrid",
+        "expected_rank": 2,
+        "returned_documents": [
+          "missing-evidence",
+          "source-failures",
+          "network-timeouts",
+          "retry-safety",
+          "health-semantics"
+        ],
+        "elapsed_ms": 15.262800006894395
+      },
+      {
+        "query": "The process health endpoint is green but customer requests fail; what does liveness actually prove?",
+        "service": "payment",
+        "expected_document": "health-semantics",
+        "mode": "lexical",
+        "expected_rank": null,
+        "returned_documents": [],
+        "elapsed_ms": 6.416999996872619
+      },
+      {
+        "query": "The process health endpoint is green but customer requests fail; what does liveness actually prove?",
+        "service": "payment",
+        "expected_document": "health-semantics",
+        "mode": "semantic",
+        "expected_rank": 1,
+        "returned_documents": [
+          "health-semantics",
+          "health-semantics",
+          "payment-errors",
+          "service-map",
+          "source-failures"
+        ],
+        "elapsed_ms": 14.399600011529401
+      },
+      {
+        "query": "The process health endpoint is green but customer requests fail; what does liveness actually prove?",
+        "service": "payment",
+        "expected_document": "health-semantics",
+        "mode": "hybrid",
+        "expected_rank": 1,
+        "returned_documents": [
+          "health-semantics",
+          "health-semantics",
+          "payment-errors",
+          "service-map",
+          "source-failures"
+        ],
+        "elapsed_ms": 15.11539999046363
+      },
+      {
+        "query": "Is it safe for an investigation agent to repeat a payment transaction to verify a failure?",
+        "service": "payment",
+        "expected_document": "retry-safety",
+        "mode": "lexical",
+        "expected_rank": null,
+        "returned_documents": [],
+        "elapsed_ms": 7.547699991846457
+      },
+      {
+        "query": "Is it safe for an investigation agent to repeat a payment transaction to verify a failure?",
+        "service": "payment",
+        "expected_document": "retry-safety",
+        "mode": "semantic",
+        "expected_rank": 1,
+        "returned_documents": [
+          "retry-safety",
+          "payment-errors",
+          "retry-safety",
+          "health-semantics",
+          "payment-errors"
+        ],
+        "elapsed_ms": 14.46479998412542
+      },
+      {
+        "query": "Is it safe for an investigation agent to repeat a payment transaction to verify a failure?",
+        "service": "payment",
+        "expected_document": "retry-safety",
+        "mode": "hybrid",
+        "expected_rank": 1,
+        "returned_documents": [
+          "retry-safety",
+          "payment-errors",
+          "retry-safety",
+          "health-semantics",
+          "payment-errors"
+        ],
+        "elapsed_ms": 15.861399995628744
+      },
+      {
+        "query": "A runbook belongs to another environment or release; should its guidance be used for this incident?",
+        "service": "checkout",
+        "expected_document": "configuration-scope",
+        "mode": "lexical",
+        "expected_rank": null,
+        "returned_documents": [],
+        "elapsed_ms": 6.523699994431809
+      },
+      {
+        "query": "A runbook belongs to another environment or release; should its guidance be used for this incident?",
+        "service": "checkout",
+        "expected_document": "configuration-scope",
+        "mode": "semantic",
+        "expected_rank": 2,
+        "returned_documents": [
+          "release-correlation",
+          "configuration-scope",
+          "missing-evidence",
+          "configuration-scope",
+          "network-timeouts"
+        ],
+        "elapsed_ms": 12.871699989773333
+      },
+      {
+        "query": "A runbook belongs to another environment or release; should its guidance be used for this incident?",
+        "service": "checkout",
+        "expected_document": "configuration-scope",
+        "mode": "hybrid",
+        "expected_rank": 2,
+        "returned_documents": [
+          "release-correlation",
+          "configuration-scope",
+          "missing-evidence",
+          "configuration-scope",
+          "network-timeouts"
+        ],
+        "elapsed_ms": 13.033099996391684
+      }
+    ],
+    "source_sha256": "9020ec477ac3e445caae4075b1b1f1977c995a57d682a9ffcd3da5cf04c6e9ec",
+    "limits": [
+      "Authored from the same reviewed runbooks; not independent or held-out.",
+      "Diagnostic only; no ranking/prompt selected or changed from these results.",
+      "Document hit rate and reciprocal rank, not section recall or diagnosis quality.",
+      "API round-trip latency, sequential local requests, fixed order, no load claim."
+    ],
+    "revision": "78eb353e0c3c82ab99ecfd98f492a01cefcc5d79a21dde86979363cbe314782e",
+    "summary": {
+      "lexical": {
+        "queries": 12,
+        "document_hit_at_5": 0.0,
+        "document_mrr_at_5": 0.0,
+        "median_api_ms": 8.194149995688349
+      },
+      "semantic": {
+        "queries": 12,
+        "document_hit_at_5": 1.0,
+        "document_mrr_at_5": 0.9166666666666666,
+        "median_api_ms": 15.978249997715466
+      },
+      "hybrid": {
+        "queries": 12,
+        "document_hit_at_5": 1.0,
+        "document_mrr_at_5": 0.9166666666666666,
+        "median_api_ms": 16.660500012221746
+      }
+    }
+  },
+  "hosted_qualification": {
+    "kind": "development_qualification_v2",
+    "caps": {
+      "provider_starts": 10,
+      "input_bytes_per_start": 32000,
+      "aggregate_input_bytes": 320000,
+      "reported_tokens": 60000,
+      "output_tokens_per_start": 1024,
+      "minimum_spacing_seconds": 5,
+      "episodes": 6,
+      "tools_per_episode": 6,
+      "seconds_per_episode": 120
+    },
+    "planned_episodes": 6,
+    "case_ids": [
+      "129a2744bd47467ab2ca1f7df457a860",
+      "a2783e843d9b4864a9f9f913a1466de2"
+    ],
+    "methods": [
+      "logs_only",
+      "rag",
+      "agent"
+    ],
+    "knowledge_revision": "78eb353e0c3c82ab99ecfd98f492a01cefcc5d79a21dde86979363cbe314782e",
+    "model": "gemini:gemini-3.5-flash-lite",
+    "sources": {
+      "scripts/development_evaluation.py": "24441707be91cfc828aca73b5bb56d8f48d0ddc22f6e2b2c8bbe353ceba18df1",
+      "docs/NEXT_EVALUATION.md": "bc28d79b4298c85e3df90b65b88b34d84bd98113268f5714cafd775187b92e94",
+      "backend/investigator/__init__.py": "d813491e95f38fcdafb2248f72567149b2da0329e0f04b1ac0299c0628bd18cd",
+      "backend/investigator/agent/__init__.py": "c8671294083dca3e52d7102f7cd7ac752e013a6ed85872bd5d3856a902680099",
+      "backend/investigator/agent/contracts.py": "d43e904d1d073e53f327630f84a027a4c9c389613b1265ed1252a01a9d23b258",
+      "backend/investigator/agent/lease.py": "4a704bee890acfed436e97a969464e071fa20607dad68003bc0cea6dbfeb8a0a",
+      "backend/investigator/agent/prompt.py": "90e52effb59c81a1d3e5b48edb17eeb3b48d0bfcabef381e62cc91d7a91ba418",
+      "backend/investigator/agent/provider.py": "21d0f2e169b779d98426763cff7345acec70f92d0bb50dcf6d7d4441524b15e5",
+      "backend/investigator/agent/security.py": "dda6ed0affade70a76a6f74081ed93671f5f35a737075173f8f4d2875d997d2b",
+      "backend/investigator/agent/tools.py": "47beefdef67135290582948d25219cca89def2257b45ac7c69d76d08fc9fe37f",
+      "backend/investigator/agent/workflow.py": "aedf756f73da4533ac0bb6b7b317e491482c7215a309999814622ef99bf6d88b",
+      "backend/investigator/alerts.py": "2243e2d75135e68713933c52b4aa9c69bf7e2e18f2a18822ea6a224017a63bff",
+      "backend/investigator/api.py": "60a03f3ab55725ef7d4cb816564e47798928b728fa70aea0ef15a6e677b33c49",
+      "backend/investigator/artifacts.py": "b115388c529e13ecc18affeeb21558282b5ebb859a897e89493a153c1e04ea77",
+      "backend/investigator/catalog.py": "54d14304b408c12ae10b56c38ca88b838c99d0efca738e59c1f355c0c87cc2ea",
+      "backend/investigator/config.py": "646abb2e759602c98c24980b8f6827529fcd86ca170c9fc01e32da861315f3cd",
+      "backend/investigator/db.py": "a05c16d97c9d2e64c2b4a6f349ebbcb79c8430710e17d78d94b5b55d1d71eab6",
+      "backend/investigator/exports.py": "72ff316655a45a04a194107ac829579b776f69f3d666a82cbe4cc14cc36925c2",
+      "backend/investigator/fixture_source.py": "be52f4cbc309a7f040d15e0e42bd55765dd11d6141b84db524bcc7b37c40dadb",
+      "backend/investigator/knowledge/__init__.py": "eaca890d3303f7f88d9f9532783ac9e6439831c1921fecabc6cd210ddc330a5f",
+      "backend/investigator/knowledge/cache.py": "172ccf0dce1b363c90f988dc8d8d4229421333e22d3fadee7444ef391ae7a562",
+      "backend/investigator/knowledge/cached_embeddings.py": "83d0c814ef80022d0ad381d2dab282e3da78af212eadc1b44e07062026a1ed78",
+      "backend/investigator/knowledge/cached_retrieval.py": "fa3fdbd6eb90d799a7a3dbddc6410d46e3b5851c616d742321ab0747c8542711",
+      "backend/investigator/knowledge/cli.py": "9c6c1bd31e842dcda47b36fce709267ff3a2725d2c031441a3afdc9b6bdc697b",
+      "backend/investigator/knowledge/corpus.py": "65dfc798c2ec24bd059d13a0ce5c036ae78861e16d5767cc2dba4f28e79eafb4",
+      "backend/investigator/knowledge/diagnostics.py": "ed1f24134839fe31e62954f326f884b2ee679f26a21c77637363c2a5b70c1c72",
+      "backend/investigator/knowledge/embeddings.py": "570074bbf0d03b8ba646b5be947345244302a04cd2b56c4d91e3bdfcaf9b4190",
+      "backend/investigator/knowledge/metrics.py": "364b3f1b13e47699cc455c61f57355441df37ec766b18a22708df11a6fa656a0",
+      "backend/investigator/knowledge/query.py": "ecd36416c1cd17f75fdf5ff44b8c181cc87398aae2339f05b18151b8661b7026",
+      "backend/investigator/knowledge/reranking.py": "fdc5a5075714d44e99731e607e55a670cab78e5a1386195f221617c990c955e4",
+      "backend/investigator/knowledge/store.py": "9141e1e81bfd1bee77f9a2df05fa48176924f12d2c302dfdb19e3545c5eaecad",
+      "backend/investigator/knowledge/tool.py": "fc3a409ef273d2f659d2801cb4937e765eaa6810b129da97d2f89e033728f70a",
+      "backend/investigator/knowledge/uploads.py": "a7fbc1f3ee01cba2822365b7f11b44a51c5269496cf396d3992f806ad22c242d",
+      "backend/investigator/mcp_server.py": "f5087a7e3b2223c8588ee328a9ae0f74d0988c70f8f795a8172d91e59b9cd3ab",
+      "backend/investigator/models.py": "b601530b3075276a3e29f96019ab853dd2680833d729748943723b62f0a6a883",
+      "backend/investigator/operations.py": "1e0ef54ec3806392f90d0578cd439b1faac986246674a6195cfc4f846f9c4635",
+      "backend/investigator/preview.py": "ba1184716d9c2f9d50451519f16fd7de7fe61b2d042b0168fd43df609f466ffc",
+      "backend/investigator/progress.py": "d131bfc3ae514b2543617ebcf4d1c950186bf499ed8dc2c9f09d79817183be46",
+      "backend/investigator/registry.py": "3fee690a7213ab50acdd0a1be3f6302de8da8697add159f5de4ce38827e79bbd",
+      "backend/investigator/repository.py": "507cbe749debaf8d564e6749688c7442f6aa11e1a38b921e261f8f4d53cab544",
+      "backend/investigator/request_limits.py": "efeb14460e203b45bfab0462dfadb60718f76f973eab5ebc90db7a08590699b9",
+      "backend/investigator/schemas.py": "30cd8931b4b5e0572f2339483f0aaec2f6be25333a4aff5a495ed4ce67707e15",
+      "backend/investigator/snapshots.py": "6af3b4ecf4def6e5768dce919a2b97041346d0c4821b48bda65da5eaf493f9ed",
+      "backend/investigator/tools.py": "8ef8ba636c0486d5b8e0040acfb1c97241c6c691492cec046ac07d7a5097b23e",
+      "backend/investigator/uploader.py": "3549ad6cd5346b294057fd1be48bec4f967d4a5d3738bf8892713da919e3e17a",
+      "backend/investigator/worker.py": "62e3957f0641b702a58c63606f94fa3ed4607b41e5d644a521222b496e139071",
+      "backend/migrations/env.py": "61575edbd9489e69eb91abd7ff9787a35b3163c7bcd6c4d35b291b6f441fdbed",
+      "backend/migrations/versions/0001_initial.py": "26c5ab7df0746d2a6a63420cf57503416251c19d14877072ebefcb81bcecb4af",
+      "backend/migrations/versions/0002_knowledge.py": "1733a3d0b93b9306e342b4fed6b68cb1c7686aec8b88c1ddd3252317deed2c89",
+      "backend/migrations/versions/0003_agent_state.py": "d30a7d4504d61904cd0ac6c1f244673fa92af5378d5566212e20aaf038db83c8",
+      "backend/migrations/versions/0004_incident_scope.py": "4c4c440417d7290fc06b5601bb09dfd1fd274a38323d3047d5072f4f992197cf",
+      "backend/migrations/versions/0005_applications.py": "9dec64d39f1cc8256c7444dd08c0619465b8ccf73d8699a075c9842c5544a253",
+      "backend/migrations/versions/0006_snapshots.py": "33f8704031acf070812974ec6f2ea65d09b9ba47cc01a7b0d49c253c5c234edf",
+      "backend/migrations/versions/0007_artifacts.py": "56a51be5a5b7e8d503d4fe538f6c0f1e31e18e7c5491b38de5cce251a8366148",
+      "backend/migrations/versions/0008_artifact_backend_keys.py": "163b3fe8b6386ad15eaec9b8e12276c9f83e86ae2703ad33b2223b133468da29",
+      "backend/migrations/versions/0009_operations.py": "210bbc8642753c74fd747e299b67d204d42ce14285f9cbfd3540807412242934",
+      "knowledge/embedding-lock.json": "8e1bb74c1a0d4e55c6cc982b4150b21b0837c17ed5168cae8697cc3ea50304af",
+      "knowledge/manifest.json": "ff93d328ab72fb8f3356432e87b3fd82ac31cfbb170158f35365f98878ee7b86",
+      "knowledge/reranker-lock.json": "84320ae520eeb41b1177d788263f080fe21a4d4a728afbfae9c7bd3f613545db",
+      "knowledge/retrieval-config.json": "746e0a54cbcb375e6ac343148d2e6eee7be96c278db0bd2bce7fb9f988e5c227",
+      "knowledge/runbooks/checkout-downstream.md": "ea5467f3d0139c0d1b13798cf5d6bc02aab1edf81293a2242fbf62a645bcf817",
+      "knowledge/runbooks/configuration-scope.md": "f15869afd0b9f996162621511a37aa8d367c2c1eba32f1eec20e5cf5dcae126e",
+      "knowledge/runbooks/health-semantics.md": "359980c94d806156e08cf73375d70fbf722173d8bceb2425b9749745fe34bdc2",
+      "knowledge/runbooks/http-validation.md": "c050206d73e621abccbd88926037b5bda8652e5b850c16543ea3fe31e4e914ec",
+      "knowledge/runbooks/inventory-errors.md": "1eee42adfb531f95d42c358fb51376c2bb0725db1e538c5e704ac7ba0c57c4a9",
+      "knowledge/runbooks/missing-evidence.md": "0e97e67febd6947c88312e8d43083c4ff9edbc8b56e7d2516e35af1ec26aeead",
+      "knowledge/runbooks/network-timeouts.md": "ea6d94209c9d87d812b327e4f28fc0f01b39ddae2603cdada17badef39224cdb",
+      "knowledge/runbooks/payment-errors.md": "ef598b2bf05ba28f9026685e7d4d65ccb5edcf8ae663bf7c1f7c417f4392aaf1",
+      "knowledge/runbooks/release-correlation.md": "1d6a7b97dd9960a642dadaae16a2afd7a55a57b81496869919006e6e078c214c",
+      "knowledge/runbooks/request-correlation.md": "ca7acdc3dbc2027d62aa901b1a457e3d9a5223dc88d1b7746e6a93fd9b80f904",
+      "knowledge/runbooks/retry-safety.md": "381866e2b2ca8c9ed97fdc37ebcdf4d96c2834b20f9fdcf187ad5ddac8cf7785",
+      "knowledge/runbooks/service-map.md": "c8f4bc7330808dd18763af68efc62dd6a61a8c841e07d280f1a98834f2161134",
+      "knowledge/runbooks/source-failures.md": "e1df33076b314ced8b6edff4130c420bec8f77ae4fd0ec09a8a530e2cd428178",
+      "evaluation/diagnosis-v2/captures/129a2744bd47467ab2ca1f7df457a860.json": "91cc483198f2ac9ea64f078e26b2697c493b89772c92008b5e693d93e551978d",
+      "evaluation/diagnosis-v2/captures/a2783e843d9b4864a9f9f913a1466de2.json": "122e5d0f063b9b1af0e1c41faf71b92bb489f80e03a21cc6faa311f01ed6edcd"
+    },
+    "calls_started": 1,
+    "input_bytes": 8982,
+    "reported_tokens": 0,
+    "heldout_calls": 0,
+    "interpretation": "Already-seen development mechanics qualification; no method superiority or independent generalization claim",
+    "stop": "provider_error"
+  },
+  "hosted_attempts": [
+    {
+      "method": "logs_only",
+      "outcomes": [
+        "provider_request_failed"
+      ],
+      "elapsed_seconds": 9.676976400020067,
+      "termination": "provider_request_failed"
+    }
+  ]
+}

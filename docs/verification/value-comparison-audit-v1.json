@@ -1,0 +1,49 @@
+{
+  "kind": "saved-report-mechanical-audit-v1",
+  "planned_episodes": 8,
+  "attempted_episodes": 1,
+  "not_attempted_episodes": 7,
+  "completed_generated_reports": 0,
+  "rows": [
+    {
+      "case_id": "129a2744bd47467ab2ca1f7df457a860",
+      "method": "initial_logs",
+      "generated_report_completed": false,
+      "termination_reason": "provider_request_failed",
+      "elapsed_seconds": 16.172920699988026,
+      "model_starts": 1,
+      "reported_tokens": 0,
+      "provider_outcomes": [
+        "provider_request_failed"
+      ],
+      "coverage": {
+        "observed_services": [
+          "checkout"
+        ],
+        "error_services": [],
+        "correlated_dependency_error_pairs": 0,
+        "record_count": 2,
+        "available_guidance_passages": 0,
+        "unavailable_sources": 0,
+        "truncated_sources": 0
+      },
+      "semantic_review": "pending; reference validity does not establish entailment",
+      "observation_fields": 0,
+      "hypothesis_fields": 0,
+      "summary_has_field_references": false,
+      "initial_log_records": 2,
+      "current_reference_status_service_checks": "not_applicable_no_generated_report"
+    }
+  ],
+  "method_superiority_established": false,
+  "semantic_review_complete": false,
+  "limits": [
+    "Coverage describes collected records, not correctness of the written report.",
+    "Correlated dependency errors localize a failure path, not its underlying cause.",
+    "Current narrow validators applied retrospectively do not change historical prompt/corpus or results.",
+    "Summary and suggested-check fields still need semantic review. No automated faithfulness rate is emitted.",
+    "No incident text, record bodies, request IDs, unattempted captures or fault labels are included in this summary."
+  ],
+  "source_sha256": "850e9157829e0fe4cfdb85bfcb644555d68a86c943eab3ce305c0b8c21c5e12e",
+  "audit_source_sha256": "92b9c69dd767f4c71f9e6c74a5806474608cc7da350b3b7a7fadd8af0fa794d2"
+}

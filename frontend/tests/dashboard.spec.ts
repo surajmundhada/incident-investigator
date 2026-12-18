@@ -6,12 +6,27 @@ test("evaluation shows measured tradeoffs without claiming diagnosis accuracy", 
   await setup(page);
   await page.goto("/#evaluation");
   await expect(
-    page.getByRole("heading", { name: "Evaluation results" }),
+    page.getByRole("heading", { name: "Evaluation", exact: true }),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "More coverage, weaker ranking" }),
   ).toBeVisible();
   await expect(page.getByText("86.7% → 90.0%", { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: "Structured report comparison",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("8/8 saved reports", { exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText(/32,193 reported tokens/)).toBeVisible();
+  await expect(
+    page
+      .getByRole("region", { name: "Structured report comparison results" })
+      .getByRole("row"),
+  ).toHaveCount(9);
   await expect(
     page.getByRole("heading", { name: "Fresh development pilot" }),
   ).toBeVisible();
@@ -436,7 +451,7 @@ test("overview uses loaded counts and functional status/search navigation", asyn
   await page.goto("/");
   await expect(
     page.locator(".overview-stats article").first().locator("strong"),
-  ).toHaveText("01");
+  ).toHaveText("1");
   await expect(page.locator(".case-title")).toHaveCount(1);
   await page.getByRole("button", { name: "In progress", exact: true }).click();
   await expect(
@@ -450,7 +465,7 @@ test("overview uses loaded counts and functional status/search navigation", asyn
   await page.getByRole("button", { name: "View all", exact: false }).click();
   await expect(page).toHaveURL(/#investigations$/);
   await expect(
-    page.getByRole("heading", { name: "All investigations", exact: false }),
+    page.getByRole("heading", { name: "Saved cases", exact: false }),
   ).toBeVisible();
   await page.locator(".case-title").click();
   await expect(
@@ -482,4 +497,258 @@ test("overview table scrolls within its panel on mobile", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Investigation summary" }),
   ).toBeVisible();
+});
+
+test("code-owned report review findings are visible and inert on mobile", async ({
+  page,
+}, testInfo) => {
+  await setup(page);
+  await page.route(`**/api/investigations/${id}`, (route) =>
+    route.fulfill({
+      json: {
+        ...investigation,
+        report: {
+          ...investigation.report,
+          review_policy_version: "report-review-v1",
+          review_flags: [
+            {
+              code: "successful_status_hypothesis_needs_review",
+              field: "hypotheses.0",
+              message:
+                "Only successful HTTP responses support this hypothesis.",
+            },
+            {
+              code: "timeout_exclusion_needs_review",
+              field: "hypotheses.1",
+              message: injection,
+            },
+          ],
+        },
+      },
+    }),
+  );
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`/#${id}`);
+  await expect(
+    page.getByRole("heading", { name: "Review findings", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Only successful HTTP responses support this hypothesis.", {
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/They do not establish whether the report is correct/),
+  ).toBeVisible();
+  await expect(page.getByText("Hypothesis 1", { exact: true })).toBeVisible();
+  await expect(page.locator('img[src*="attacker.invalid"]')).toHaveCount(0);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 1000 });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+    await page.screenshot({
+      path: testInfo.outputPath(`review-findings-${width}.png`),
+      fullPage: true,
+    });
+  }
+});
+
+test("a rejected final draft remains explicitly partial with retained observations", async ({
+  page,
+}) => {
+  await setup(page);
+  await page.route(`**/api/investigations/${id}`, (route) =>
+    route.fulfill({
+      json: {
+        ...investigation,
+        report: {
+          ...investigation.report,
+          mode: "agent_partial",
+          conclusion: "inconclusive",
+          summary:
+            "Partial report: one observation retained. No hypothesis was accepted.",
+          hypotheses: [],
+          suggested_checks: [],
+          termination_reason: "invalid_model_action",
+          review_flags: [
+            {
+              code: "final_draft_rejected",
+              field: "summary",
+              message:
+                "The final draft was rejected. Review the retained observations.",
+            },
+          ],
+        },
+      },
+    }),
+  );
+  await page.goto(`/#${id}`);
+  await expect(page.getByText("Partial report", { exact: true })).toBeVisible();
+  await expect(page.getByRole("note")).toContainText(
+    "The AI report did not complete",
+  );
+  await expect(
+    page.getByRole("heading", { name: "Retained observations", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      "Partial report: one observation retained. No hypothesis was accepted.",
+      { exact: true },
+    ),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      "The final draft was rejected. Review the retained observations.",
+      { exact: true },
+    ),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Stop reason: invalid_model_action", { exact: false }),
+  ).toBeVisible();
+});
+
+test("captured incident submission preserves microsecond coverage boundaries", async ({
+  page,
+}) => {
+  await setup(page);
+  const snapshot = {
+    id: "e".repeat(64),
+    application: "shopping-demo",
+    environment: "local",
+    release: "demo-v1",
+    configuration_revision: demoConfiguration.revision,
+    source_name: "precision-fixture.jsonl",
+    covered_services: ["checkout"],
+    record_count: 2,
+    starts_at: 1700000000.123456,
+    ends_at: 1700000001.654321,
+  };
+  await page.route("**/api/snapshots?*", (route) =>
+    route.fulfill({ json: { items: [snapshot] } }),
+  );
+  let sent: Record<string, unknown> | undefined;
+  await page.route("**/api/incidents", (route) => {
+    if (route.request().method() === "POST") {
+      sent = route.request().postDataJSON();
+      return route.fulfill({ status: 202, json: { investigation_id: id } });
+    }
+    return route.fulfill({ json: { items: [] } });
+  });
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "+ New investigation", exact: true })
+    .first()
+    .click();
+  await page
+    .getByRole("combobox", { name: "Evidence source" })
+    .selectOption(snapshot.id);
+  await page
+    .getByLabel("Incident title", { exact: true })
+    .fill("Precision incident");
+  await page
+    .getByLabel("Symptoms", { exact: true })
+    .fill("Check the captured symptoms.");
+  await page
+    .getByRole("button", { name: "Investigate incident →", exact: true })
+    .click();
+  await expect.poll(() => sent?.snapshot_id).toBe(snapshot.id);
+  expect(sent?.starts_at).toBe(snapshot.starts_at);
+  expect(sent?.ends_at).toBe(snapshot.ends_at);
+});
+
+test("evidence report remains useful when AI fails and usage is unknown", async ({
+  page,
+}) => {
+  await setup(page);
+  await page.route(`**/api/investigations/${id}`, (route) =>
+    route.fulfill({
+      json: {
+        ...investigation,
+        report: {
+          ...investigation.report,
+          mode: "evidence_report",
+          analysis_error: {
+            code: "provider_request_failed",
+            http_status: 503,
+            provider_code: null,
+          },
+          analysis_status: "unavailable",
+          model: "groq-json:test",
+          summary:
+            "Collected one checkout record. AI analysis was unavailable.",
+          termination_reason: "provider_request_failed",
+          runbook_references: [],
+          usage: {
+            model_calls: 1,
+            tool_calls_started: 2,
+            model_tokens: 0,
+            unknown_model_outcomes: 1,
+          },
+          collection_summary: [
+            {
+              evidence_id: evidenceId,
+              service: "checkout",
+              availability: "available",
+              records: 1,
+              passages: 0,
+              truncated: false,
+            },
+          ],
+          evidence_timeline: [
+            {
+              timestamp: "2026-11-03T20:00:00Z",
+              service: "checkout",
+              level: "ERROR",
+              status_code: 502,
+              request_id: "d".repeat(32),
+              reference: { evidence_id: evidenceId, record_index: 0 },
+            },
+          ],
+        },
+      },
+    }),
+  );
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(`/#${id}`);
+  await expect(
+    page.getByRole("heading", { name: "Evidence report", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("AI analysis unavailable", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Sources collected" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Evidence timeline" }),
+  ).toBeVisible();
+  await expect(page.getByText("Unknown", { exact: true })).toBeVisible();
+  await expect(page.getByText(/AI service returned HTTP 503/)).toBeVisible();
+  await page.screenshot({
+    path: "../work/dashboard-preview/evidence-report-failure-1440.png",
+    fullPage: true,
+  });
+  await page.setViewportSize({ width: 390, height: 1000 });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await page.screenshot({
+    path: "../work/dashboard-preview/evidence-report-failure-390.png",
+    fullPage: true,
+  });
+  await page
+    .getByRole("button", { name: /Log #0/ })
+    .first()
+    .click();
+  await expect(page.locator(".highlight")).toContainText(injection);
 });

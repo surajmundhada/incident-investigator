@@ -1,0 +1,23 @@
+{
+  "kind": "development-report-v6-offline-review",
+  "source_result_sha256": "f852272108dcc7b67cb144774c04b96e42ffafbff96045078a9eb5e2b871c73b",
+  "original_workflow": "bounded-investigator-v5",
+  "candidate_workflow": "bounded-investigator-v6",
+  "guard_result": "rejected_named_service_direct_reference_guard",
+  "advisory_findings": [
+    {
+      "code": "timeout_exclusion_needs_review",
+      "field": "hypotheses.0",
+      "message": "Verify the timeout exclusion. A short measured service duration alone does not exclude every timeout elsewhere in the request path."
+    },
+    {
+      "code": "successful_status_hypothesis_needs_review",
+      "field": "hypotheses.1",
+      "message": "This hypothesis cites only successful HTTP responses. Healthy-neighbor facts belong in observations; successful but slow requests may still support a latency hypothesis."
+    }
+  ],
+  "model_calls": 0,
+  "original_result_modified": false,
+  "semantic_quality_certified": false,
+  "limits": "One already-seen development output checked offline. The original v5 qualification remains attributed. No new model completion, held-out tuning, independent review or measured improvement is implied."
+}

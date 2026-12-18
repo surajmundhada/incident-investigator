@@ -2,6 +2,76 @@
 
 These short ADRs describe the current release. Historical planning/qualification notes follow and retain their original scope; newer source changes do not retroactively change frozen studies.
 
+## ADR: Remove the vulnerable serializer through upstream dependency changes
+
+Use compatible patched LangSmith/LangGraph SDK releases that replace orjson with meteorjson rather than vendoring a shim, ignoring advisory findings or removing required dependencies with --no-deps at runtime. Keep LangGraph core fixed, pin all replacements and check the installed graph as well as locks. Filelock and Vite receive targeted security updates. The rebuilt image must have no importable orjson and pass pip check/full regression; original model studies remain attributed to their historical package graph. See DEPENDENCY_REMEDIATION.md.
+
+## ADR: Isolate report-comparison evidence without changing the runtime default
+
+EvidenceReporter keeps bounded dependency collection by default. A constructor-only disabled_for_comparison setting is persisted in checkpoints and cannot change on resume. The new report-only executor freezes source/capture/runbook/schema/model versions, reserves starts before sending, owns each plan once, retains all intended rows and stops the whole phase on its first error. Pacing precedes the per-episode clock. Scripted simulation is separate from hosted results. This permits a fair caller-only/RAG/bounded/eager comparison without silently giving downstream evidence to baselines. See REPORT_COMPARISON_PROTOCOL.md. No runtime UI switch, automatic retry or paid fallback is added.
+
+## ADR: Keep citation checks narrow and version report-only review
+
+The successful v1 JSON result exposed a same-request claim with only one directly cited side and a two-request hypothesis with uneven caller coverage. New report-only v2 asks for single-request claims within the existing five-reference bound. Add code-owned advisory hints for selected request-ID/source coverage patterns and keep a causal-limit notice. Do not append guessed citations, rewrite a report or make another model request to repair it. Exact reference/status rejection remains separate from semantic review; equal source coverage and zero hints still do not prove support. Preserve native-agent behavior and original results. Completed v1 checkpoints return unchanged; pending reservations stop as unknown; unfinished prior-version collection cannot continue under the new prompt. See REPORT_QUALITY.md.
+
+## ADR: Make deterministic evidence reports the default; separate optional JSON analysis
+
+Native final-tool generation failed repeatedly despite successful evidence collection. Default to a bounded deterministic collection/report pipeline with saved status observations, timeline, availability and runbook links. Optional AI gets one report-only JSON request, local citation checks and no tool declarations. Failures retain useful code-generated evidence without accepted model hypotheses. Version/checkpoint the new workflow separately; keep the old agent explicit experimental mode and preserve all earlier studies. This reduces reliance on tool-format generation, but does not establish hosted or semantic reliability. See RELIABLE_REPORTS.md.
+
+## ADR: Isolate baselines and expose acquisition provenance
+
+The new development protocol explicitly disables automatic acquisition for caller-only and eager comparison arms, while preserving bounded acquisition as the production default. Persist the setting and stop on resume mismatch. Count initial, policy-selected and model-selected tool starts separately rather than calling all reads agent decisions. Freeze a new protocol and block old-protocol execution under changed source; retain historical results. Prepare/simulate locally before requesting a new hosted cap. See EVIDENCE_COMPARISON_PROTOCOL.md.
+
+## ADR: Acquire bounded dependency evidence before accepting a narrow caller-only report
+
+Prospective v8 deterministically follows structured failing caller edges within the pinned direct-dependency scope before reasoning. At most two automatic services share existing tool/time budgets and durable read/checkpoint ownership. A valid provisional hypothesis can trigger the same acquisition only with remaining reasoning capacity; no rejected-draft repair or failed-provider retry is added. Preserve explicit empty, unavailable and uncollected statuses, and distinguish policy reads from model tool choices. This trades bounded latency/context growth for better evidence coverage; it does not establish diagnosis quality. See EVIDENCE_COMPLETENESS.md. Historical v7 outputs remain unchanged and the running review worker is not upgraded by this source change.
+
+## ADR: Preserve capture timestamp precision at admission
+
+Pass the API-provided numeric captured boundaries unchanged when submitting an incident. JavaScript Date serializes only milliseconds and could move a microsecond-precision start outside declared coverage, which the backend correctly rejected. Keep live-window ISO serialization and stable retry bodies. Do not pad captures or weaken coverage validation to hide the UI conversion error.
+
+## ADR: Bound a live dashboard demonstration to one selected job
+
+Keep the ordinary review worker credential-free and paused while one UI incident is queued. A one-off immutable-image worker claims only the explicitly approved investigation/snapshot and reuses PostgreSQL's existing leases, fencing, checkpoints and per-job call reservations. This avoids a new global budget store or opening the whole queue to hosted calls. Pace before reservation, then recheck lease/time to avoid sending after cancellation while waiting. Preserve process/unknown outcomes and restore the normal worker only after terminal state. Preparation imports an already-seen capture and makes zero model calls; runtime execution requires its own explicit cap.
+
+## ADR: Preserve checked observations when a final draft is rejected
+
+A bad hypothesis must not make otherwise useful saved observations disappear. Prospective v7 checks each observation independently, retains only passing fields in a partial/inconclusive report, and drops the unaccepted model summary, hypotheses, checks and guidance claims. Store the retained fields with lease-fenced checkpoint state; resume does not call the model again. Keep invalid_model_action and an explicit rejection flag. Do not auto-append citations, rewrite claims or label the result a completed generated report. Report-review-v2 and the workflow version distinguish this from the original v5/v6 outcomes.
+
+## ADR: Narrow citation rejection plus advisory semantic review
+
+After self-review of an already-seen development output, enforce exact named-service/status claims against their field's own references, distinguishing caller dependency status from caller response. Do not turn every successful-status hypothesis into a hard failure: a 200 response may still be too slow. Instead add code-owned review hints for success-only hypotheses and selected timeout-exclusion phrases, render them as review findings and leave the generated evidence/report intact. A flag is not a semantic verdict; no flags is not certification. Bump the prospective workflow to v6 and retain original v5 results. Keep invalid actions on the existing stop path, without automatic repair calls.
+
+## ADR: Explicit Groq alternative, not automatic failover
+
+After Gemini returned HTTP 503, prepare a separate fixed-origin Groq adapter using the same approved prompt, trusted context, schema and typed graph reply. Explicit AGENT_MODE chooses a provider; defaults and missing-credential failures do not select another one. Disable automatic retries, redirects and environment proxies; retain usage/status safely and reject incomplete/multiple/disallowed calls. Add model-boundary-v4 for Groq key patterns, retaining historical versions. Qualification is a separately approved one-start controlled report, not a continuation of a stopped Gemini experiment or permission to enable a runtime. No new SDK is needed beyond the existing pinned HTTP client.
+
+## ADR: Compare against eager and deterministic evidence acquisition
+
+Do not compare an agent only with an LLM deprived of downstream evidence. Freeze a separate eager permitted-service baseline with the same incident, model, schema and initial guidance, while measuring its acquisition cost. Also qualify a deterministic dependency follower offline. It can match eager error-pair coverage in the tiny controlled example, so neither that example nor a failed model batch justifies an agent-superiority claim. Preserve provider errors, fallback states and unattempted episodes separately. Keep automated reference/coverage checks distinct from semantic review and never fabricate reviewer independence.
+
+## ADR: Enable review RAG without copying runtime secrets or weights
+
+Allow an explicit local model-directory argument in the isolated launcher. Validate the existing locked artifacts, persist only the ignored path, mount weights read-only and include the retrieval stage/indexer. Preserve API archive volumes when replacing its model mount. Leave the worker's hosted inference disabled and cache off. This makes local RAG review reproducible while avoiding implicit reuse of original credentials/cloud configuration. A real connected onboarding/retrieval/archive check covers the mount interaction.
+
+## ADR: Preserve failed qualification and avoid a favorable-metric rollout
+
+Use a separately source-pinned, development-only runner after explicit approval, reserve each provider start before sending, and stop the batch on the first provider/unknown outcome. Retain failed/not-attempted episodes. A new authored retrieval diagnostic and cache reproduction test mechanics; neither selects a ranking against old held-out questions. Semantic and hybrid tied on the diagnostic and cached unique queries became slower, so existing baseline/default-off decisions stand. Independent semantic review cannot be replaced by reference validation.
+
+## ADR: Promote the approved Overview to a shared workspace design
+
+After user approval of the Overview reference, extract its tokens and primitives into one shared stylesheet and reusable PageHeader, SectionCard, StatCard, DataTable, StatusPill and state components. Keep request/data ownership in existing feature components and pass values/actions through presentation props. Share one collapsing workspace shell instead of per-route nav/header copies. Use neutral skeletons and explicit unavailable/empty states; Evaluation retains synchronous bundled results rather than a fake fetching delay. Read-only metric tables have no invented chevron action, and no new chart data is fabricated. See UI_DESIGN_SYSTEM.md for the rollout and verification.
+
+## ADR: Isolate the Overview design preview
+
+Use a route-specific presentation shell, prefixed Tailwind utilities and no global Preflight while the user reviews one redesigned page. Keep original state, selectors, network handlers and other route presentations intact. Place the existing controlled search in a top-bar portal instead of moving its filtering ownership. Local shadcn primitives retain upstream attribution; native dialog supplies mobile navigation focus/Escape behavior. A later shared-theme migration requires separate review rather than silently restyling the entire app.
+
+## ADR: Isolated review integration and source-bound semantic review
+
+Integrate the current feature branch through a separate named Compose project and generated ignored credentials instead of migrating the original developer runtime. Fixed alternate loopback ports and explicit disabled model/local-archive configuration make side-by-side review repeatable without inheriting provider/cloud keys. An environment-selected Vite origin is limited to HTTP 127.0.0.1. The workspace is an evidence-only integration profile; it does not replace RAG/model evaluation.
+
+Generate reviewer packets from saved attempted episodes only, preserving errors and excluding untouched capture contents/labels. Mask method/case identifiers while acknowledging evidence/style leakage. Validate packet hashes against frozen source bytes, retain every field/episode and withhold aggregate grades until review completion. Field-level review is useful for identifying unsupported content but is not an atomic-claim metric or a completed method comparison. Any new candidate/provider experiment needs a separate source lock, budget and output directory.
+
 ## ADR: At-least-once jobs
 
 Use PostgreSQL for atomic incident/job admission and leased work instead of a separate queue broker. A committed job can be reclaimed after interruption, so reads may repeat. Accept at-least-once execution; deduplicate admission and protect durable writes. A separate broker would add delivery and dual-write concerns before there is measured need.
@@ -33,6 +103,18 @@ model-boundary-v3 adds AWS secret/session and alert-webhook aliases in assignmen
 ## ADR: S3 policy template
 
 The public IAM policy uses ${ARTIFACT_S3_BUCKET}. The operator launcher validates the bucket name, renders the expected policy and compares actual permissions before obtaining scoped credentials. Download verification derives its expected regional host from configuration. No bucket/account identifier or credential is required in public source. Existing running launchers must be restarted explicitly to load changed source; release verification does not alter them.
+
+## ADR: Reviewed export identity
+
+Prepare a separate deterministic sharing copy and bind download/archive to its checksum and omission options. Store the version/options in a dedicated object-key segment to reconstruct an interrupted spool without changing old artifact rows. Preserve original records and reference positions. Pattern redaction is not a privacy guarantee, and a checksum is not human authorization. See WORKSPACE_CONTROLS.md.
+
+## ADR: Database-owned admission limits
+
+Use a PostgreSQL transaction advisory lock for idempotency recheck, queue/rate counting and insertion across API processes. Keep Redis optional and disposable rather than introducing it as an admission authority. Replays consume no new slot; capacity rejections carry retry guidance. ASGI byte caps precede JSON parsing. Counts limit admitted work, not provider billing.
+
+## ADR: Separate process and job observations
+
+Persist small opaque process heartbeats separately from job leases. A recent heartbeat does not establish readiness; an expired lease is recoverable work, not proof of process death. Read-only database aggregates expose backlog/stop metadata without source, Redis or cloud probes. Retention and aggregate request concurrency remain explicit limits.
 
 ## Historical decisions and qualification notes
 

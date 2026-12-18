@@ -9,11 +9,11 @@ from investigator.catalog import (
     permitted_services,
 )
 
-SECURITY_VERSION = "model-boundary-v3"
+SECURITY_VERSION = "model-boundary-v4"
 REDACTED = "[REDACTED]"
 _NAME = (
     r"(?:aws[_-]?secret[_-]?access[_-]?key|aws[_-]?session[_-]?token|"
-    r"alert[_-]?webhook[_-]?token|api[_-]?key|access[_-]?token|refresh[_-]?token|"
+    r"groq[_-]?api[_-]?key|alert[_-]?webhook[_-]?token|api[_-]?key|access[_-]?token|refresh[_-]?token|"
     r"password|passwd|secret|client[_-]?secret|authorization|cookie|set-cookie)"
 )
 _SENSITIVE_KEY = re.compile(r"^" + _NAME + r"$", re.I)
@@ -22,6 +22,7 @@ _ASSIGNMENT = re.compile(
 )
 _PATTERNS = [
     re.compile(r"(?i)\b(?:Bearer|Basic)\s+[a-z0-9._~+/=-]+"),
+    re.compile(r"\bgsk_[A-Za-z0-9]{20,}\b"),
     re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b"),
     re.compile(r"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b"),
     re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}\b"),

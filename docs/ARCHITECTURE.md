@@ -2,6 +2,14 @@
 
 This is the local release architecture. The app is unauthenticated and must remain bound to loopback. Metrics/traces backends, Kubernetes, automatic remediation, public hosting and tenant isolation are outside this diagram. S3 is optional real cloud storage; the application itself runs locally.
 
+## Current default
+
+The evidence-report-v2 worker collects bounded evidence deterministically and saves a usable report with timeline and source states. Optional structured AI is disabled by default; one approved controlled dashboard request completed, with semantic/citation limits recorded separately. The v2 report-only path completed an eight-episode controlled replay comparison with known citation/semantic limits; the actual saved dashboard example remains v1. See REPORT_COMPARISON_RESULTS.md. The native-tool agent is experimental. See REPORT_QUALITY.md, RELIABLE_REPORTS.md and PROJECT_WALKTHROUGH.md.
+
+## Earlier prospective v8 evidence collection
+
+The tested v8 source adds a deterministic dependency-evidence gate before reasoning. Structured failing caller edges can schedule at most two direct-dependency log reads using the existing scoped tools, lease-fenced checkpoints and total budgets. A valid provisional draft can trigger the same gate while another reasoning turn fits. Code-owned coverage distinguishes collected, empty, unavailable and uncollected logs. Policy reads are not model-selected tool use. The running saved v7 demo remains unchanged; see EVIDENCE_COMPLETENESS.md for source qualification and limits.
+
 ## Components
 
 ```mermaid
@@ -10,9 +18,18 @@ flowchart TB
     Alerts[Token-authenticated local alert ingress] --> API
     MCP[Read-only local stdio MCP] --> API
     API --> PG[(PostgreSQL state and pgvector)]
-    PG --> Worker[Leased LangGraph worker]
+    PG --> Worker[Leased evidence report worker]
     Worker --> Tools[Typed read-only tools]
-    Worker --> Model[Opt-in Gemini HTTPS adapter]
+    Worker -. optional .-> Model[One structured JSON report]
+    Worker --> Fallback[Code-generated evidence report and timeline]
+    Model --> Validation[Local schema and reference checks]
+    Model -. errors .-> Fallback
+    PG -. explicit experimental mode .-> Agent[Bounded LangGraph tool workflow]
+    Agent --> Tools
+    Agent --> Native[Explicit native Gemini or Groq tool adapter]
+    Validation --> PG
+    Validation -. rejected .-> Fallback
+    Fallback --> PG
     Tools --> Logs[Fixed log source or pinned captured logs]
     Tools --> RAG[Scoped runbook retrieval]
     RAG --> PG
@@ -99,3 +116,14 @@ flowchart TB
 ```
 
 Object identity is deterministic per investigation, backend and content. Migration 0008 changed metadata uniqueness from object key alone to `(backend, object_key)`, allowing independent local and S3 copies. A later uploader can recognize an already successful object write. This reconciles two stores without asserting a distributed transaction. S3 downloads expire after 300 seconds; possession of the URL grants access during its validity. The unauthenticated local API is still a trusted local boundary. Checksum verification proves byte integrity, not privacy or semantic claim support.
+
+
+## Workspace controls increment
+
+The API now applies mutation-body byte limits before parsing and database-owned global admission caps before atomic insertion. Optional reviewed sharing exports pass through the same leased uploader as raw archives while preserving distinct content identities. Worker/uploader/indexer process heartbeats and read-only queue/archive aggregates are documented in [workspace controls](WORKSPACE_CONTROLS.md); heartbeat freshness never replaces lease ownership.
+
+## Prospective report review
+
+Workflow v6 adds narrow direct named-service/status evidence checks and code-owned report-review-v1 hints after draft validation. The dashboard displays advisory findings without rewriting model text. These checks are not a semantic judge; successful but slow responses remain eligible for a hypothesis with review. See REPORT_REVIEW.md. Original v5 model results remain attributed and unchanged; no new v6 hosted result is implied.
+
+Workflow v7 additionally retains independently checked observations after final-draft rejection, as partial/inconclusive output with no accepted hypothesis or original model summary. Retained fields are saved in lease-fenced checkpoints and do not require another model call to resume. Report-review-v2 marks the rejection visibly. The isolated review runtime is at v7 with inference disabled; no new live v7 result is implied.

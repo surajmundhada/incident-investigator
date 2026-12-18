@@ -1,0 +1,31 @@
+{
+  "kind": "structured-report-comparison-v1-local-gates",
+  "date": "2026-11-06",
+  "backend_checks": 483,
+  "backend_skips": 0,
+  "backend_seconds": 33.12,
+  "backend_scope": "Existing all-SDK verification image; read-only clean backend/test/script mounts; real isolated PostgreSQL/Redis; RAM tmpfs",
+  "simulation_episodes": 8,
+  "simulation_provider_starts": 0,
+  "simulation_status": "completed",
+  "plan_sha256": "627e5f3d6bf82ae6a96d7d5533994c031e62409aaf3fc7f0c2b52f1438ac5f97",
+  "workflow": "evidence-report-v2",
+  "prompt_hash": "3b52fd748c3df67ff4a8bb02198485645d1dc35a464c65f3de0e464e3cce7a95",
+  "hosted_approval": "new eight-start request pending; zero starts authorized by preparation",
+  "limits": "Scripted controls test acquisition/isolation and counters, not model quality. C: is full; new test output is on E: and container temp is in RAM. Initial Windows tests failed on full C:, and an unsupported Compose CLI flag was corrected via a tmpfs override. No deletion performed.",
+  "fresh_clone_frontend_install": "passed",
+  "fresh_clone_frontend_build": "passed",
+  "fresh_clone_browser_checks": 31,
+  "fresh_clone_browser_seconds": 46.7,
+  "fresh_clone_compose": "blocked: Docker engine ping HTTP 500 while C: has 0 free bytes",
+  "current_environment": {
+    "review_api": {
+      "reachable": false
+    },
+    "dashboard": {
+      "reachable": true,
+      "http_status": 200
+    }
+  },
+  "new_hosted_starts": 0
+}

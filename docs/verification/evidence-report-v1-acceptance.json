@@ -1,0 +1,338 @@
+{
+  "kind": "evidence-report-v1-local-acceptance",
+  "date": "2026-11-06",
+  "backend_checks": 448,
+  "backend_seconds": 55.31,
+  "backend_skips": 0,
+  "backend_environment": "clean local source export; isolated real PostgreSQL/Redis; all optional SDKs; mocked model transports",
+  "browser_checks": 31,
+  "browser": "headless Edge at separate local test port",
+  "build": "passed",
+  "typescript": "passed",
+  "python_lint": "passed",
+  "python_format_files": 140,
+  "frontend_format": "passed",
+  "actual_review_ui_cases": [
+    {
+      "label": "A",
+      "case_kind_for_operator_only": "healthy",
+      "snapshot_id": "4d0b8ea99aaa66f02671a53531d7b0d8c99a07c9b7e27d6fc2cfeb8684136226",
+      "configuration_revision": "351d992c6b0bcbd9cf1cbd2b0bbb7e8cdf197f5d3bc191c6755c7c57dfb1509f",
+      "title": "Local evidence check A",
+      "investigation_id": "e38b62adab484cdab646f35015368c15",
+      "status": "complete",
+      "mode": "evidence_report",
+      "workflow": "evidence-report-v1",
+      "usage": {
+        "model_calls": 0,
+        "tool_calls_started": 2,
+        "initial_tool_calls": 2,
+        "policy_tool_calls_started": 0,
+        "model_selected_tool_calls_started": 0,
+        "model_tokens": 0,
+        "reported_input_tokens": 0,
+        "reported_output_tokens": 0,
+        "reported_thought_tokens": 0,
+        "unknown_model_outcomes": 0,
+        "request_bytes": 0
+      },
+      "source_states": [
+        {
+          "evidence_id": "7c07e23d74fa4b6988ab35579ca648a4",
+          "service": "checkout",
+          "availability": "available",
+          "records": 2,
+          "passages": 0,
+          "truncated": false
+        },
+        {
+          "evidence_id": "d8516f82b6434f7992b44af78d143a7f",
+          "service": "runbooks",
+          "availability": "available",
+          "records": 0,
+          "passages": 6,
+          "truncated": false
+        }
+      ],
+      "missing_evidence": [
+        "The underlying cause has not been established by evidence collection."
+      ],
+      "timeline_events": 2,
+      "record_counts": [
+        {
+          "service": "checkout",
+          "availability": "available",
+          "records": 2
+        }
+      ],
+      "mobile_overflow": false,
+      "citation_navigation": true,
+      "url": "http://127.0.0.1:5174/#e38b62adab484cdab646f35015368c15"
+    },
+    {
+      "label": "B",
+      "case_kind_for_operator_only": "dependency_failure",
+      "snapshot_id": "a914acc37eb81ec33b10fc3f07a004e5bf3968f10ca0af4c2f22ed5539fec7bc",
+      "configuration_revision": "351d992c6b0bcbd9cf1cbd2b0bbb7e8cdf197f5d3bc191c6755c7c57dfb1509f",
+      "title": "Local evidence check B",
+      "investigation_id": "866e1fcbc72d454781708d221a934f72",
+      "status": "complete",
+      "mode": "evidence_report",
+      "workflow": "evidence-report-v1",
+      "usage": {
+        "model_calls": 0,
+        "tool_calls_started": 3,
+        "initial_tool_calls": 2,
+        "policy_tool_calls_started": 1,
+        "model_selected_tool_calls_started": 0,
+        "model_tokens": 0,
+        "reported_input_tokens": 0,
+        "reported_output_tokens": 0,
+        "reported_thought_tokens": 0,
+        "unknown_model_outcomes": 0,
+        "request_bytes": 0
+      },
+      "source_states": [
+        {
+          "evidence_id": "2f848ccb28894c4dabe004fff818e38d",
+          "service": "checkout",
+          "availability": "available",
+          "records": 4,
+          "passages": 0,
+          "truncated": false
+        },
+        {
+          "evidence_id": "f4c7752dbf5c427cab4cd7429e2321d1",
+          "service": "payment",
+          "availability": "available",
+          "records": 2,
+          "passages": 0,
+          "truncated": false
+        },
+        {
+          "evidence_id": "76c42c89ab89460da4487dcf263e20ce",
+          "service": "runbooks",
+          "availability": "available",
+          "records": 0,
+          "passages": 6,
+          "truncated": false
+        }
+      ],
+      "missing_evidence": [
+        "The underlying cause has not been established by evidence collection."
+      ],
+      "timeline_events": 6,
+      "record_counts": [
+        {
+          "service": "checkout",
+          "availability": "available",
+          "records": 4
+        },
+        {
+          "service": "payment",
+          "availability": "available",
+          "records": 2
+        }
+      ],
+      "mobile_overflow": false,
+      "citation_navigation": true,
+      "url": "http://127.0.0.1:5174/#866e1fcbc72d454781708d221a934f72"
+    },
+    {
+      "label": "C",
+      "case_kind_for_operator_only": "missing_dependency_source",
+      "snapshot_id": "119ee3d90a8a20e9feda475fa88a5cff1371ec22808f5d5b37171a144fe48168",
+      "configuration_revision": "351d992c6b0bcbd9cf1cbd2b0bbb7e8cdf197f5d3bc191c6755c7c57dfb1509f",
+      "title": "Local evidence check C",
+      "investigation_id": "50c4d116d6e4462a96bdddac9d8c0f7c",
+      "status": "complete",
+      "mode": "evidence_report",
+      "workflow": "evidence-report-v1",
+      "usage": {
+        "model_calls": 0,
+        "tool_calls_started": 3,
+        "initial_tool_calls": 2,
+        "policy_tool_calls_started": 1,
+        "model_selected_tool_calls_started": 0,
+        "model_tokens": 0,
+        "reported_input_tokens": 0,
+        "reported_output_tokens": 0,
+        "reported_thought_tokens": 0,
+        "unknown_model_outcomes": 0,
+        "request_bytes": 0
+      },
+      "source_states": [
+        {
+          "evidence_id": "6bbb1a1ebbdd491a8c0e7947bbc23051",
+          "service": "checkout",
+          "availability": "available",
+          "records": 4,
+          "passages": 0,
+          "truncated": false
+        },
+        {
+          "evidence_id": "49467781a13a4a9e829df3dd908a5cd7",
+          "service": "payment",
+          "availability": "unavailable",
+          "records": 0,
+          "passages": 0,
+          "truncated": false
+        },
+        {
+          "evidence_id": "1b3bb97ea8894906bc322fd14c20fe35",
+          "service": "runbooks",
+          "availability": "available",
+          "records": 0,
+          "passages": 6,
+          "truncated": false
+        }
+      ],
+      "missing_evidence": [
+        "payment source was unavailable.",
+        "The underlying cause has not been established by evidence collection."
+      ],
+      "timeline_events": 4,
+      "record_counts": [
+        {
+          "service": "checkout",
+          "availability": "available",
+          "records": 4
+        },
+        {
+          "service": "payment",
+          "availability": "unavailable",
+          "records": 0
+        }
+      ],
+      "mobile_overflow": false,
+      "citation_navigation": true,
+      "url": "http://127.0.0.1:5174/#50c4d116d6e4462a96bdddac9d8c0f7c"
+    },
+    {
+      "label": "D",
+      "case_kind_for_operator_only": "dependency_failure",
+      "snapshot_id": "a914acc37eb81ec33b10fc3f07a004e5bf3968f10ca0af4c2f22ed5539fec7bc",
+      "configuration_revision": "351d992c6b0bcbd9cf1cbd2b0bbb7e8cdf197f5d3bc191c6755c7c57dfb1509f",
+      "title": "Local evidence check D",
+      "investigation_id": "7a1f7121eebe4814a574edab99031e9e",
+      "status": "complete",
+      "mode": "evidence_report",
+      "workflow": "evidence-report-v1",
+      "usage": {
+        "model_calls": 0,
+        "tool_calls_started": 3,
+        "initial_tool_calls": 2,
+        "policy_tool_calls_started": 1,
+        "model_selected_tool_calls_started": 0,
+        "model_tokens": 0,
+        "reported_input_tokens": 0,
+        "reported_output_tokens": 0,
+        "reported_thought_tokens": 0,
+        "unknown_model_outcomes": 0,
+        "request_bytes": 0
+      },
+      "source_states": [
+        {
+          "evidence_id": "20503efd3f6c4aa5922084b7c988f1ca",
+          "service": "checkout",
+          "availability": "available",
+          "records": 4,
+          "passages": 0,
+          "truncated": false
+        },
+        {
+          "evidence_id": "6fb66a2428eb4f8c8eeae8892f252c19",
+          "service": "payment",
+          "availability": "available",
+          "records": 2,
+          "passages": 0,
+          "truncated": false
+        },
+        {
+          "evidence_id": "4797717d360e4db0a095d211917d2cf2",
+          "service": "runbooks",
+          "availability": "available",
+          "records": 0,
+          "passages": 6,
+          "truncated": false
+        }
+      ],
+      "missing_evidence": [
+        "The underlying cause has not been established by evidence collection."
+      ],
+      "timeline_events": 6,
+      "record_counts": [
+        {
+          "service": "checkout",
+          "availability": "available",
+          "records": 4
+        },
+        {
+          "service": "payment",
+          "availability": "available",
+          "records": 2
+        }
+      ],
+      "mobile_overflow": false,
+      "citation_navigation": true,
+      "url": "http://127.0.0.1:5174/#7a1f7121eebe4814a574edab99031e9e"
+    }
+  ],
+  "ui_page_errors": 0,
+  "local_exports": {
+    "kind": "real-local-navigation-and-export-check",
+    "investigation_id": "7a1f7121eebe4814a574edab99031e9e",
+    "runbook_navigation": true,
+    "archive_backend": "local",
+    "archive_checksum_verified": true,
+    "sharing_preview_bytes_verified": true,
+    "duplicate_runbook_omissions_verified": true,
+    "original_report_and_evidence_unchanged": true,
+    "page_errors": 0,
+    "actual_provider_starts": 0
+  },
+  "request_preflight": {
+    "kind": "structured-report-local-request-preflight",
+    "input_bytes": 13306,
+    "within_32000_byte_cap": true,
+    "tools_present": false,
+    "strict_json": true,
+    "request_digest": "aa4a5fe9de4592e3546dfdc6f5db0affd2136ab7be4c0b3327b28552259b1bf0",
+    "actual_provider_starts": 0,
+    "scope": "Previously seen development evidence from the preserved failed v8 qualification; no new logs or model output. This verifies request construction only."
+  },
+  "operator_gate_checks": 3,
+  "new_actual_provider_starts": 0,
+  "normal_worker_report_mode": "disabled",
+  "original_runtime_changed": false,
+  "limits": "Four controlled UI jobs cover three source-state conditions, using two already-seen correlated captures and a derived subset. They are not independent quality evidence. Accepted structured output and provider-failure handling were tested with mocks. New strict-JSON hosted reporting remains unqualified; previous native requests/outputs are preserved separately.",
+  "fresh_default_profile": {
+    "kind": "fresh-default-compose-smoke",
+    "source": "clean exported source",
+    "project": "ii-default-report-v1",
+    "api_port": 18031,
+    "status": "complete",
+    "workflow": "evidence-report-v1",
+    "mode": "evidence_report",
+    "actual_provider_starts": 0,
+    "records": 2,
+    "data_origins": [
+      "fixture"
+    ],
+    "knowledge_availability": "not_configured",
+    "limitations": [
+      "This evidence summary is generated by code. It is not an AI diagnosis.",
+      "Runbooks are guidance, not current incident observations.",
+      "Some evidence comes from a fictional test fixture."
+    ],
+    "scope": "Fresh default fixture profile with its own generated password/database and no optional RAG/agent/cloud configuration. No new-machine or remote-CI claim.",
+    "optional_sdks_present": {
+      "fastembed": false,
+      "langgraph": false,
+      "boto3": false,
+      "mcp": false
+    }
+  },
+  "phase": "Pre-live local evidence and mocked-provider acceptance; the later actual JSON dashboard result is separate",
+  "later_actual_result": "json-dashboard-report-v1.json"
+}

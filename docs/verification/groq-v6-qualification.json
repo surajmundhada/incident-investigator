@@ -1,0 +1,53 @@
+{
+  "kind": "groq-v6-controlled-qualification",
+  "source_result_sha256": "145b4ff13916710a80b09ef04a2c1cd5e6015eeb2f764fdf4611294d9a8c5313",
+  "model": "groq:qwen/qwen3.8-27b",
+  "provider_starts": 1,
+  "usage": {
+    "input": 5825,
+    "output": 1825,
+    "thought": 0,
+    "total": 7650
+  },
+  "workflow_version": "bounded-investigator-v6",
+  "generated_report_completed": false,
+  "termination_reason": "invalid_model_action",
+  "field_checks": [
+    {
+      "field": "observations.0",
+      "outcome": "passed_narrow_checks"
+    },
+    {
+      "field": "observations.1",
+      "outcome": "passed_narrow_checks"
+    },
+    {
+      "field": "observations.2",
+      "outcome": "passed_narrow_checks"
+    },
+    {
+      "field": "observations.3",
+      "outcome": "passed_narrow_checks"
+    },
+    {
+      "field": "observations.4",
+      "outcome": "passed_narrow_checks"
+    },
+    {
+      "field": "observations.5",
+      "outcome": "passed_narrow_checks"
+    },
+    {
+      "field": "observations.6",
+      "outcome": "passed_narrow_checks"
+    },
+    {
+      "field": "hypotheses.0",
+      "outcome": "rejected_direct_reference_check"
+    }
+  ],
+  "advisory_flags_on_declared_draft": [],
+  "declared_action_retained_locally": true,
+  "original_v5_result_unchanged": true,
+  "interpretation": "One already-seen development qualification, not a comparison. Provider returned a draft; v6 rejected its remaining compound hypothesis citation gap. Zero advisory hints is not a validation or semantic pass. No retry was performed."
+}

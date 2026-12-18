@@ -1,3 +1,4 @@
+import { SectionCard } from "./components/workspace";
 import { useEffect, useState } from "react";
 import { api } from "./api";
 
@@ -9,6 +10,7 @@ type Artifact = {
   checksum: string;
   attempts: number;
   downloadable?: boolean;
+  export_kind?: string;
 };
 
 export function ArtifactPanel({ id }: { id: string }) {
@@ -64,7 +66,7 @@ export function ArtifactPanel({ id }: { id: string }) {
     }
   }
   return (
-    <section className="card">
+    <SectionCard>
       <div className="row">
         <h2>Saved archive</h2>
         {configured && (
@@ -74,16 +76,17 @@ export function ArtifactPanel({ id }: { id: string }) {
         )}
       </div>
       <p className="small muted">
-        Archives include the report and all saved evidence. Storage delivery
-        runs separately from diagnosis.
+        Original archives include the report and all saved evidence. Use a
+        reviewed sharing copy to omit sensitive fields. Storage delivery runs
+        separately from diagnosis.
       </p>
       {message && <p className="small muted">{message}</p>}
       {items.map((item) => (
         <div className="row" key={item.id}>
           <span className="small">
-            {item.backend} · {item.status.replaceAll("_", " ")} ·{" "}
-            {(item.size / 1024).toFixed(1)} KB · SHA-256{" "}
-            {item.checksum.slice(0, 12)}
+            {item.export_kind || "original"} · {item.backend} ·{" "}
+            {item.status.replaceAll("_", " ")} · {(item.size / 1024).toFixed(1)}{" "}
+            KB · SHA-256 {item.checksum.slice(0, 12)}
           </span>
           {item.status === "available" && item.downloadable !== false && (
             <a href={`/api/artifacts/${item.id}/download`}>Download archive</a>
@@ -100,6 +103,6 @@ export function ArtifactPanel({ id }: { id: string }) {
           )}
         </div>
       ))}
-    </section>
+    </SectionCard>
   );
 }

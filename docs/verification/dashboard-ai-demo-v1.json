@@ -1,0 +1,61 @@
+{
+  "kind": "dashboard-selected-demo-result",
+  "date": "2026-11-06",
+  "investigation_id": "d5da6e189d2f4ca191ecb15c2eda7042",
+  "submitted_through_dashboard": true,
+  "model": "groq:qwen/qwen3.8-27b",
+  "provider_starts": 2,
+  "status": "complete",
+  "mode": "agent_partial",
+  "termination_reason": "provider_request_failed",
+  "usage": {
+    "model_calls": 2,
+    "tool_calls_started": 3,
+    "model_tokens": 4772,
+    "reported_input_tokens": 4744,
+    "reported_output_tokens": 28,
+    "reported_thought_tokens": 0,
+    "unknown_model_outcomes": 1,
+    "request_bytes": 32706,
+    "reserved_output_tokens": 4096
+  },
+  "evidence": [
+    {
+      "source": "snapshot_log_adapter",
+      "service": "payment",
+      "availability": "available",
+      "records": 2,
+      "passages": 0
+    },
+    {
+      "source": "snapshot_log_adapter",
+      "service": "checkout",
+      "availability": "available",
+      "records": 4,
+      "passages": 0
+    },
+    {
+      "source": "versioned_runbooks",
+      "service": null,
+      "availability": "available",
+      "records": 0,
+      "passages": 6
+    }
+  ],
+  "actions": [
+    {
+      "name": "search_logs",
+      "outcome": "returned",
+      "http_status": null,
+      "provider_code": null
+    },
+    {
+      "name": null,
+      "outcome": "provider_request_failed",
+      "http_status": 400,
+      "provider_code": "tool_use_failed"
+    }
+  ],
+  "result_sha256": "8ed348db1b441437f0a188b050a8b40be74ac1657de9fcf3b1e88e9f7b86f9a9",
+  "limits": "One controlled development incident. First model call chose payment logs; second tool-format failure prevented final report. Not comparative quality or independent usefulness evidence. Missing second-call usage is not zero usage."
+}

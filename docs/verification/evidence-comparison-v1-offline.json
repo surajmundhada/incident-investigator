@@ -1,0 +1,229 @@
+{
+  "kind": "dependency-evidence-comparison-v1-offline",
+  "workflow": "bounded-investigator-v8",
+  "model_planned_only": "groq:openai/gpt-oss-120b",
+  "actual_provider_starts": 0,
+  "hosted_execution_enabled": false,
+  "planned_cases": 2,
+  "planned_methods": [
+    "initial_logs",
+    "initial_rag",
+    "deterministic_rag",
+    "eager_rag",
+    "bounded_agent"
+  ],
+  "scripted_episode_count": 10,
+  "acquisition_rows": [
+    {
+      "case": "129a2744bd47467ab2ca1f7df457a860",
+      "method": "initial_logs",
+      "policy": "disabled_for_comparison",
+      "scripted_decisions": 1,
+      "initial_reads": 1,
+      "policy_reads": 0,
+      "model_selected_reads": 0,
+      "completeness": {
+        "policy_version": "dependency-evidence-v1",
+        "mode": "disabled_for_comparison",
+        "automatic_services": [],
+        "services": []
+      },
+      "termination_reason": "report_completed"
+    },
+    {
+      "case": "129a2744bd47467ab2ca1f7df457a860",
+      "method": "initial_rag",
+      "policy": "disabled_for_comparison",
+      "scripted_decisions": 1,
+      "initial_reads": 2,
+      "policy_reads": 0,
+      "model_selected_reads": 0,
+      "completeness": {
+        "policy_version": "dependency-evidence-v1",
+        "mode": "disabled_for_comparison",
+        "automatic_services": [],
+        "services": []
+      },
+      "termination_reason": "report_completed"
+    },
+    {
+      "case": "129a2744bd47467ab2ca1f7df457a860",
+      "method": "deterministic_rag",
+      "policy": "bounded",
+      "scripted_decisions": 1,
+      "initial_reads": 2,
+      "policy_reads": 0,
+      "model_selected_reads": 0,
+      "completeness": {
+        "policy_version": "dependency-evidence-v1",
+        "mode": "bounded",
+        "automatic_services": [],
+        "services": []
+      },
+      "termination_reason": "report_completed"
+    },
+    {
+      "case": "129a2744bd47467ab2ca1f7df457a860",
+      "method": "eager_rag",
+      "policy": "disabled_for_comparison",
+      "scripted_decisions": 1,
+      "initial_reads": 4,
+      "policy_reads": 0,
+      "model_selected_reads": 0,
+      "completeness": {
+        "policy_version": "dependency-evidence-v1",
+        "mode": "disabled_for_comparison",
+        "automatic_services": [],
+        "services": []
+      },
+      "termination_reason": "report_completed"
+    },
+    {
+      "case": "129a2744bd47467ab2ca1f7df457a860",
+      "method": "bounded_agent",
+      "policy": "bounded",
+      "scripted_decisions": 2,
+      "initial_reads": 2,
+      "policy_reads": 0,
+      "model_selected_reads": 1,
+      "completeness": {
+        "policy_version": "dependency-evidence-v1",
+        "mode": "bounded",
+        "automatic_services": [],
+        "services": []
+      },
+      "termination_reason": "report_completed"
+    },
+    {
+      "case": "a2783e843d9b4864a9f9f913a1466de2",
+      "method": "initial_logs",
+      "policy": "disabled_for_comparison",
+      "scripted_decisions": 1,
+      "initial_reads": 1,
+      "policy_reads": 0,
+      "model_selected_reads": 0,
+      "completeness": {
+        "policy_version": "dependency-evidence-v1",
+        "mode": "disabled_for_comparison",
+        "automatic_services": [],
+        "services": [
+          {
+            "service": "payment",
+            "status": "uncollected",
+            "evidence_ids": [],
+            "truncated": false,
+            "reason": "disabled_for_comparison"
+          }
+        ]
+      },
+      "termination_reason": "report_completed"
+    },
+    {
+      "case": "a2783e843d9b4864a9f9f913a1466de2",
+      "method": "initial_rag",
+      "policy": "disabled_for_comparison",
+      "scripted_decisions": 1,
+      "initial_reads": 2,
+      "policy_reads": 0,
+      "model_selected_reads": 0,
+      "completeness": {
+        "policy_version": "dependency-evidence-v1",
+        "mode": "disabled_for_comparison",
+        "automatic_services": [],
+        "services": [
+          {
+            "service": "payment",
+            "status": "uncollected",
+            "evidence_ids": [],
+            "truncated": false,
+            "reason": "disabled_for_comparison"
+          }
+        ]
+      },
+      "termination_reason": "report_completed"
+    },
+    {
+      "case": "a2783e843d9b4864a9f9f913a1466de2",
+      "method": "deterministic_rag",
+      "policy": "bounded",
+      "scripted_decisions": 1,
+      "initial_reads": 2,
+      "policy_reads": 1,
+      "model_selected_reads": 0,
+      "completeness": {
+        "policy_version": "dependency-evidence-v1",
+        "mode": "bounded",
+        "automatic_services": [
+          "payment"
+        ],
+        "services": [
+          {
+            "service": "payment",
+            "status": "collected",
+            "evidence_ids": [
+              "1b39b8f634a14e2d9c859f3123415a94"
+            ],
+            "truncated": false
+          }
+        ]
+      },
+      "termination_reason": "report_completed"
+    },
+    {
+      "case": "a2783e843d9b4864a9f9f913a1466de2",
+      "method": "eager_rag",
+      "policy": "disabled_for_comparison",
+      "scripted_decisions": 1,
+      "initial_reads": 4,
+      "policy_reads": 0,
+      "model_selected_reads": 0,
+      "completeness": {
+        "policy_version": "dependency-evidence-v1",
+        "mode": "disabled_for_comparison",
+        "automatic_services": [],
+        "services": [
+          {
+            "service": "payment",
+            "status": "collected",
+            "evidence_ids": [
+              "644844d1072e4ed495bc91cb23acd60d"
+            ],
+            "truncated": false
+          }
+        ]
+      },
+      "termination_reason": "report_completed"
+    },
+    {
+      "case": "a2783e843d9b4864a9f9f913a1466de2",
+      "method": "bounded_agent",
+      "policy": "bounded",
+      "scripted_decisions": 2,
+      "initial_reads": 2,
+      "policy_reads": 1,
+      "model_selected_reads": 1,
+      "completeness": {
+        "policy_version": "dependency-evidence-v1",
+        "mode": "bounded",
+        "automatic_services": [
+          "payment"
+        ],
+        "services": [
+          {
+            "service": "payment",
+            "status": "collected",
+            "evidence_ids": [
+              "588c15c8f47945e28f518d1a9f0ffadb"
+            ],
+            "truncated": false
+          }
+        ]
+      },
+      "termination_reason": "report_completed"
+    }
+  ],
+  "guidance_revision": "78eb353e0c3c82ab99ecfd98f492a01cefcc5d79a21dde86979363cbe314782e",
+  "plan_file_digest": "4ebb876bc4f664d3ad582c5c42ad398fa8d097bfdae67f2c444338c1a5e817c5",
+  "plan_location": "ignored work/evidence-comparison-v1/plan/plan.json",
+  "limits": "Scripted acquisition and counter checks on two already-seen controlled cases. No hosted report quality, latency, token benefit, or method superiority was evaluated."
+}

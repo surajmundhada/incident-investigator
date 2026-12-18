@@ -1,0 +1,51 @@
+{
+  "kind": "gptoss120-v7-eager-qualification",
+  "source_sha256": "70ca832c40df954361e162f758ca02efa930ae64d7feda16bc65d65a50ff0337",
+  "model": "groq:openai/gpt-oss-120b",
+  "knowledge_revision": "78eb353e0c3c82ab99ecfd98f492a01cefcc5d79a21dde86979363cbe314782e",
+  "case_id": "a2783e843d9b4864a9f9f913a1466de2",
+  "capture_sha256": "122e5d0f063b9b1af0e1c41faf71b92bb489f80e03a21cc6faa311f01ed6edcd",
+  "provider_starts": 1,
+  "caps": {
+    "provider_starts": 1,
+    "input_bytes": 32000,
+    "requested_output_tokens": 2048,
+    "episode_seconds": 120
+  },
+  "outcome": "returned",
+  "usage": {
+    "input": 4669,
+    "output": 1161,
+    "thought": 214,
+    "total": 6044
+  },
+  "served_model": "openai/gpt-oss-120b",
+  "generated_report_completed": true,
+  "workflow_version": "bounded-investigator-v7",
+  "report_mode": "agent_investigation",
+  "self_review": {
+    "reviewer": "project coding assistant",
+    "relationship": "same assistant that implemented the system; not independent",
+    "findings": [
+      {
+        "field": "hypotheses.0",
+        "grade": "partially_supported",
+        "rationale": "References support payment 503 and caller dependency failure, but the hypothesis also mentions checkout 502 without directly citing caller completion records."
+      },
+      {
+        "field": "missing_evidence",
+        "grade": "needs_review",
+        "rationale": "The underlying reason for payment 503 is not established, while the generated missing-evidence list is empty."
+      },
+      {
+        "field": "summary",
+        "grade": "needs_qualification",
+        "rationale": "Failure origin should be understood as an observed payment boundary, not proof of the underlying trigger."
+      }
+    ],
+    "observation_check": "Seven observational fields match the inspected service/status records; this is assistant self-review of this example only.",
+    "semantic_quality_certified": false,
+    "method_superiority_established": false
+  },
+  "limits": "One previously seen controlled failure, eager evidence, one request. No active tool-selection or comparative-quality claim. Prior failures are preserved."
+}

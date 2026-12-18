@@ -1,0 +1,18 @@
+{
+  "kind": "dependency-evidence-v1-policy-replay",
+  "source_investigation": "4206e0aa3be34c71a0f1610881b69034",
+  "source_workflow": "bounded-investigator-v7",
+  "scope": "already-seen controlled development example; saved caller evidence only",
+  "policy_selected_service": "payment",
+  "coverage_before_collection": [
+    {
+      "service": "payment",
+      "status": "uncollected",
+      "evidence_ids": [],
+      "truncated": false
+    }
+  ],
+  "provider_starts": 0,
+  "tools_executed": 0,
+  "limits": "Offline policy selection replay, not an actual v8 model report or completed downstream collection."
+}

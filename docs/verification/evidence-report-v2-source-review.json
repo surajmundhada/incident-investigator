@@ -1,0 +1,213 @@
+{
+  "date": "2026-11-06",
+  "kind": "citation-v2-source-and-preservation-self-review",
+  "configured_secret_values_checked": 6,
+  "matching_files": [],
+  "protected_files": 87,
+  "changed_protected_files": [],
+  "saved_v1_report_unchanged": true,
+  "scope": "Exact configured-value scan plus frozen-file digests; not exhaustive privacy/security assurance",
+  "gitleaks_tree_alerts": 18,
+  "gitleaks_history_alerts": 14,
+  "scanner_alert_classification": [
+    {
+      "scope": "tree",
+      "file": "docs/verification/value-comparison-attempt-v1.json",
+      "line": 40,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "tree",
+      "file": "docs/verification/value-comparison-attempt-v1.json",
+      "line": 82,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "tree",
+      "file": "evaluation/baseline-v1/embedding-lock.json",
+      "line": 10,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "tree",
+      "file": "evaluation/baseline-v1/embedding-lock.json",
+      "line": 11,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "tree",
+      "file": "evaluation/baseline-v1/embedding-lock.json",
+      "line": 12,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "tree",
+      "file": "evaluation/diagnosis-v2/results/workflow-development/results.json",
+      "line": 13,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "tree",
+      "file": "docs/retrieval-development-results.json",
+      "line": 199,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "tree",
+      "file": "docs/retrieval-development-results.json",
+      "line": 200,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "tree",
+      "file": "docs/retrieval-development-results.json",
+      "line": 201,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "tree",
+      "file": "knowledge/embedding-lock.json",
+      "line": 10,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "tree",
+      "file": "knowledge/embedding-lock.json",
+      "line": 11,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "tree",
+      "file": "knowledge/embedding-lock.json",
+      "line": 12,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "tree",
+      "file": "docs/verification/interview-readiness-measurements.json",
+      "line": 610,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "tree",
+      "file": "docs/verification/interview-readiness-measurements.json",
+      "line": 652,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "tree",
+      "file": "evaluation/diagnosis-v2/results/workflow-heldout/results.json",
+      "line": 13,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "tree",
+      "file": "knowledge/reranker-lock.json",
+      "line": 9,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "tree",
+      "file": "knowledge/reranker-lock.json",
+      "line": 10,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "tree",
+      "file": "knowledge/reranker-lock.json",
+      "line": 11,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "history",
+      "file": "evaluation/baseline-v1/embedding-lock.json",
+      "line": 10,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "history",
+      "file": "evaluation/baseline-v1/embedding-lock.json",
+      "line": 11,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "history",
+      "file": "evaluation/baseline-v1/embedding-lock.json",
+      "line": 12,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "history",
+      "file": "docs/retrieval-development-results.json",
+      "line": 199,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "history",
+      "file": "docs/retrieval-development-results.json",
+      "line": 200,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "history",
+      "file": "docs/retrieval-development-results.json",
+      "line": 201,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "history",
+      "file": "evaluation/diagnosis-v2/results/workflow-development/results.json",
+      "line": 13,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "history",
+      "file": "evaluation/diagnosis-v2/results/workflow-heldout/results.json",
+      "line": 13,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "history",
+      "file": "knowledge/embedding-lock.json",
+      "line": 10,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "history",
+      "file": "knowledge/embedding-lock.json",
+      "line": 11,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "history",
+      "file": "knowledge/embedding-lock.json",
+      "line": 12,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "history",
+      "file": "knowledge/reranker-lock.json",
+      "line": 9,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "history",
+      "file": "knowledge/reranker-lock.json",
+      "line": 10,
+      "classification": "64-hex source/model filename checksum metadata"
+    },
+    {
+      "scope": "history",
+      "file": "knowledge/reranker-lock.json",
+      "line": 11,
+      "classification": "64-hex source/model filename checksum metadata"
+    }
+  ],
+  "deployed_workflow": "evidence-report-v2",
+  "deployed_worker_code_matches_source": true,
+  "normal_report_mode": "disabled",
+  "normal_provider_or_aws_key_present": false,
+  "saved_v1_db_report_unchanged": true,
+  "local_history_commits": 2,
+  "limits": "Self-review, configured-value matching, and selected scanner rules; not exhaustive security/privacy assurance. Source is uncommitted/unpushed. Full local test evidence is in evidence-report-v2-local.json."
+}

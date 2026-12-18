@@ -1,0 +1,43 @@
+{
+  "kind": "groq-v8-policy-qualification-v1",
+  "date": "2026-11-06",
+  "workflow": "bounded-investigator-v8",
+  "model": "groq:openai/gpt-oss-120b",
+  "case_id": "a2783e843d9b4864a9f9f913a1466de2",
+  "evidence_mode": "policy",
+  "provider_starts": 1,
+  "outcome": "provider_request_failed",
+  "http_status": 400,
+  "provider_code": "tool_use_failed",
+  "input_bytes": 17340,
+  "returned_usage": null,
+  "generated_report_completed": false,
+  "mode": "agent_partial",
+  "termination_reason": "provider_request_failed",
+  "initial_tool_calls": 2,
+  "policy_tool_calls_started": 1,
+  "model_selected_tool_calls_started": 0,
+  "unknown_model_outcomes": 1,
+  "evidence_completeness": {
+    "policy_version": "dependency-evidence-v1",
+    "mode": "bounded",
+    "automatic_services": [
+      "payment"
+    ],
+    "services": [
+      {
+        "service": "payment",
+        "status": "collected",
+        "evidence_ids": [
+          "2a0d856b1cc24128a29c777305150ad2"
+        ],
+        "truncated": false
+      }
+    ]
+  },
+  "initial_checkout_records": 4,
+  "collected_payment_records": 2,
+  "runbook_passages": 6,
+  "result_file_digest": "90fa8a78e7286d3f9e571f95c9c7657eae369321f389fa370ab0b9c31647d741",
+  "limits": "One approved Free-plan start on an already-seen controlled case, stopped on first error. No report draft returned, no semantic assessment or comparison possible. Missing usage is unknown, not zero tokens. The completed job contains a partial report, not successful AI generation. No retry or fallback; approval exhausted."
+}

@@ -1,3 +1,5 @@
+> Current feature-branch demo: follow [REVIEW_WORKSPACE.md](REVIEW_WORKSPACE.md) for the isolated API 18011/dashboard 5174, new sharing/Operations views and a three-minute walkthrough. It uses local archives and zero model calls. The S3 and historical-model instructions below remain optional, separate demonstrations; do not run them merely to show the new features.
+
 # Five-minute project demonstration
 
 Use this as a reproducible placement demo, with the measured limits in STATUS.md.

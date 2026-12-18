@@ -2,14 +2,14 @@
 
 Use three bullets on a one-page resume. Describe this as a local portfolio application with a private S3 integration, not a public production platform. Measurements below are historical and scoped; STATUS.md records the current build and outstanding verification.
 
-## Final Amazon SDE Intern version
+## Current Amazon SDE Intern version
 
 **AI Incident Investigator | Personal Project**
 
-Python, FastAPI, PostgreSQL/pgvector, LangGraph, Redis, AWS S3, Docker.
+Python, FastAPI, PostgreSQL/pgvector, Redis, AWS S3, Docker. Experimental agent: LangGraph.
 
 - Built a PostgreSQL-backed processing pipeline for AI incident investigation, atomically admitting incidents and jobs; implemented idempotency keys, worker leases and fencing tokens to deduplicate submissions and reject stale writes during recovery.
-- Implemented a bounded LangGraph investigator with typed, read-only tools, enforcing application/service scope, observation windows and usage budgets; added report-reference validation and direct-citation HTTP-status consistency checks.
+- Built scoped hybrid RAG and bounded dependency-log collection with citation-linked reports; validated structured AI output against investigation-owned evidence and enforced read-only scope, observation windows and call/token/time budgets in code.
 - Built hybrid full-text/vector retrieval with reciprocal rank fusion; reduced local repeated-query p50 from 9.2 to 1.7 ms, retaining optional caching after measuring a 27.4% unique-query latency regression.
 
 Optional fourth bullet if this is the main project and space permits:
@@ -83,3 +83,9 @@ This is our application, inspired by Aurora/HolmesGPT, not a renamed fork. Libra
 Have the dashboard and saved example open, plus the architecture diagram, STATUS.md, CACHE.md, EVALUATION_PROGRESS.md and the relevant study results. Show a captured-log report, a citation, persisted progress, archive delivery/download and the cache operator view. Be able to explain one real bug: global object-key uniqueness prevented local and S3 copies from coexisting; migration 0008 changed uniqueness to (backend, object_key), with a populated upgrade test and backup.
 
 Do not claim production readiness, enterprise multi-tenancy, calibrated confidence, universal incident support, automatic remediation, comprehensive prompt-injection resistance, exactly-once execution, remote CI success or an external deployment unless separately verified.
+
+## Current workflow distinction
+
+The default is an evidence report plus separately enabled one-request structured AI analysis. The native-tool LangGraph workflow is experimental; do not present it as the default. The saved actual JSON success is v1 and has known citation gaps. The new report-only development comparison completed eight actual calls on two controlled cases, using 32,193 reported tokens. It found local citation differences and remaining gaps, not significant RAG superiority. Never add a quality improvement percentage from a scripted simulation or a test count.
+
+Optional interview evidence: compared four evidence-acquisition methods across two controlled cases with eight source-frozen model requests; all eight completed, while disclosed field review identified twelve partially supported fields. Keep this as a bounded development finding rather than a broad quality percentage. See REPORT_COMPARISON_RESULTS.md. No GitHub push or publication was performed during this work.

@@ -1,3 +1,11 @@
+import {
+  PageHeader,
+  LoadingSkeleton,
+  ErrorState,
+  EmptyState,
+} from "./components/workspace";
+import { Button } from "./components/ui/button";
+import { X } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api, date } from "./api";
 import type { ApplicationConfiguration, SnapshotSummary } from "./types";
@@ -135,12 +143,12 @@ export function NewIncident({
           snapshot_id: snapshot?.id || null,
           environment: configuration.environment,
           release: configuration.release,
-          ends_at: end.toISOString(),
-          starts_at: new Date(
-            snapshot
-              ? snapshot.starts_at * 1000
-              : end.getTime() - Number(form.minutes) * 60000,
-          ).toISOString(),
+          ends_at: snapshot ? snapshot.ends_at : end.toISOString(),
+          starts_at: snapshot
+            ? snapshot.starts_at
+            : new Date(
+                end.getTime() - Number(form.minutes) * 60000,
+              ).toISOString(),
         }),
       };
     }
@@ -165,16 +173,39 @@ export function NewIncident({
         aria-modal="true"
         aria-labelledby="create-title"
       >
-        <div className="row">
-          <h2 id="create-title">Start an investigation</h2>
-          <button onClick={close} disabled={busy} aria-label="Close">
-            ×
-          </button>
-        </div>
-        <p className="muted">
-          Investigate a registered application using captured logs or the
-          connected demo. Uses the configured model when enabled.
-        </p>
+        <PageHeader
+          title="New investigation"
+          titleId="create-title"
+          subtitle="Describe a symptom and choose scoped evidence."
+          action={
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={close}
+              disabled={busy}
+              aria-label="Close"
+            >
+              <X size={16} />
+            </Button>
+          }
+        />
+        {loading && (
+          <LoadingSkeleton label="Loading application configurations" />
+        )}
+        {!loading && !error && !configurations.length && (
+          <EmptyState
+            message="No application configuration is available."
+            action={
+              <a
+                className="ds-secondary-link"
+                href="#applications"
+                onClick={close}
+              >
+                Register an application
+              </a>
+            }
+          />
+        )}
         <form onSubmit={submit}>
           <fieldset disabled={busy}>
             <label>
@@ -254,6 +285,7 @@ export function NewIncident({
               <label>
                 Affected service
                 <select
+                  aria-label="Affected service"
                   value={form.service}
                   onChange={(e) =>
                     setForm({ ...form, service: e.target.value })
@@ -316,11 +348,7 @@ export function NewIncident({
               Retrying an unchanged submission reuses its request key and time
               window.
             </p>
-            {error && (
-              <p className="error" role="alert">
-                {error}
-              </p>
-            )}
+            {error && <ErrorState message={error} />}
             <button
               className="primary wide"
               type="submit"

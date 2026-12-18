@@ -1,0 +1,94 @@
+{
+  "matrix": {
+    "kind": "groq-candidate-qualification-v1",
+    "max_provider_starts": 3,
+    "max_aggregate_input_bytes": 96000,
+    "max_requested_output_tokens": 6144,
+    "reported_token_stop": 30000,
+    "models": [
+      "qwen/qwen3.8-27b",
+      "openai/gpt-oss-20b",
+      "openai/gpt-oss-120b"
+    ],
+    "rows": [
+      {
+        "model": "qwen/qwen3.8-27b",
+        "state": "recorded",
+        "provider_starts": 1,
+        "input_bytes": 17998,
+        "outcome": "returned",
+        "http_status": null,
+        "provider_code": null,
+        "generated_report_completed": true,
+        "usage": {
+          "input": 5777,
+          "output": 1755,
+          "thought": 0,
+          "total": 7532
+        },
+        "result_sha256": "f852272108dcc7b67cb144774c04b96e42ffafbff96045078a9eb5e2b871c73b"
+      }
+    ],
+    "provider_starts": 1,
+    "input_bytes": 17998,
+    "reported_tokens": 7532,
+    "protocol_sha256": "5bbfc50e65446ade861a34f03707729e3cb12d500a1302955f06e3248a8ed531",
+    "operator_source_sha256": "c99d04af879036bedb3423dcbcf52e2192172bc023c6c34ccdee7bc6b35807f8",
+    "limits": "Development compatibility qualification; not a held-out or comparative quality result. Different explicit configurations only; no same-configuration retry or paid fallback.",
+    "stop": "qualified_report",
+    "qualified_model": "qwen/qwen3.8-27b"
+  },
+  "successful_qualification": {
+    "kind": "groq-one-report-qualification-v1",
+    "model": "groq:qwen/qwen3.8-27b",
+    "knowledge_revision": "78eb353e0c3c82ab99ecfd98f492a01cefcc5d79a21dde86979363cbe314782e",
+    "case_id": "a2783e843d9b4864a9f9f913a1466de2",
+    "capture_sha256": "122e5d0f063b9b1af0e1c41faf71b92bb489f80e03a21cc6faa311f01ed6edcd",
+    "provider_starts": 1,
+    "input_bytes": 17998,
+    "outcome": "returned",
+    "usage": {
+      "input": 5777,
+      "output": 1755,
+      "thought": 0,
+      "total": 7532
+    },
+    "served_model": "qwen/qwen3.8-27b",
+    "generated_report_completed": true,
+    "caps": {
+      "provider_starts": 1,
+      "input_bytes": 32000,
+      "requested_output_tokens": 2048,
+      "episode_seconds": 120
+    },
+    "limits": "One already-seen controlled failure, eagerly supplied evidence. Not active-agent or comparative quality qualification."
+  },
+  "self_review": {
+    "kind": "assistant-self-review-of-one-controlled-report",
+    "reviewer_relationship": "Same coding assistant that implemented the system; not independent",
+    "generated_report_completed": true,
+    "scope": "One already-seen controlled failure, eager evidence and RAG, one final-report request; no active tool selection tested",
+    "observed_strengths": [
+      "Payment failure boundary identified; underlying cause explicitly unknown",
+      "Separate checkout 502 and payment 503 observations have owned references",
+      "Runbook references resolve within the saved guidance"
+    ],
+    "flags": [
+      {
+        "field": "hypotheses.0",
+        "finding": "Compound explanation mentions inventory health without including inventory records among that hypothesis's direct supporting references. Other observation fields contain those records; this is incomplete direct citation coverage."
+      },
+      {
+        "field": "hypotheses.0",
+        "finding": "The statement that a sub-millisecond payment duration rules out a timeout is broader than these measurements establish. It needs qualification to the observed payment HTTP response and measured server interval."
+      },
+      {
+        "field": "hypotheses.1",
+        "finding": "Healthy inventory behavior is placed in hypotheses even though its text describes it as a healthy-neighbor observation; it belongs with observations."
+      }
+    ],
+    "semantic_quality_certified": false,
+    "method_superiority_established": false,
+    "ranking_or_prompt_changed_from_this_review": false
+  }
+}

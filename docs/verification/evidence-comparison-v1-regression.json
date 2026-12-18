@@ -1,0 +1,14 @@
+{
+  "workflow": "bounded-investigator-v8",
+  "backend_passed": 422,
+  "backend_seconds": 25.55,
+  "skips": 0,
+  "environment": "fresh source export, isolated PostgreSQL and Redis, all SDKs, scripted model",
+  "targeted_passed": 53,
+  "lint": "passed",
+  "format_files": 136,
+  "new_hosted_starts": 0,
+  "scripted_matrix_episodes": 10,
+  "runtime_updated": false,
+  "limits": "No live v8 qualification or hosted comparison has run. Browser checks were not rerun because no frontend code changed."
+}

@@ -1,0 +1,26 @@
+{
+  "kind": "one-request-synthetic-provider-diagnostic-v1",
+  "model": "gemini-3.5-flash-lite",
+  "max_provider_starts": 1,
+  "provider_starts": 1,
+  "no_private_incident_evidence": true,
+  "retry": false,
+  "paid_fallback": false,
+  "source_sha256": "21d0f2e169b779d98426763cff7345acec70f92d0bb50dcf6d7d4441524b15e5",
+  "request_sha256": "1c8daf31253956c31e2e000cbe7dd49c267ef2f4d005477ea4d4cdfbdbe43dbc",
+  "outcome": "returned",
+  "http_status": 200,
+  "usage": {
+    "input": 1745,
+    "output": 18,
+    "thought": 23,
+    "total": 1786
+  },
+  "decision": {
+    "name": "get_service_dependencies",
+    "arguments": {
+      "service": "checkout"
+    }
+  },
+  "served_model": "gemini-3.5-flash-lite"
+}

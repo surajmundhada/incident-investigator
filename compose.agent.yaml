@@ -4,10 +4,16 @@ services:
     build:
       target: agent
     environment:
+      INVESTIGATION_WORKFLOW: ${INVESTIGATION_WORKFLOW:-evidence_report}
+      REPORT_MODE: ${REPORT_MODE:-disabled}
+      REPORT_MODEL: ${REPORT_MODEL:-}
       AGENT_MODE: ${AGENT_MODE:-disabled}
       GEMINI_MODEL: ${GEMINI_MODEL:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GEMINI_FREE_TIER_CONFIRMED: ${GEMINI_FREE_TIER_CONFIRMED:-0}
+      GROQ_MODEL: ${GROQ_MODEL:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_FREE_TIER_CONFIRMED: ${GROQ_FREE_TIER_CONFIRMED:-0}
       LANGSMITH_TRACING: 'false'
       LANGCHAIN_TRACING_V2: 'false'
     mem_limit: 768m

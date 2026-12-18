@@ -1,0 +1,35 @@
+{
+  "kind": "gptoss-dashboard-demo-v1",
+  "date": "2026-11-06",
+  "investigation_id": "4206e0aa3be34c71a0f1610881b69034",
+  "model": "groq:openai/gpt-oss-120b",
+  "provider_starts": 1,
+  "status": "complete",
+  "mode": "agent_investigation",
+  "termination_reason": "report_completed",
+  "usage": {
+    "model_calls": 1,
+    "tool_calls_started": 2,
+    "model_tokens": 4745,
+    "reported_input_tokens": 3814,
+    "reported_output_tokens": 832,
+    "reported_thought_tokens": 99,
+    "unknown_model_outcomes": 0,
+    "request_bytes": 15659,
+    "reserved_output_tokens": 2048
+  },
+  "model_selected_additional_tools": 0,
+  "initial_log_records": 4,
+  "initial_runbook_passages": 6,
+  "declared_action": "finish_investigation",
+  "maximum_requests": 2,
+  "unused_requests_not_reused": 1,
+  "review": {
+    "reviewer_relationship": "project coding assistant; not independent",
+    "observations": "Narrow checkout/dependency status statements align with the saved caller records.",
+    "hypothesis": "Failure boundary is supported by caller dependency/completion records; underlying cause is not established.",
+    "missing_evidence": "Payment and inventory logs are correctly described as uncollected, not proven unavailable. Those logs were accessible through tools, but the model chose to finish without querying them."
+  },
+  "result_sha256": "7221649e593a9c821f8d9425839fa04f024583bb78052bc964a02e46bfc3eb02",
+  "limits": "One already-seen controlled development incident, not a comparative benchmark or proof of general reliability. Initial evidence collection occurred, but the model made no additional tool calls. No remaining budget may be reused after completion."
+}

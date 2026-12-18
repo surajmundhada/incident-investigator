@@ -25,6 +25,13 @@ def checksum(payload):
     return hashlib.sha256(payload).hexdigest()
 
 
+def artifact_policy_key(object_key):
+    parts = object_key.split("/")
+    if len(parts) == 6 and parts[:2] == ["exports", "v1"] and parts[-2].startswith("sanitized-"):
+        return parts[-2]
+    return None
+
+
 def serialize(value):
     # SQL row return order is unspecified; export identity must survive reconstruction.
     value = {**value, "evidence": sorted(value.get("evidence", []), key=lambda row: row["id"])}
@@ -118,7 +125,7 @@ class ArtifactManager:
 
     @staticmethod
     def describe(row):
-        return {
+        fields = {
             key: getattr(row, key)
             for key in (
                 "id",
@@ -132,6 +139,8 @@ class ArtifactManager:
                 "created_at",
             )
         }
+        fields["export_kind"] = "sanitized" if artifact_policy_key(row.object_key) else "original"
+        return fields
 
     def list(self, iid):
         self.repo.progress_status(iid)
@@ -160,11 +169,18 @@ class ArtifactManager:
             raise ValueError("Invalid artifact ID")
         return self.spool / (artifact_id + ".json")
 
-    def create(self, iid):
+    def create(self, iid, *, review=None):
         value = self.repo.investigation(iid)
         if value["status"] not in {"complete", "failed", "cancelled"}:
             raise Conflict("Wait for a terminal investigation before archiving")
-        payload = serialize(value)
+        if review is None:
+            payload = serialize(value)
+            policy_path = ""
+        else:
+            from .exports import reviewed_bytes
+
+            payload = reviewed_bytes(value, review)
+            policy_path = review.options.key() + "/"
         content_hash = checksum(payload)
         artifact_id = checksum((iid + ":" + self.objects.name + ":" + content_hash).encode())
         # Spool before admitting delivery; orphan spool files after DB failure are harmless.
@@ -179,7 +195,7 @@ class ArtifactManager:
                         checksum=content_hash,
                         size=len(payload),
                         backend=self.objects.name,
-                        object_key=f"exports/v1/{value['incident']['application']}/{iid}/{content_hash}.json",
+                        object_key=f"exports/v1/{value['incident']['application']}/{iid}/{policy_path}{content_hash}.json",
                     )
                     db.add(row)
                     db.flush()
@@ -238,7 +254,14 @@ class ArtifactManager:
             if not self.objects.verified(row.object_key, row.checksum, row.size):
                 path = self.spool_path(row.id)
                 if not path.exists():
-                    payload = serialize(self.repo.investigation(row.investigation_id))
+                    value = self.repo.investigation(row.investigation_id)
+                    policy_key = artifact_policy_key(row.object_key)
+                    if policy_key:
+                        from .exports import ExportOptions, export_bytes
+
+                        payload = export_bytes(value, ExportOptions.from_key(policy_key))
+                    else:
+                        payload = serialize(value)
                     if checksum(payload) != row.checksum:
                         raise ValueError("Cannot reconstruct the original artifact")
                     atomic_write(path, payload)

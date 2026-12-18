@@ -1,0 +1,18 @@
+{
+  "configured_secret_values_checked": 6,
+  "matching_files": [],
+  "protected_files": 87,
+  "changed_protected_files": [],
+  "scanner_tree_alerts": 18,
+  "scanner_history_alerts": 14,
+  "all_alerts_are_reviewed_filename_digest_fields": true,
+  "worker_code_matches_source": true,
+  "report_mode": "disabled",
+  "provider_key_present": false,
+  "aws_credentials_present": false,
+  "ui_http_status": 200,
+  "pending_plan_pins_verified": true,
+  "pending_plan_owner_exists": false,
+  "limits": "Self-review, configured-value matching and scanner alert inspection; not exhaustive or independent.",
+  "phase": "Pre-live source-review snapshot, before the later approved JSON request consumed the prepared plan"
+}

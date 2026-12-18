@@ -1,5 +1,14 @@
 import { useEffect, useState } from "react";
 import { api, date, download } from "./api";
+import {
+  PageHeader,
+  SectionCard,
+  DataTable,
+  EmptyState,
+  LoadingSkeleton,
+  ErrorState,
+  StatusPill,
+} from "./components/workspace";
 
 type Latency = {
   samples: number;
@@ -67,28 +76,25 @@ export function CacheStatus() {
           ? "Retrieval not configured"
           : "Enabled";
   return (
-    <div className="evaluation-page">
-      <section className="card">
-        <p className="small muted">OPERATOR VIEW · READ ONLY</p>
-        <div className="row">
-          <h1>Cache status</h1>
+    <div className="evaluation-page ds-page">
+      <PageHeader
+        title="Cache status"
+        subtitle="Observed cache activity and retrieval latency for this API process."
+        action={
           <button onClick={() => setRevision((old) => old + 1)}>
             Refresh status
           </button>
-        </div>
-        <p>
-          Decide whether Redis helps your workload using observed activity and
-          matched latency comparisons.
-        </p>
-        {error && (
-          <p className="error" role="alert">
-            {error}
-          </p>
-        )}
-        {!status && !error && <p role="status">Loading cache status…</p>}
+        }
+      />
+      <SectionCard>
+        {error && <ErrorState message={error} />}
+        {!status && !error && <LoadingSkeleton label="Loading cache status" />}
         {status && (
           <>
-            <h2>{label}</h2>
+            <div className="ds-section-heading">
+              <h2>{label}</h2>
+              <StatusPill status={status.state} />
+            </div>
             <p>
               {status.state === "unconfigured"
                 ? "Runbook retrieval is not configured in this API process. Enable knowledge retrieval before evaluating caching."
@@ -121,18 +127,29 @@ export function CacheStatus() {
             </div>
           </>
         )}
-      </section>
+      </SectionCard>
       {status && (
         <>
-          <section className="card">
+          <SectionCard>
             <h2>Observed cache activity</h2>
+            {(status.latency.all?.samples ?? 0) === 0 && (
+              <EmptyState
+                message="No retrieval samples recorded by this process yet."
+                action={
+                  <a className="ds-secondary-link" href="#investigations">
+                    View investigations
+                  </a>
+                }
+              />
+            )}
+
             <div
               className="evaluation-table"
               role="region"
               aria-label="Cache activity"
               tabIndex={0}
             >
-              <table>
+              <DataTable>
                 <thead>
                   <tr>
                     <th>Layer</th>
@@ -155,7 +172,7 @@ export function CacheStatus() {
                     <td>{rate(status.hit_rates.embedding)}</td>
                   </tr>
                 </tbody>
-              </table>
+              </DataTable>
             </div>
             <p>
               Retrieval searches: {count("search_calls")} · Failed searches:{" "}
@@ -169,8 +186,8 @@ export function CacheStatus() {
               One search can involve several cache operations. Embedding
               counters can include document indexing in this API process.
             </p>
-          </section>
-          <section className="card">
+          </SectionCard>
+          <SectionCard>
             <h2>Retrieval latency</h2>
             <div
               className="evaluation-table"
@@ -178,7 +195,7 @@ export function CacheStatus() {
               aria-label="Live retrieval latency"
               tabIndex={0}
             >
-              <table>
+              <DataTable>
                 <thead>
                   <tr>
                     <th>Path</th>
@@ -204,7 +221,7 @@ export function CacheStatus() {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </DataTable>
             </div>
             <p className="small muted">
               At most the last 512 successful samples in each row, including
@@ -213,11 +230,11 @@ export function CacheStatus() {
               investigation timings. Different request mixes do not establish a
               causal speedup.
             </p>
-          </section>
+          </SectionCard>
         </>
       )}
-      <section className="card">
-        <h2>When should the operator enable it?</h2>
+      <SectionCard>
+        <h2>Enable caching after a matched trial</h2>
         <ol>
           <li>
             Collect a representative uncached baseline and export a snapshot.
@@ -271,7 +288,7 @@ export function CacheStatus() {
             configuration.
           </p>
         </details>
-      </section>
+      </SectionCard>
     </div>
   );
 }
