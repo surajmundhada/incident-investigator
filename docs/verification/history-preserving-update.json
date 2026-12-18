@@ -1,0 +1,74 @@
+{
+  "scope": "History-preserving local update; no remote publication",
+  "github_base": "28f9ce8b1421d36e8f0c8b207f7122a6178c8084",
+  "reviewed_candidate": "5f5d5709f873e7d4ff0f55dcb29ca68e7aede71a",
+  "applied_snapshot": {
+    "A": 126,
+    "M": 56,
+    "D": 0
+  },
+  "source_tree_matched_candidate_before_verification_notes": true,
+  "backend": {
+    "passed": 483,
+    "skipped": 0,
+    "seconds": 70.87,
+    "warnings": 1,
+    "warning": "Pytest cache could not be written on read-only source mount; assertions all passed",
+    "environment": "new branch source mounted read-only over verified all-SDK dependency image, distinct Compose project with new PostgreSQL/Redis volumes"
+  },
+  "browser": {
+    "passed": 31,
+    "seconds": 66.1,
+    "environment": "clean script-disabled npm install, Edge, new branch source"
+  },
+  "checks": {
+    "frontend_build": true,
+    "frontend_format": true,
+    "ruff_check": true,
+    "ruff_format_files": 161,
+    "pip_check": true,
+    "historical_metrics": true,
+    "comparison_metrics": true,
+    "python_audit_packages": 95,
+    "python_known_advisories": 0,
+    "npm_known_advisories": 0
+  },
+  "smoke": {
+    "ruff-check-corrected": {
+      "exit_code": 0
+    },
+    "ruff-format-corrected": {
+      "exit_code": 0
+    },
+    "startup": {
+      "exit_code": 0,
+      "scope": "New branch source bind-mounted read-only over previously built matching base dependency images; distinct project/volume/loopback port; not another clean image build"
+    },
+    "case_smoke": {
+      "status": "complete",
+      "hosted_modes": "disabled",
+      "url": "http://127.0.0.1:18071",
+      "investigation_id": "f6fa36d0636c4601be720264ab37c867"
+    }
+  },
+  "secret_review": {
+    "source_alerts": 18,
+    "source_scan_exit": 1,
+    "classification": "Reviewed SHA-256 metadata; nonzero scanner exit preserved",
+    "configured_values_checked": 5,
+    "configured_matches": 0,
+    "limits": "Exact known values and pattern scan are not exhaustive; private GitHub security settings and OS package vulnerabilities were not inspected"
+  },
+  "frozen_evaluation": "All evaluation files retained byte-identically to candidate and public base; no new model evaluation",
+  "licenses_assets": "Same reviewed candidate bytes retained, including MIT/RCAEval/Redis distinctions, inspiration credits and labelled saved-demo assets; no new media inspection claimed",
+  "resolved_environment_failures": [
+    "npm config double-loaded the same empty file; corrected to two separate empty files",
+    "Ruff tried to write cache on read-only mount; corrected with --no-cache"
+  ],
+  "limits": [
+    "Local-only unauthenticated app; default container users/shared DB roles retained",
+    "Sustained S3 renewal and incomplete held-out comparison remain unchanged",
+    "Dependency images reused after exact source/lock tree match; no new clean image build or remote CI claimed"
+  ],
+  "no_push": true
+}

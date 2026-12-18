@@ -125,3 +125,15 @@ def test_postgres_finish_and_cancel_have_one_terminal_winner(postgres_repo, payl
     status = repo.investigation(iid)["status"]
     assert outcomes in (["complete", "conflict"], ["lost", "cancelled"])
     assert status in {"complete", "cancelled"}
+
+
+def test_postgres_selected_claim_leaves_other_ready_jobs_queued(postgres_repo, payload):
+    repo, _, _ = postgres_repo
+    other = repo.admit(IncidentCreate(**payload), "pg-selected-other")
+    selected = repo.admit(
+        IncidentCreate(**{**payload, "title": "Selected PostgreSQL job"}), "pg-selected-target"
+    )
+    claim = repo.claim(investigation_id=selected["investigation_id"])
+    assert claim.investigation_id == selected["investigation_id"]
+    assert repo.investigation(other["investigation_id"])["status"] == "queued"
+    assert repo.claim(investigation_id=selected["investigation_id"]) is None

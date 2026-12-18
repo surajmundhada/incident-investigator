@@ -40,7 +40,7 @@ def test_worker_persists_evidence_and_honest_report(repo, payload):
     assert run_once(repo, tool)
     result = repo.investigation(admission["investigation_id"])
     assert result["status"] == "complete"
-    assert result["report"]["mode"] == "evidence_collection_only"
+    assert result["report"]["mode"] == "evidence_report"
     assert result["report"]["hypotheses"] == []
     assert result["report"]["usage"]["model_calls"] == 0
     assert len(result["evidence"]) == 1
@@ -138,3 +138,22 @@ def test_progress_cursor_does_not_repeat_events(repo, payload):
     assert later
     assert all(row["id"] > first[-1]["id"] for row in later)
     assert later[-1]["kind"] == "complete"
+
+
+@pytest.mark.parametrize(
+    "arguments", [["--investigation-id", "a" * 32], ["--once", "--investigation-id", "invalid"]]
+)
+def test_selected_worker_cli_rejects_unsafe_scope_before_configuration(monkeypatch, arguments):
+    import sys
+
+    from investigator import worker
+
+    monkeypatch.setattr(sys, "argv", ["worker", *arguments])
+    monkeypatch.setattr(
+        worker.Settings,
+        "from_env",
+        lambda: pytest.fail("Must reject CLI before credentials/DB setup"),
+    )
+    with pytest.raises(SystemExit) as error:
+        worker.main()
+    assert error.value.code == 2

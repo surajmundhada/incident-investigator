@@ -3,6 +3,7 @@ import uuid
 
 from sqlalchemy import (
     JSON,
+    Boolean,
     CheckConstraint,
     Float,
     ForeignKey,
@@ -66,7 +67,7 @@ class Incident(Base):
     description: Mapped[str] = mapped_column(Text)
     starts_at: Mapped[float] = mapped_column(Float)
     ends_at: Mapped[float] = mapped_column(Float)
-    created_at: Mapped[float] = mapped_column(Float, default=time.time)
+    created_at: Mapped[float] = mapped_column(Float, default=time.time, index=True)
     __table_args__ = (CheckConstraint("ends_at > starts_at", name="valid_incident_window"),)
 
 
@@ -152,3 +153,12 @@ class Artifact(Base):
             "status IN ('pending_upload','available','failed')", name="valid_artifact_status"
         ),
     )
+
+
+class RuntimeHeartbeat(Base):
+    __tablename__ = "runtime_heartbeats"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    component: Mapped[str] = mapped_column(String(20))
+    started_at: Mapped[float] = mapped_column(Float)
+    last_seen: Mapped[float] = mapped_column(Float, index=True)
+    stopped: Mapped[bool] = mapped_column(Boolean, default=False)

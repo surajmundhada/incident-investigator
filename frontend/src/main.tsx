@@ -13,18 +13,27 @@ import { App } from "./App";
 import { ArtifactPanel } from "./ArtifactPanel";
 import { Icon } from "./Icon";
 import { NewIncident } from "./NewIncident";
+import { SharingExport } from "./SharingExport";
+import {
+  PageHeader,
+  SectionCard,
+  StatusPill,
+  EmptyState,
+  LoadingSkeleton,
+  ErrorState,
+  ServiceChip,
+  StatCard,
+} from "./components/workspace";
+import { Button } from "./components/ui/button";
 
 const terminal = new Set(["complete", "failed", "cancelled"]);
 const statusLabel = (value: string) => value.replaceAll("_", " ");
 function Badge({ value }: { value: string }) {
-  return <span className={`badge ${value}`}>{statusLabel(value)}</span>;
+  return <StatusPill status={value} />;
 }
+
 function ErrorBox({ message }: { message: string }) {
-  return message ? (
-    <p className="error" role="alert">
-      {message}
-    </p>
-  ) : null;
+  return message ? <ErrorState message={message} /> : null;
 }
 
 function EvidenceCard({
@@ -37,7 +46,7 @@ function EvidenceCard({
   openPassage: (id: string) => void;
 }) {
   return (
-    <article className="card evidence" id={`evidence-${evidence.id}`}>
+    <SectionCard className=" evidence" id={`evidence-${evidence.id}`}>
       <div className="row">
         <h3>{evidence.service || evidence.source.replaceAll("_", " ")}</h3>
         <Badge value={evidence.availability} />
@@ -101,11 +110,12 @@ function EvidenceCard({
         <summary>Stored evidence JSON</summary>
         <pre>{JSON.stringify(evidence, null, 2)}</pre>
       </details>
-    </article>
+    </SectionCard>
   );
 }
 
 function Detail({ id }: { id: string }) {
+  const [archiveRevision, setArchiveRevision] = useState(0);
   const [data, setData] = useState<Investigation | null>(null);
   const [events, setEvents] = useState<ProgressEvent[]>([]);
   const [error, setError] = useState("");
@@ -254,6 +264,12 @@ function Detail({ id }: { id: string }) {
       0,
     );
   }
+  function reviewFieldLabel(field: string) {
+    if (field === "summary") return "Summary";
+    const match = /^(observations|hypotheses)\.(\d+)$/.exec(field);
+    if (!match) return "Report field";
+    return `${match[1] === "observations" ? "Observation" : "Hypothesis"} ${Number(match[2]) + 1}`;
+  }
   function refs(values: Reference[] = []) {
     return (
       <span className="references">
@@ -267,232 +283,459 @@ function Detail({ id }: { id: string }) {
   }
   if (!data)
     return (
-      <section className="detail">
+      <section className="detail ds-page">
+        <PageHeader
+          title="Investigation"
+          subtitle="Saved report, evidence and activity."
+        />
         <ErrorBox message={error} />
-        <p className="muted">Loading investigation…</p>
+        {!error && <LoadingSkeleton label="Loading investigation" />}
       </section>
     );
   const report = data.report;
   return (
-    <section className="detail">
-      <div className="eyebrow">
-        <Icon name="layers" size={13} /> CASE / {id.slice(0, 12).toUpperCase()}
-      </div>
-      <div className="row title-row">
-        <h1>{data.incident.title}</h1>
-        <Badge value={data.status} />
-      </div>
-      <p className="muted">
-        {data.incident.application || "shopping-demo"} · {data.incident.service}{" "}
-        · {data.incident.environment} · {data.incident.release}
-      </p>
-      <p className="preserve">{data.incident.description}</p>
-      <div className="row scope">
-        <span className="small muted">
-          {date(data.incident.starts_at)} — {date(data.incident.ends_at)}
-        </span>
-        <div className="actions">
-          <button onClick={() => download(data, `investigation-${id}.json`)}>
-            Export JSON
-          </button>
-          {!terminal.has(data.status) && (
-            <button className="danger" disabled={busy} onClick={cancel}>
-              {busy ? "Cancelling…" : "Cancel"}
+    <section className="detail ds-page">
+      <PageHeader
+        title={data.incident.title}
+        subtitle={`${data.incident.application || "shopping-demo"} · ${data.incident.service} · ${data.incident.environment} · ${data.incident.release}`}
+        action={
+          <StatusPill
+            status={
+              data.status === "complete" && report?.mode === "evidence_report"
+                ? "Evidence ready"
+                : data.status
+            }
+          />
+        }
+      />
+      <div className="ds-detail-grid">
+        <div className="ds-detail-main">
+          <SectionCard title="Reported symptom">
+            <p className="preserve">{data.incident.description}</p>
+          </SectionCard>
+          <div className="ds-detail-actions">
+            <button onClick={() => download(data, `investigation-${id}.json`)}>
+              Export JSON
             </button>
-          )}
-        </div>
-      </div>
-      <ErrorBox message={error} />
-      <ErrorBox message={passageError} />
-      <nav className="tabs" aria-label="Investigation views">
-        {["report", "evidence", "timeline"].map((value) => (
-          <button
-            key={value}
-            aria-current={tab === value ? "page" : undefined}
-            className={tab === value ? "active" : ""}
-            onClick={() => setTab(value)}
-          >
-            {value}
-            {value === "evidence" && ` (${data.evidence.length})`}
-          </button>
-        ))}
-      </nav>
-      {tab === "report" &&
-        (!report ? (
-          <div className="card empty">
-            <span className="symbol">◎</span>
-            <h2>
-              {terminal.has(data.status)
-                ? "No report was completed"
-                : "Collecting evidence"}
-            </h2>
-            <p className="muted">
-              {terminal.has(data.status)
-                ? "Review the timeline and collected evidence for details."
-                : "Progress and evidence appear as the worker saves them."}
-            </p>
-          </div>
-        ) : (
-          <>
-            <article className="card summary-card">
-              <div className="row">
-                <h2>
-                  <Icon name="spark" size={18} /> Investigation summary
-                </h2>
-                {report.conclusion && <Badge value={report.conclusion} />}
-              </div>
-              <p className="preserve">{report.summary}</p>
-              <p className="small muted">
-                {report.mode} ·{" "}
-                {report.provider_origin || "evidence collection"}
-                {report.model && ` · ${report.model}`}
-              </p>
-              {report.usage && (
-                <div className="stats">
-                  <span>
-                    <strong>{report.usage.model_calls}</strong> model calls
-                  </span>
-                  <span>
-                    <strong>{report.usage.tool_calls_started}</strong> tool
-                    attempts
-                  </span>
-                  <span>
-                    <strong>
-                      {report.usage.model_tokens.toLocaleString()}
-                    </strong>{" "}
-                    reported tokens
-                  </span>
-                </div>
-              )}
-            </article>
-            {!!report.observations?.length && (
-              <article className="card">
-                <h2>Observed facts</h2>
-                {report.observations.map((claim, index) => (
-                  <div className="claim" key={index}>
-                    <p>{claim.text}</p>
-                    {refs(claim.references)}
-                  </div>
-                ))}
-              </article>
+            {!terminal.has(data.status) && (
+              <button className="danger" disabled={busy} onClick={cancel}>
+                {busy ? "Cancelling…" : "Cancel"}
+              </button>
             )}
-            {!!report.hypotheses?.length && (
-              <article className="card">
-                <h2>Hypotheses to review</h2>
-                {report.hypotheses.map((hypothesis, index) => (
-                  <div className="claim" key={index}>
-                    <Badge value={hypothesis.service} />
-                    <p>{hypothesis.explanation}</p>
-                    <div className="small muted">Supporting evidence</div>
-                    {refs(hypothesis.supporting)}
-                    {!!hypothesis.contradicting.length && (
-                      <>
-                        <div className="small muted">
-                          Contradicting evidence
-                        </div>
-                        {refs(hypothesis.contradicting)}
-                      </>
+          </div>
+          <ErrorBox message={error} />
+          <ErrorBox message={passageError} />
+          <nav className="tabs ds-tabs" aria-label="Investigation views">
+            {["report", "evidence", "timeline"].map((value) => (
+              <button
+                key={value}
+                aria-current={tab === value ? "page" : undefined}
+                className={tab === value ? "active" : ""}
+                onClick={() => setTab(value)}
+              >
+                {value}
+                {value === "evidence" && ` (${data.evidence.length})`}
+              </button>
+            ))}
+          </nav>
+          {tab === "report" &&
+            (!report ? (
+              <SectionCard>
+                {terminal.has(data.status) ? (
+                  <EmptyState
+                    message="No report was completed."
+                    action={
+                      <Button
+                        variant="outline"
+                        onClick={() => setTab("timeline")}
+                      >
+                        View timeline
+                      </Button>
+                    }
+                  />
+                ) : (
+                  <LoadingSkeleton label="Collecting evidence" />
+                )}
+              </SectionCard>
+            ) : (
+              <>
+                <SectionCard className=" summary-card">
+                  <div className="row">
+                    <h2>
+                      <Icon name="spark" size={18} />{" "}
+                      {report.mode === "evidence_report"
+                        ? "Evidence report"
+                        : "Investigation summary"}
+                    </h2>
+                    {report.mode === "evidence_report" ? (
+                      <Badge
+                        value={
+                          report.analysis_status === "disabled"
+                            ? "AI analysis off"
+                            : "AI analysis unavailable"
+                        }
+                      />
+                    ) : report.mode === "agent_partial" ? (
+                      <Badge value="Partial report" />
+                    ) : (
+                      report.conclusion && <Badge value={report.conclusion} />
                     )}
                   </div>
-                ))}
-              </article>
-            )}
-            <div className="two">
-              {[
-                ["Missing evidence", report.missing_evidence],
-                ["Suggested checks", report.suggested_checks],
-              ].map(([title, values]) => (
-                <article className="card" key={title as string}>
-                  <h2>{title as string}</h2>
+                  {report.mode === "agent_partial" && (
+                    <p className="small muted" role="note">
+                      The AI report did not complete. Collected evidence is
+                      still available; the job status does not establish a
+                      completed diagnosis.
+                    </p>
+                  )}
+                  {report.mode === "evidence_report" && (
+                    <p className="small muted" role="note">
+                      {report.analysis_status === "disabled"
+                        ? "AI analysis is off. These are code-generated observations, not a diagnosis."
+                        : "AI analysis did not complete. The collected evidence, timeline and runbooks below remain available; no AI diagnosis was accepted."}
+                    </p>
+                  )}
+                  {report.analysis_error?.http_status && (
+                    <p className="small muted">
+                      AI service returned HTTP{" "}
+                      {report.analysis_error.http_status}
+                      {report.analysis_error.provider_code
+                        ? ` (${report.analysis_error.provider_code})`
+                        : ""}
+                      .
+                    </p>
+                  )}
+                  <p className="preserve">{report.summary}</p>
+                  <p className="small muted">
+                    {report.mode?.replaceAll("_", " ")} ·{" "}
+                    {report.provider_origin || "evidence collection"}
+                    {report.model && ` · ${report.model}`}
+                  </p>
+                  {report.usage && (
+                    <div className="ds-detail-stats">
+                      <StatCard
+                        className="ov:border-0 ov:shadow-none ds-stat-inline"
+                        label="Model calls"
+                        value={report.usage.model_calls}
+                      />
+                      <StatCard
+                        className="ov:border-0 ov:shadow-none ds-stat-inline"
+                        label="Tool attempts"
+                        value={report.usage.tool_calls_started}
+                      />
+                      <StatCard
+                        className="ov:border-0 ov:shadow-none ds-stat-inline"
+                        label="Reported tokens"
+                        value={
+                          report.usage.unknown_model_outcomes
+                            ? "Unknown"
+                            : report.usage.model_tokens.toLocaleString()
+                        }
+                      />
+                    </div>
+                  )}
+                </SectionCard>
+                {!!report.collection_summary?.length && (
+                  <SectionCard title="Sources collected">
+                    {report.collection_summary.map((source) => (
+                      <div className="claim" key={source.evidence_id}>
+                        <div className="row">
+                          <ServiceChip>{source.service}</ServiceChip>
+                          <Badge value={source.availability} />
+                        </div>
+                        <p className="small muted">
+                          {source.records} log{" "}
+                          {source.records === 1 ? "record" : "records"} ·{" "}
+                          {source.passages} runbook{" "}
+                          {source.passages === 1 ? "passage" : "passages"}
+                          {source.truncated ? " · Truncated" : ""}
+                        </p>
+                      </div>
+                    ))}
+                  </SectionCard>
+                )}
+                {!!report.evidence_timeline?.length && (
+                  <SectionCard title="Evidence timeline">
+                    {report.evidence_timeline.map((entry, index) => (
+                      <div className="claim" key={index}>
+                        <p className="small muted">
+                          {entry.timestamp
+                            ? date(entry.timestamp)
+                            : "Timestamp unavailable"}{" "}
+                          · {entry.level || "Event"}
+                        </p>
+                        <p>
+                          <ServiceChip>{entry.service}</ServiceChip>
+                          {entry.status_code != null
+                            ? ` · HTTP ${entry.status_code}`
+                            : ""}
+                          {entry.dependency
+                            ? ` · Dependency ${entry.dependency}`
+                            : ""}
+                        </p>
+                        {entry.duration_ms != null && (
+                          <p className="small muted">
+                            Measured duration:{" "}
+                            {entry.duration_ms.toLocaleString()} ms
+                          </p>
+                        )}
+                        {entry.request_id && (
+                          <p className="small muted">
+                            <code>{entry.request_id}</code>
+                          </p>
+                        )}
+                        {refs([entry.reference])}
+                      </div>
+                    ))}
+                    {!!report.timeline_omitted_records && (
+                      <p className="small muted">
+                        {report.timeline_omitted_records} additional records are
+                        available in the evidence view.
+                      </p>
+                    )}
+                  </SectionCard>
+                )}
+                {!!report.review_flags?.length && (
+                  <SectionCard title="Review findings">
+                    <p className="small muted">
+                      These automated hints need evidence review. They do not
+                      establish whether the report is correct.
+                    </p>
+                    {report.review_flags.map((flag, index) => (
+                      <div className="claim" key={index}>
+                        <p className="small muted">
+                          {reviewFieldLabel(flag.field)}
+                        </p>
+                        <p>{flag.message}</p>
+                      </div>
+                    ))}
+                  </SectionCard>
+                )}
+                {!!report.observations?.length && (
+                  <SectionCard className="">
+                    <h2>
+                      {report.mode === "agent_partial"
+                        ? "Retained observations"
+                        : "Observed facts"}
+                    </h2>
+                    {report.observations.map((claim, index) => (
+                      <div className="claim" key={index}>
+                        <p>{claim.text}</p>
+                        {refs(claim.references)}
+                      </div>
+                    ))}
+                  </SectionCard>
+                )}
+                {!!report.hypotheses?.length && (
+                  <SectionCard className="">
+                    <h2>Hypotheses to review</h2>
+                    {report.hypotheses.map((hypothesis, index) => (
+                      <div className="claim" key={index}>
+                        <ServiceChip>{hypothesis.service}</ServiceChip>
+                        <p>{hypothesis.explanation}</p>
+                        <div className="small muted">Supporting evidence</div>
+                        {refs(hypothesis.supporting)}
+                        {!!hypothesis.contradicting.length && (
+                          <>
+                            <div className="small muted">
+                              Contradicting evidence
+                            </div>
+                            {refs(hypothesis.contradicting)}
+                          </>
+                        )}
+                      </div>
+                    ))}
+                  </SectionCard>
+                )}
+                <div className="two">
+                  {[
+                    ["Missing evidence", report.missing_evidence],
+                    ["Suggested checks", report.suggested_checks],
+                  ].map(([title, values]) => (
+                    <SectionCard className="" key={title as string}>
+                      <h2>{title as string}</h2>
+                      {title === "Suggested checks" &&
+                        Boolean(report.model) && (
+                          <p className="small muted">
+                            Review suggestions before acting. Replaying requests
+                            can change application data.
+                          </p>
+                        )}
+                      <ul>
+                        {((values as string[]) || []).map((value, index) => (
+                          <li key={index}>{value}</li>
+                        ))}
+                      </ul>
+                      {!((values as string[]) || []).length && (
+                        <EmptyState
+                          message="None listed."
+                          action={
+                            <Button
+                              variant="outline"
+                              onClick={() => setTab("evidence")}
+                            >
+                              View evidence
+                            </Button>
+                          }
+                        />
+                      )}
+                    </SectionCard>
+                  ))}
+                </div>
+                {!!report.runbook_references?.length && (
+                  <SectionCard className="">
+                    <h2>
+                      {report.mode === "evidence_report"
+                        ? "Retrieved guidance"
+                        : "Referenced guidance"}
+                    </h2>
+                    {report.runbook_references.map((ref, index) => (
+                      <button
+                        className="citation"
+                        key={index}
+                        onClick={() => openPassage(ref.passage_id)}
+                      >
+                        {report.retrieved_guidance?.find(
+                          (item) => item.id === ref.passage_id,
+                        )?.heading ||
+                          `Passage ${ref.passage_id.slice(0, 12)}`}{" "}
+                        ↗
+                      </button>
+                    ))}
+                  </SectionCard>
+                )}
+                <SectionCard className="">
+                  <h2>Provenance & limitations</h2>
                   <ul>
-                    {((values as string[]) || []).map((value, index) => (
+                    {report.limitations?.map((value, index) => (
                       <li key={index}>{value}</li>
                     ))}
                   </ul>
-                  {!((values as string[]) || []).length && (
-                    <p className="muted">None listed.</p>
+                  <p className="small muted">
+                    Stop reason: {report.termination_reason || "not recorded"} ·
+                    Attempt {data.attempts}
+                  </p>
+                  {report.knowledge_revision && (
+                    <p className="small mono muted">
+                      Knowledge {report.knowledge_revision} ·{" "}
+                      {report.retrieval_profile}
+                    </p>
                   )}
-                </article>
-              ))}
-            </div>
-            {!!report.runbook_references?.length && (
-              <article className="card">
-                <h2>Referenced guidance</h2>
-                {report.runbook_references.map((ref, index) => (
-                  <button
-                    className="citation"
-                    key={index}
-                    onClick={() => openPassage(ref.passage_id)}
-                  >
-                    Passage {ref.passage_id.slice(0, 12)} ↗
-                  </button>
-                ))}
-              </article>
-            )}
-            <article className="card">
-              <h2>Provenance & limitations</h2>
-              <ul>
-                {report.limitations?.map((value, index) => (
-                  <li key={index}>{value}</li>
-                ))}
-              </ul>
-              <p className="small muted">
-                Stop reason: {report.termination_reason || "not recorded"} ·
-                Attempt {data.attempts}
-              </p>
-              {report.knowledge_revision && (
-                <p className="small mono muted">
-                  Knowledge {report.knowledge_revision} ·{" "}
-                  {report.retrieval_profile}
-                </p>
-              )}
-              <details>
-                <summary>Stored report JSON</summary>
-                <pre>{JSON.stringify(report, null, 2)}</pre>
-              </details>
-            </article>
-          </>
-        ))}
-      {tab === "evidence" && (
-        <>
-          {!data.evidence.length && (
-            <div className="card empty">No evidence collected yet.</div>
-          )}
-          {data.evidence.map((evidence) => (
-            <EvidenceCard
-              key={evidence.id}
-              evidence={evidence}
-              selected={
-                selected?.evidence_id === evidence.id
-                  ? selected.record_index
-                  : null
-              }
-              openPassage={openPassage}
-            />
-          ))}
-        </>
-      )}
-      {tab === "timeline" && (
-        <article className="card">
-          <h2>Persisted activity</h2>
-          <p className="muted small">
-            Saved worker events, streamed live with polling fallback.
-          </p>
-          <ol className="timeline">
-            {events.map((event) => (
-              <li key={event.id}>
-                <div className="row">
-                  <strong>{statusLabel(event.kind)}</strong>
-                  <time>{date(event.created_at)}</time>
-                </div>
-                <p>{event.message}</p>
-              </li>
+                  <details>
+                    <summary>Stored report JSON</summary>
+                    <pre>{JSON.stringify(report, null, 2)}</pre>
+                  </details>
+                </SectionCard>
+              </>
             ))}
-          </ol>
-          {!events.length && <p className="muted">No events available.</p>}
-        </article>
-      )}
-      {terminal.has(data.status) && <ArtifactPanel id={id} />}
+          {tab === "evidence" && (
+            <>
+              {!data.evidence.length && (
+                <SectionCard>
+                  <EmptyState
+                    message="No evidence collected yet."
+                    action={
+                      <Button
+                        variant="outline"
+                        onClick={() => setTab("timeline")}
+                      >
+                        View timeline
+                      </Button>
+                    }
+                  />
+                </SectionCard>
+              )}
+              {data.evidence.map((evidence) => (
+                <EvidenceCard
+                  key={evidence.id}
+                  evidence={evidence}
+                  selected={
+                    selected?.evidence_id === evidence.id
+                      ? selected.record_index
+                      : null
+                  }
+                  openPassage={openPassage}
+                />
+              ))}
+            </>
+          )}
+          {tab === "timeline" && (
+            <SectionCard className="">
+              <h2>Persisted activity</h2>
+              <p className="muted small">
+                Saved worker events, streamed live with polling fallback.
+              </p>
+              <ol className="timeline">
+                {events.map((event) => (
+                  <li key={event.id}>
+                    <div className="row">
+                      <strong>{statusLabel(event.kind)}</strong>
+                      <time>{date(event.created_at)}</time>
+                    </div>
+                    <p>{event.message}</p>
+                  </li>
+                ))}
+              </ol>
+              {!events.length && (
+                <EmptyState
+                  message="No saved events are available."
+                  action={
+                    <Button variant="outline" onClick={() => setTab("report")}>
+                      View report
+                    </Button>
+                  }
+                />
+              )}
+            </SectionCard>
+          )}
+          {terminal.has(data.status) && (
+            <>
+              <SharingExport
+                key={id}
+                id={id}
+                archived={() => setArchiveRevision((old) => old + 1)}
+              />
+              <ArtifactPanel key={`${id}-${archiveRevision}`} id={id} />
+            </>
+          )}
+        </div>
+        <aside className="ds-detail-sidebar">
+          <SectionCard title="Case details">
+            <dl className="ds-metadata">
+              <dt>Case ID</dt>
+              <dd className="mono">{id}</dd>
+              <dt>Job status</dt>
+              <dd>
+                <StatusPill status={data.status} />
+              </dd>
+              <dt>Application</dt>
+              <dd>{data.incident.application || "shopping-demo"}</dd>
+              <dt>Service</dt>
+              <dd>
+                <ServiceChip>{data.incident.service}</ServiceChip>
+              </dd>
+              <dt>Environment</dt>
+              <dd>{data.incident.environment}</dd>
+              <dt>Release</dt>
+              <dd className="mono">{data.incident.release}</dd>
+              <dt>Observation window</dt>
+              <dd>
+                {date(data.incident.starts_at)}
+                <br />
+                {date(data.incident.ends_at)}
+              </dd>
+              <dt>Attempt</dt>
+              <dd>{data.attempts}</dd>
+              {report?.knowledge_revision && (
+                <>
+                  <dt>Knowledge revision</dt>
+                  <dd className="mono">{report.knowledge_revision}</dd>
+                </>
+              )}
+            </dl>
+          </SectionCard>
+        </aside>
+      </div>
       {passage && (
         <div className="overlay">
           <section

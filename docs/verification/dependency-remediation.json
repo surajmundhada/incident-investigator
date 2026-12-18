@@ -1,0 +1,69 @@
+{
+  "kind": "dependency-remediation-candidate",
+  "status": "verified_locally_pending_owner_publication",
+  "changes": {
+    "filelock": [
+      "4.2.7",
+      "4.3.0"
+    ],
+    "vite": [
+      "8.3.5",
+      "8.3.7"
+    ],
+    "langsmith": [
+      "0.14.17",
+      "0.16.12"
+    ],
+    "langgraph-sdk": [
+      "0.4.12",
+      "0.4.17"
+    ],
+    "serializer": [
+      "orjson==3.13.0",
+      "meteorjson==3.13.0"
+    ]
+  },
+  "python_audit": {
+    "exit_code": 0,
+    "packages": 95,
+    "known_advisories": 0,
+    "skipped_packages": 0
+  },
+  "npm_audit": {
+    "exit_code": 0,
+    "known_advisories": 0
+  },
+  "orjson_resolution": "Absent, including meteorjson-orjson extra; installed-image absence check passed",
+  "pip_check": "passed",
+  "frozen_evaluation_files_unchanged": 87,
+  "application_logic_modified": false,
+  "github_operations": "none",
+  "limits": "Advisory-feed checks and selected regression qualify this pinned local candidate; not exhaustive security or semantic/model re-evaluation. No suppressions or forced resolver overrides used.",
+  "backend": {
+    "passed": 483,
+    "skipped": 0,
+    "seconds": 180.43,
+    "environment": "Rebuilt candidate all-SDK image, isolated real PostgreSQL/Redis"
+  },
+  "frontend": {
+    "passed": 31,
+    "duration": "1.6m as reported by Playwright",
+    "build": "passed",
+    "format": "passed",
+    "install": "clean locked install with lifecycle scripts disabled"
+  },
+  "retrieval": {
+    "documents": 13,
+    "passages": 32,
+    "hits": 6,
+    "context_tokens": 410,
+    "revision": "78eb353e0c3c82ab99ecfd98f492a01cefcc5d79a21dde86979363cbe314782e",
+    "hosted_calls": 0
+  },
+  "resolved_environment_failures": [
+    "npm lifecycle install initially rejected by automatic approval; safely replaced with --ignore-scripts and minimal environment",
+    "package.json formatting corrected",
+    "browser launch failed because ProgramFiles paths were omitted from minimal environment; non-secret paths restored and full suite passed"
+  ],
+  "ci_scope": "pip check and orjson absence checks executed locally; updated remote CI not run"
+}

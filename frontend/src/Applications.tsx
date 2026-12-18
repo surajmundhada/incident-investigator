@@ -1,6 +1,14 @@
 import { useEffect, useState } from "react";
 import { api, date } from "./api";
 import { Icon } from "./Icon";
+import {
+  PageHeader,
+  SectionCard,
+  EmptyState,
+  LoadingSkeleton,
+  ErrorState,
+  ServiceChip,
+} from "./components/workspace";
 import { RunbookUpload } from "./RunbookUpload";
 import type { ApplicationConfiguration, SnapshotSummary } from "./types";
 
@@ -218,6 +226,7 @@ function LogUpload({
 
 export function Applications() {
   const [items, setItems] = useState<ApplicationConfiguration[]>([]);
+  const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [application, setApplication] = useState("");
@@ -238,6 +247,8 @@ export function Applications() {
       );
     } catch (e) {
       setError((e as Error).message);
+    } finally {
+      setLoaded(true);
     }
   }
   useEffect(() => {
@@ -301,26 +312,19 @@ export function Applications() {
   }
   return (
     <section className="overview applications-page">
-      <div className="page-intro">
-        <div>
-          <div className="eyebrow">CONNECT YOUR APPLICATION</div>
-          <h1>Bring your own context.</h1>
-          <p className="muted">
-            Register a service map, supply incident logs, and investigate the
-            evidence.
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        title="Applications"
+        subtitle="Register service scope and attach captured evidence."
+      />
       <ErrorMessage message={error} />
       <div className="onboarding-grid">
-        <section className="card">
+        <SectionCard id="register-application">
           <h2>
             <Icon name="layers" size={16} /> Register an application
           </h2>
           <p className="small muted">
-            Configuration defines scope; it does not automatically connect live
-            logs. Publishing changes creates a revision. Existing cases keep
-            their original revision.
+            Configuration pins service scope. Changes create revisions; saved
+            cases keep theirs. Live logs need a separate source.
           </p>
           <form className="onboarding-form" onSubmit={register}>
             <fieldset disabled={busy}>
@@ -421,12 +425,15 @@ export function Applications() {
               </button>
             </fieldset>
           </form>
-        </section>
-        <section className="registered-apps">
+        </SectionCard>
+        <SectionCard className="registered-apps">
           <h2>
             Registered configurations{" "}
             <span className="count">{items.length}</span>
           </h2>
+          {!loaded && !error && (
+            <LoadingSkeleton label="Loading applications" />
+          )}
           {items.map((config) => (
             <button
               key={config.revision}
@@ -448,7 +455,7 @@ export function Applications() {
               </span>
               <div className="app-service-tags">
                 {Object.keys(config.services).map((service) => (
-                  <span key={service}>{service}</span>
+                  <ServiceChip key={service}>{service}</ServiceChip>
                 ))}
               </div>
               <span className="small mono muted">
@@ -456,16 +463,30 @@ export function Applications() {
               </span>
             </button>
           ))}
-          {!items.length && (
-            <p className="muted small">No configurations loaded.</p>
+          {loaded && !error && !items.length && (
+            <EmptyState
+              message="No application configurations yet."
+              action={
+                <button
+                  type="button"
+                  onClick={() =>
+                    document
+                      .getElementById("register-application")
+                      ?.scrollIntoView({ behavior: "smooth" })
+                  }
+                >
+                  Register an application
+                </button>
+              }
+            />
           )}
-        </section>
+        </SectionCard>
       </div>
       {selected && (
         <RunbookUpload key={selected.revision} configuration={selected} />
       )}
       {selected && (
-        <section className="card upload-panel">
+        <SectionCard className="upload-panel" id="upload-evidence">
           <div className="row">
             <h2>Evidence for {selected.application}</h2>
             <span className="badge">
@@ -502,15 +523,11 @@ export function Applications() {
               ))}
             </div>
           )}
-        </section>
+        </SectionCard>
       )}
     </section>
   );
 }
 function ErrorMessage({ message }: { message: string }) {
-  return message ? (
-    <p className="error" role="alert">
-      {message}
-    </p>
-  ) : null;
+  return message ? <ErrorState message={message} /> : null;
 }

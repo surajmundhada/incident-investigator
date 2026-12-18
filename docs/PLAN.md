@@ -87,3 +87,19 @@ Native version-4 alerts, timeout/handler-error demo scenarios, complete pre-agen
 ## Local release result
 
 v5 report-grounding semantics, external benchmark onboarding, pinned images, the guarded S3 watcher, clean-source verification and recruiter assets are complete locally. Clean-export CI-equivalent tests passed 249/no skips; eighteen Edge tests and clean frontend install/build passed. The full model comparison is not complete: provider errors stopped development and held-out, with failures retained and no retries. Do not tune on those outcomes or silently rerun. RELEASE_READINESS.md lists the remaining provider, independent-user and remote/different-machine gates. No paid upgrade or public/remote publishing occurred.
+
+## Reliable evidence and report increment - 6 November 2026
+
+The default evidence-report-v1 slice is implemented and locally verified with 448 backend checks and 31 browser checks. Controlled real UI cases and local exports completed, and a fresh default Compose setup processed its sample incident without optional SDKs. One separately approved JSON dashboard request completed with 4,538 reported tokens; its incomplete per-claim citation coverage is documented, not repaired after the fact. The normal worker is restored credential-free with hosted generation disabled. Broader comparisons, independent semantic/user review and historical sustained S3-refresh qualification remain open; no remaining model allowance is inferred from the one completed request. Follow STATUS.md and verification/json-dashboard-report-v1.json.
+
+## Citation-quality continuation - 6 November 2026
+
+Local v2 prompt/advisory review and old-checkpoint compatibility are implemented and tested; no new hosted calls. Follow STATUS.md and REPORT_QUALITY.md. The fair report-only comparison remains a separate proposed protocol requiring a tested executor, frozen source and new approved cap. Never use the saved v1 success as qualification for the revised prompt or reuse old native-tool experiment budgets.
+
+## Current local completion - 6 November 2026
+
+The app was restored after the disk/Docker failure. Fresh-clone backend checks passed 483/no skips; current UI checks passed 31. The separate eight-episode report-only development comparison completed with 32,193 reported tokens and disclosed citation gaps, not significant RAG superiority. Its allowance is consumed, raw artifacts remain private/ignored, and aggregate metrics appear in the local Evaluation view. See STATUS.md, REPORT_COMPARISON_RESULTS.md and verification/local-project-final.json. No GitHub push or publication is authorized or performed.
+
+## Candidate dependency remediation
+
+The user authorized the targeted security dependency fixes; candidate audits and full local regression pass, with old findings retained. Original workspaces and frozen evaluations are unchanged. Final inventory/secret checks and owner review precede any separately approved push. See verification/dependency-remediation.json and verification/RELEASE_CANDIDATE.md.

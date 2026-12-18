@@ -6,9 +6,18 @@ from typing import TypedDict
 
 from pydantic import ValidationError
 
-from .contracts import WORKFLOW_VERSION, AgentState, Limits, validate_references
+from .completeness import MAX_AUTOMATIC_SERVICES, POLICY_VERSION, coverage, next_service
+from .contracts import (
+    WORKFLOW_VERSION,
+    AgentState,
+    Decision,
+    Limits,
+    ReportDraft,
+    validate_references,
+)
 from .prompt import PROMPT_HASH
 from .provider import ModelFailure
+from .review import REVIEW_VERSION, report_review_flags, retain_checked_observations
 from .security import SECURITY_VERSION, redact
 from .tools import call_key, permitted_services
 
@@ -18,9 +27,14 @@ class GraphState(TypedDict):
 
 
 class Investigator:
-    def __init__(self, repo, provider, tools, limits=None, clock=time.time):
+    def __init__(
+        self, repo, provider, tools, limits=None, clock=time.time, *, dependency_policy="bounded"
+    ):
         self.repo, self.provider, self.tools = repo, provider, tools
         self.limits, self.clock = limits or Limits(), clock
+        if dependency_policy not in {"bounded", "disabled_for_comparison"}:
+            raise ValueError("Unknown dependency evidence policy")
+        self.dependency_policy = dependency_policy
 
     def run(self, claim, incident, initial_evidence):
         from langgraph.graph import END, START, StateGraph
@@ -96,6 +110,29 @@ class Investigator:
                 return "time_budget_exhausted"
             return None
 
+        def collect_missing(state, draft=None):
+            if state.dependency_policy == "disabled_for_comparison":
+                return None
+            if state.tool_calls_started >= state.limits.tool_calls:
+                return None
+            # A final draft can trigger acquisition only if a fresh reasoning turn fits.
+            if draft is not None and (
+                state.model_calls_started >= state.limits.model_calls
+                or state.reported_total_tokens >= state.limits.reported_tokens
+                or state.reserved_output_tokens + state.limits.output_tokens_per_call
+                > state.limits.total_reserved_output_tokens
+            ):
+                return None
+            service = next_service(incident, evidence(state), state.automatic_services, draft)
+            if service is None:
+                return None
+            state.automatic_services.append(service)
+            state.decision = Decision(
+                name="search_logs", arguments={"service": service, "request_id": None}
+            )
+            state.phase, state.decision_origin = "act", "policy"
+            return save(state, "Policy-selected dependency logs: " + service)
+
         def plan(wrapped):
             state = AgentState.model_validate(wrapped["snapshot"])
             reason = guard(state)
@@ -110,7 +147,15 @@ class Investigator:
                 > state.limits.total_reserved_output_tokens
             ):
                 return stop(state, "output_reservation_budget_exhausted")
+            acquisition = collect_missing(state)
+            if acquisition is not None:
+                return acquisition
             request = self.provider.request(context(state), state.limits.output_tokens_per_call)
+            # Request preparation may include quota pacing. Recheck ownership/time
+            # before reserving or sending anything after that potentially long wait.
+            reason = guard(state)
+            if reason:
+                return stop(state, reason)
             size = len(json.dumps(request, ensure_ascii=False, separators=(",", ":")).encode())
             if (
                 size > state.limits.request_bytes
@@ -139,17 +184,26 @@ class Investigator:
                 return stop(state, "time_budget_exhausted")
             if state.reported_total_tokens > state.limits.reported_tokens:
                 return stop(state, "reported_token_budget_exhausted")
+            arguments = None
             try:
                 arguments = reply.decision.validated()
                 if reply.decision.name == "finish_investigation":
                     validate_references(arguments, evidence(state), permitted_services(incident))
+                    acquisition = collect_missing(state, arguments)
+                    if acquisition is not None:
+                        return acquisition
                     state.draft = arguments
                     return stop(state, "report_completed")
                 if arguments.service not in permitted_services(incident):
                     raise ValueError("Service outside scope")
             except (ValueError, ValidationError):
+                if isinstance(arguments, ReportDraft):
+                    state.rejected_report = True
+                    state.partial_observations = retain_checked_observations(
+                        arguments, evidence(state), permitted_services(incident)
+                    )
                 return stop(state, "invalid_model_action")
-            state.decision, state.phase = reply.decision, "act"
+            state.decision, state.phase, state.decision_origin = reply.decision, "act", "model"
             return save(state, "Validated tool action: " + reply.decision.name)
 
         def act(wrapped):
@@ -169,6 +223,10 @@ class Investigator:
                 if state.tool_calls_started >= state.limits.tool_calls:
                     return stop(state, "tool_call_budget_exhausted")
                 state.tool_calls_started += 1
+                if state.decision_origin == "policy":
+                    state.policy_tool_calls_started += 1
+                else:
+                    state.model_selected_tool_calls_started += 1
                 save(state, "Read-only tool request reserved: " + decision.name)
                 payload = self.tools.execute(
                     decision.name,
@@ -186,7 +244,7 @@ class Investigator:
             if saved["id"] not in state.evidence_ids:
                 state.evidence_ids.append(saved["id"])
             state.seen.append(key)
-            state.phase, state.decision = "plan", None
+            state.phase, state.decision, state.decision_origin = "plan", None, None
             return save(state, "Read-only tool result persisted")
 
         old = self.repo.checkpoint(claim.investigation_id)
@@ -201,6 +259,7 @@ class Investigator:
                 or state.prompt_hash != PROMPT_HASH
                 or state.version != WORKFLOW_VERSION
                 or state.limits != self.limits
+                or state.dependency_policy != self.dependency_policy
             ):
                 stop(state, "workflow_configuration_changed")
         else:
@@ -214,6 +273,8 @@ class Investigator:
                 started_at=float(self.clock()),
                 evidence_ids=[row["id"] for row in initial_evidence],
                 tool_calls_started=len(initial_evidence),
+                initial_tool_calls=len(initial_evidence),
+                dependency_policy=self.dependency_policy,
                 knowledge_revision=next(
                     (row["revision"] for row in initial_evidence if row.get("revision")), None
                 ),
@@ -249,7 +310,43 @@ class Investigator:
                     config={"recursion_limit": 32, "callbacks": []},
                 )
             state = AgentState.model_validate(final["snapshot"])
-        return self.report(state, evidence(state))
+        report = self.report(state, evidence(state))
+        report["evidence_completeness"] = {
+            "policy_version": POLICY_VERSION,
+            "mode": state.dependency_policy,
+            "automatic_services": state.automatic_services,
+            "services": coverage(
+                incident, evidence(state), state.draft, attempted_services=state.automatic_services
+            ),
+        }
+        for item in report["evidence_completeness"]["services"]:
+            status = item["status"]
+            if status != "collected" or item["truncated"]:
+                detail = "collected but truncated" if item["truncated"] else status
+                message = f"Dependency logs for {item['service']}: {detail}."
+                if status == "uncollected":
+                    blocker = (
+                        "disabled_for_comparison"
+                        if state.dependency_policy == "disabled_for_comparison"
+                        else "automatic_service_limit"
+                        if len(state.automatic_services) >= MAX_AUTOMATIC_SERVICES
+                        else "tool_call_budget"
+                        if state.tool_calls_started >= state.limits.tool_calls
+                        else "model_call_budget"
+                        if state.model_calls_started >= state.limits.model_calls
+                        else "reported_token_budget"
+                        if state.reported_total_tokens >= state.limits.reported_tokens
+                        else "output_reservation_budget"
+                        if state.reserved_output_tokens + state.limits.output_tokens_per_call
+                        > state.limits.total_reserved_output_tokens
+                        else state.termination_reason or "collection_not_completed"
+                    )
+                    item["reason"] = blocker
+                    message += " Collection stopped: " + blocker + "."
+                report["limitations"].append(message)
+                if message not in report["missing_evidence"]:
+                    report["missing_evidence"] = [message, *report["missing_evidence"]][:8]
+        return report
 
     @staticmethod
     def report(state, evidence):
@@ -257,8 +354,14 @@ class Investigator:
             state.draft.model_dump(mode="json")
             if state.draft
             else {
-                "summary": "Investigation stopped: " + (state.termination_reason or "unknown"),
-                "observations": [],
+                "summary": (
+                    f"Partial report: {len(state.partial_observations)} observations retained after narrow reference checks. No hypothesis was accepted."
+                    if state.rejected_report
+                    else "Investigation stopped: " + (state.termination_reason or "unknown")
+                ),
+                "observations": [
+                    item.model_dump(mode="json") for item in state.partial_observations
+                ],
                 "hypotheses": [],
                 "runbook_references": [],
                 "missing_evidence": ["A validated generated report was not completed."],
@@ -266,6 +369,18 @@ class Investigator:
                 "conclusion": "inconclusive",
             }
         )
+        review_flags = report_review_flags(
+            state.draft or ReportDraft.model_validate(draft), evidence
+        )
+        if state.rejected_report:
+            review_flags.insert(
+                0,
+                {
+                    "code": "final_draft_rejected",
+                    "field": "summary",
+                    "message": "The final draft was rejected. Only the listed observations passed narrow reference checks; no hypothesis, model summary or suggested checks were accepted. Review the saved evidence before relying on this partial report.",
+                },
+            )
         return {
             **draft,
             "mode": "agent_investigation" if state.draft else "agent_partial",
@@ -280,11 +395,16 @@ class Investigator:
             "prompt_hash": state.prompt_hash,
             "security_version": SECURITY_VERSION,
             "termination_reason": state.termination_reason,
+            "review_policy_version": REVIEW_VERSION,
+            "review_flags": review_flags,
             "evidence_ids": state.evidence_ids,
             "limits": state.limits.model_dump(),
             "usage": {
                 "model_calls": state.model_calls_started,
                 "tool_calls_started": state.tool_calls_started,
+                "initial_tool_calls": state.initial_tool_calls,
+                "policy_tool_calls_started": state.policy_tool_calls_started,
+                "model_selected_tool_calls_started": state.model_selected_tool_calls_started,
                 "model_tokens": state.reported_total_tokens,
                 "reported_input_tokens": state.reported_input_tokens,
                 "reported_output_tokens": state.reported_output_tokens,

@@ -1,0 +1,312 @@
+{
+  "kind": "offline-evidence-access-v1",
+  "model_calls": 0,
+  "methods": [
+    "caller_only",
+    "eager",
+    "deterministic_dependency_follow"
+  ],
+  "inputs": [
+    {
+      "case_id": "129a2744bd47467ab2ca1f7df457a860",
+      "sha256": "839692d33bf269d701a403c2caf9c6483232b8378e6c1d14f0183d2d06880e50",
+      "derivation": "unchanged previously-seen development capture"
+    },
+    {
+      "case_id": "a2783e843d9b4864a9f9f913a1466de2",
+      "sha256": "c1120c49edba255231d296e6138fb44b438b8d9d135a162d610eef5c7cad0b5e",
+      "derivation": "unchanged previously-seen development capture"
+    },
+    {
+      "case_id": "a2783e843d9b4864a9f9f913a1466de2-missing-payment-coverage",
+      "sha256": "55b7d3e728c8a112b12e05a4018784c159467bbd9b78f8ec2525005cee082ff8",
+      "derivation": "remove payment records and coverage"
+    }
+  ],
+  "source_sha256": "916c3e9039a17698393e48df0684c7f37a6b863ecd2a08c71767a3579318cc5a",
+  "rows": [
+    {
+      "case_id": "129a2744bd47467ab2ca1f7df457a860",
+      "method": "caller_only",
+      "log_reads": 1,
+      "elapsed_seconds": 0.0004982999817002565,
+      "coverage": {
+        "observed_services": [
+          "checkout"
+        ],
+        "error_services": [],
+        "correlated_dependency_error_pairs": 0,
+        "record_count": 2,
+        "available_guidance_passages": 0,
+        "unavailable_sources": 0,
+        "truncated_sources": 0
+      },
+      "source_outcomes": [
+        {
+          "service": "checkout",
+          "availability": "available",
+          "error": null
+        }
+      ]
+    },
+    {
+      "case_id": "129a2744bd47467ab2ca1f7df457a860",
+      "method": "eager",
+      "log_reads": 3,
+      "elapsed_seconds": 0.001354500011075288,
+      "coverage": {
+        "observed_services": [
+          "checkout",
+          "inventory",
+          "payment"
+        ],
+        "error_services": [],
+        "correlated_dependency_error_pairs": 0,
+        "record_count": 6,
+        "available_guidance_passages": 0,
+        "unavailable_sources": 0,
+        "truncated_sources": 0
+      },
+      "source_outcomes": [
+        {
+          "service": "checkout",
+          "availability": "available",
+          "error": null
+        },
+        {
+          "service": "inventory",
+          "availability": "available",
+          "error": null
+        },
+        {
+          "service": "payment",
+          "availability": "available",
+          "error": null
+        }
+      ]
+    },
+    {
+      "case_id": "129a2744bd47467ab2ca1f7df457a860",
+      "method": "deterministic_dependency_follow",
+      "log_reads": 1,
+      "elapsed_seconds": 0.0005412999889813364,
+      "coverage": {
+        "observed_services": [
+          "checkout"
+        ],
+        "error_services": [],
+        "correlated_dependency_error_pairs": 0,
+        "record_count": 2,
+        "available_guidance_passages": 0,
+        "unavailable_sources": 0,
+        "truncated_sources": 0
+      },
+      "source_outcomes": [
+        {
+          "service": "checkout",
+          "availability": "available",
+          "error": null
+        }
+      ]
+    },
+    {
+      "case_id": "a2783e843d9b4864a9f9f913a1466de2",
+      "method": "caller_only",
+      "log_reads": 1,
+      "elapsed_seconds": 0.0004254999803379178,
+      "coverage": {
+        "observed_services": [
+          "checkout"
+        ],
+        "error_services": [
+          "checkout"
+        ],
+        "correlated_dependency_error_pairs": 0,
+        "record_count": 4,
+        "available_guidance_passages": 0,
+        "unavailable_sources": 0,
+        "truncated_sources": 0
+      },
+      "source_outcomes": [
+        {
+          "service": "checkout",
+          "availability": "available",
+          "error": null
+        }
+      ]
+    },
+    {
+      "case_id": "a2783e843d9b4864a9f9f913a1466de2",
+      "method": "eager",
+      "log_reads": 3,
+      "elapsed_seconds": 0.00125940001453273,
+      "coverage": {
+        "observed_services": [
+          "checkout",
+          "inventory",
+          "payment"
+        ],
+        "error_services": [
+          "checkout",
+          "payment"
+        ],
+        "correlated_dependency_error_pairs": 2,
+        "record_count": 8,
+        "available_guidance_passages": 0,
+        "unavailable_sources": 0,
+        "truncated_sources": 0
+      },
+      "source_outcomes": [
+        {
+          "service": "checkout",
+          "availability": "available",
+          "error": null
+        },
+        {
+          "service": "inventory",
+          "availability": "available",
+          "error": null
+        },
+        {
+          "service": "payment",
+          "availability": "available",
+          "error": null
+        }
+      ]
+    },
+    {
+      "case_id": "a2783e843d9b4864a9f9f913a1466de2",
+      "method": "deterministic_dependency_follow",
+      "log_reads": 2,
+      "elapsed_seconds": 0.0008016999927349389,
+      "coverage": {
+        "observed_services": [
+          "checkout",
+          "payment"
+        ],
+        "error_services": [
+          "checkout",
+          "payment"
+        ],
+        "correlated_dependency_error_pairs": 2,
+        "record_count": 6,
+        "available_guidance_passages": 0,
+        "unavailable_sources": 0,
+        "truncated_sources": 0
+      },
+      "source_outcomes": [
+        {
+          "service": "checkout",
+          "availability": "available",
+          "error": null
+        },
+        {
+          "service": "payment",
+          "availability": "available",
+          "error": null
+        }
+      ]
+    },
+    {
+      "case_id": "a2783e843d9b4864a9f9f913a1466de2-missing-payment-coverage",
+      "method": "caller_only",
+      "log_reads": 1,
+      "elapsed_seconds": 0.0007355999841820449,
+      "coverage": {
+        "observed_services": [
+          "checkout"
+        ],
+        "error_services": [
+          "checkout"
+        ],
+        "correlated_dependency_error_pairs": 0,
+        "record_count": 4,
+        "available_guidance_passages": 0,
+        "unavailable_sources": 0,
+        "truncated_sources": 0
+      },
+      "source_outcomes": [
+        {
+          "service": "checkout",
+          "availability": "available",
+          "error": null
+        }
+      ]
+    },
+    {
+      "case_id": "a2783e843d9b4864a9f9f913a1466de2-missing-payment-coverage",
+      "method": "eager",
+      "log_reads": 3,
+      "elapsed_seconds": 0.0016456000157631934,
+      "coverage": {
+        "observed_services": [
+          "checkout",
+          "inventory"
+        ],
+        "error_services": [
+          "checkout"
+        ],
+        "correlated_dependency_error_pairs": 0,
+        "record_count": 6,
+        "available_guidance_passages": 0,
+        "unavailable_sources": 1,
+        "truncated_sources": 0
+      },
+      "source_outcomes": [
+        {
+          "service": "checkout",
+          "availability": "available",
+          "error": null
+        },
+        {
+          "service": "inventory",
+          "availability": "available",
+          "error": null
+        },
+        {
+          "service": "payment",
+          "availability": "unavailable",
+          "error": "service_not_in_snapshot"
+        }
+      ]
+    },
+    {
+      "case_id": "a2783e843d9b4864a9f9f913a1466de2-missing-payment-coverage",
+      "method": "deterministic_dependency_follow",
+      "log_reads": 2,
+      "elapsed_seconds": 0.0007811000104993582,
+      "coverage": {
+        "observed_services": [
+          "checkout"
+        ],
+        "error_services": [
+          "checkout"
+        ],
+        "correlated_dependency_error_pairs": 0,
+        "record_count": 4,
+        "available_guidance_passages": 0,
+        "unavailable_sources": 1,
+        "truncated_sources": 0
+      },
+      "source_outcomes": [
+        {
+          "service": "checkout",
+          "availability": "available",
+          "error": null
+        },
+        {
+          "service": "payment",
+          "availability": "unavailable",
+          "error": "service_not_in_snapshot"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "This is deterministic tool acquisition, not agent reasoning, a model comparison or a user time study.",
+    "Three controlled variants from two already-seen development windows; not independent held-out evidence.",
+    "A simple dependency-following program is a genuine baseline; no LLM superiority is inferred.",
+    "Coverage/record counts do not establish report correctness or underlying cause.",
+    "The missing-payment variant changes only an operator-owned copy; frozen captures stay unchanged."
+  ]
+}

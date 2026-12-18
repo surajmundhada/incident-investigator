@@ -1,0 +1,115 @@
+{
+  "kind": "evidence-report-v2-local-qualification",
+  "date": "2026-11-06",
+  "workflow": "evidence-report-v2",
+  "prompt_version": "structured-report-v2",
+  "review_policy_version": "structured-report-review-v1",
+  "backend_checks": 467,
+  "backend_skips": 0,
+  "backend_seconds": 30.29,
+  "backend_environment": "clean local source export, isolated real PostgreSQL/Redis, all optional SDKs; mocked model transports",
+  "browser_checks": 31,
+  "browser_seconds": 37.9,
+  "browser": "headless Edge, separate test port",
+  "typescript": "passed",
+  "frontend_build": "passed",
+  "frontend_format": "passed",
+  "python_lint": "passed",
+  "python_format_files": 143,
+  "new_hosted_provider_starts": 0,
+  "new_aws_operations": 0,
+  "actual_ui_cases": [
+    {
+      "case": "A",
+      "investigation_id": "c3d1805cb380404ca93fb6b94dee45e4",
+      "status": "complete",
+      "workflow": "evidence-report-v2",
+      "model_calls": 0,
+      "policy_reads": 0,
+      "timeline_events": 2,
+      "mobile_overflow": false,
+      "citation_navigation": true
+    },
+    {
+      "case": "B",
+      "investigation_id": "4b716969e28443b98a145e46f075e6da",
+      "status": "complete",
+      "workflow": "evidence-report-v2",
+      "model_calls": 0,
+      "policy_reads": 1,
+      "timeline_events": 6,
+      "mobile_overflow": false,
+      "citation_navigation": true
+    },
+    {
+      "case": "C",
+      "investigation_id": "2b94d84aa6b04f2992b377b11d52313f",
+      "status": "complete",
+      "workflow": "evidence-report-v2",
+      "model_calls": 0,
+      "policy_reads": 1,
+      "timeline_events": 4,
+      "mobile_overflow": false,
+      "citation_navigation": true
+    }
+  ],
+  "ui_page_errors": 0,
+  "saved_v1_offline_review": {
+    "kind": "offline-structured-report-review-v1",
+    "review_policy_version": "structured-report-review-v1",
+    "reference_validation": "accepted_by_narrow_reference_checks",
+    "review_flags": [
+      {
+        "code": "request_comparison_needs_review",
+        "field": "observations.1",
+        "message": "This field compares the same request but does not directly cite two distinct records sharing a request ID. Cite both sides or narrow the claim."
+      },
+      {
+        "code": "uneven_request_sources_needs_review",
+        "field": "hypotheses.0",
+        "message": "This field cites multiple requests with different service coverage. Check each propagation chain against its own records, or split the claim. Uneven coverage alone does not prove the claim false."
+      }
+    ],
+    "provider_starts": 0,
+    "report_modified": false,
+    "reviewer_relationship": "application code plus project assistant; not independent",
+    "limits": "Selected structural hints only. Neither accepted references nor zero hints certify semantic support, cause, or usefulness. The original report is not repaired or reclassified.",
+    "source_sha256": "ba87546ee47ad48e598b7d3c5026210332d5c6c1de31c6d8784d0e9c07445cc1"
+  },
+  "worker": {
+    "running": true,
+    "image": "sha256:3a5af175da009329aa236d902eca4f53e1b6900d739fa6e80ace8a67416908cf",
+    "report_mode": "disabled",
+    "agent_mode": "disabled",
+    "cache_enabled": "0",
+    "knowledge_enabled": "1",
+    "provider_key_present": false,
+    "aws_credentials_present": false
+  },
+  "preservation": "Original v1 report bytes unchanged; v1 completed/pending/collecting checkpoint compatibility tested. Frozen inputs/results are not retuned or relabelled.",
+  "development_failures_resolved": [
+    "New unit fixtures initially lacked source metadata or pinned configuration; corrected fixtures and all checks pass.",
+    "Ruff import annotation moved to the opening multiline import; no behavioral change.",
+    "Operator UI driver decoded an arrow with Windows default encoding and failed before admission; an ASCII locator fixed the driver, not the app."
+  ],
+  "nonfatal_warnings": [
+    "Existing Lucide use-client build directives",
+    "Preserved stopped verification containers reported as Compose orphans; no removal performed"
+  ],
+  "limits": [
+    "No v2 hosted generation or comparative quality result.",
+    "Offline review reproduces known gaps in an already-seen controlled v1 output; not independent validation.",
+    "Real UI cases reuse correlated controlled captures; not independent user evidence.",
+    "Local clean-source testing is not another-machine setup or remote CI.",
+    "The fair comparison protocol is proposed; its new executor and hosted budget are not ready/approved."
+  ],
+  "source_sha256": {
+    "backend/investigator/report_provider.py": "1a28520232f79e1239ad9c8a03dd571b72f8334dd0208a884dad79627e326206",
+    "backend/investigator/report_review.py": "37f7069c09778ac3abbf311c62d6a905143e785068e3522bc3fbed261f32b0ce",
+    "backend/investigator/reporting.py": "9c6ff50c230343068d912530025915ee9a01e3b5cb34fa12d07414cfc83f90c5",
+    "scripts/review_saved_report.py": "89ee71554c7b501b2e419931385cc8be2ee42d55b0b36037ae6bb55e3e5edfd7",
+    "scripts/qualify_report.py": "5b4e4a0ef2cc03ce5a08efe99f74bae674f94553f83de51ed4f81aed04a8066e",
+    "tests/test_structured_report_review.py": "09a65013f9d77c1d2bdedb531cf238ab20847a5342b26147d2ea006cf099915c",
+    "tests/test_reporting.py": "a5d509b83c3a8e4ccf88527e0e77909f6a6e3c85131900f9c5ea7a4e4c07e954"
+  }
+}

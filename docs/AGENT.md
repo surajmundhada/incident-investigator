@@ -1,3 +1,7 @@
+# Current mode note
+
+The native-tool agent described below is now explicit experimental mode (`INVESTIGATION_WORKFLOW=experimental_agent`). The default is a deterministic evidence report with separately optional one-shot structured AI, disabled by default. See RELIABLE_REPORTS.md and STATUS.md. Historical native-agent smoke tests remain attributed to their original workflow/prompt/model.
+
 > Release-source note (5 November 2026): current report workflow remains bounded-investigator-v5; redaction is model-boundary-v3. Older versions/results below remain historical. Follow the root README for current setup.
 
 # Bounded model-backed investigation
@@ -99,3 +103,7 @@ Still pending: more fault families, metrics/traces/deployment tools, corpus and 
 - [Gemini API billing and Free tier](https://ai.google.dev/gemini-api/docs/billing/)
 - [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing)
 - [LangGraph graph API](https://docs.langchain.com/oss/python/langgraph/graph-api)
+
+## Explicit alternative provider
+
+AGENT_MODE=groq is available in source with GROQ_MODEL, GROQ_API_KEY and GROQ_FREE_TIER_CONFIRMED=1. It shares typed tool schemas, trusted context and bounded graph behavior with Gemini, using a separate fixed-origin wire adapter. It is not live-qualified or enabled in the review app yet. No automatic fallback is configured. See GROQ.md for the separate one-start qualification protocol and private local setup. Historical Gemini metrics remain attributed to Gemini.

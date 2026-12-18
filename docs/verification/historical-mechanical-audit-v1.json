@@ -1,0 +1,331 @@
+{
+  "kind": "saved-report-mechanical-audit-v1",
+  "planned_episodes": 52,
+  "attempted_episodes": 10,
+  "not_attempted_episodes": 42,
+  "completed_generated_reports": 9,
+  "rows": [
+    {
+      "case_id": "42f8ae8ab98a4e0488c40cba2b10e852",
+      "method": "logs_only",
+      "generated_report_completed": true,
+      "termination_reason": "report_completed",
+      "elapsed_seconds": 12.859156899998197,
+      "model_starts": 1,
+      "reported_tokens": 2612,
+      "provider_outcomes": [
+        "returned"
+      ],
+      "coverage": {
+        "observed_services": [
+          "checkout"
+        ],
+        "error_services": [],
+        "correlated_dependency_error_pairs": 0,
+        "record_count": 2,
+        "available_guidance_passages": 0,
+        "unavailable_sources": 0,
+        "truncated_sources": 0
+      },
+      "semantic_review": "pending; reference validity does not establish entailment",
+      "observation_fields": 1,
+      "hypothesis_fields": 0,
+      "summary_has_field_references": false,
+      "initial_log_records": null,
+      "current_reference_status_service_checks": "passed"
+    },
+    {
+      "case_id": "42f8ae8ab98a4e0488c40cba2b10e852",
+      "method": "rag",
+      "generated_report_completed": true,
+      "termination_reason": "report_completed",
+      "elapsed_seconds": 7.0830702999955975,
+      "model_starts": 1,
+      "reported_tokens": 4558,
+      "provider_outcomes": [
+        "returned"
+      ],
+      "coverage": {
+        "observed_services": [
+          "checkout"
+        ],
+        "error_services": [],
+        "correlated_dependency_error_pairs": 0,
+        "record_count": 2,
+        "available_guidance_passages": 6,
+        "unavailable_sources": 0,
+        "truncated_sources": 0
+      },
+      "semantic_review": "pending; reference validity does not establish entailment",
+      "observation_fields": 1,
+      "hypothesis_fields": 0,
+      "summary_has_field_references": false,
+      "initial_log_records": null,
+      "current_reference_status_service_checks": "passed"
+    },
+    {
+      "case_id": "42f8ae8ab98a4e0488c40cba2b10e852",
+      "method": "agent",
+      "generated_report_completed": true,
+      "termination_reason": "report_completed",
+      "elapsed_seconds": 19.720207799997297,
+      "model_starts": 1,
+      "reported_tokens": 4677,
+      "provider_outcomes": [
+        "returned"
+      ],
+      "coverage": {
+        "observed_services": [
+          "checkout"
+        ],
+        "error_services": [],
+        "correlated_dependency_error_pairs": 0,
+        "record_count": 2,
+        "available_guidance_passages": 6,
+        "unavailable_sources": 0,
+        "truncated_sources": 0
+      },
+      "semantic_review": "pending; reference validity does not establish entailment",
+      "observation_fields": 1,
+      "hypothesis_fields": 0,
+      "summary_has_field_references": false,
+      "initial_log_records": null,
+      "current_reference_status_service_checks": "passed"
+    },
+    {
+      "case_id": "73fad7cefeff4d20ba0e6471bab846b4",
+      "method": "logs_only",
+      "generated_report_completed": true,
+      "termination_reason": "report_completed",
+      "elapsed_seconds": 19.639252500011935,
+      "model_starts": 1,
+      "reported_tokens": 3209,
+      "provider_outcomes": [
+        "returned"
+      ],
+      "coverage": {
+        "observed_services": [
+          "checkout"
+        ],
+        "error_services": [
+          "checkout"
+        ],
+        "correlated_dependency_error_pairs": 0,
+        "record_count": 4,
+        "available_guidance_passages": 0,
+        "unavailable_sources": 0,
+        "truncated_sources": 0
+      },
+      "semantic_review": "pending; reference validity does not establish entailment",
+      "observation_fields": 2,
+      "hypothesis_fields": 1,
+      "summary_has_field_references": false,
+      "initial_log_records": null,
+      "current_reference_status_service_checks": "passed"
+    },
+    {
+      "case_id": "73fad7cefeff4d20ba0e6471bab846b4",
+      "method": "rag",
+      "generated_report_completed": true,
+      "termination_reason": "report_completed",
+      "elapsed_seconds": 19.522212700001546,
+      "model_starts": 1,
+      "reported_tokens": 4904,
+      "provider_outcomes": [
+        "returned"
+      ],
+      "coverage": {
+        "observed_services": [
+          "checkout"
+        ],
+        "error_services": [
+          "checkout"
+        ],
+        "correlated_dependency_error_pairs": 0,
+        "record_count": 4,
+        "available_guidance_passages": 6,
+        "unavailable_sources": 0,
+        "truncated_sources": 0
+      },
+      "semantic_review": "pending; reference validity does not establish entailment",
+      "observation_fields": 2,
+      "hypothesis_fields": 1,
+      "summary_has_field_references": false,
+      "initial_log_records": null,
+      "current_reference_status_service_checks": "passed"
+    },
+    {
+      "case_id": "73fad7cefeff4d20ba0e6471bab846b4",
+      "method": "agent",
+      "generated_report_completed": true,
+      "termination_reason": "report_completed",
+      "elapsed_seconds": 32.91649839999445,
+      "model_starts": 3,
+      "reported_tokens": 15593,
+      "provider_outcomes": [
+        "returned",
+        "returned",
+        "returned"
+      ],
+      "coverage": {
+        "observed_services": [
+          "checkout",
+          "payment"
+        ],
+        "error_services": [
+          "checkout",
+          "payment"
+        ],
+        "correlated_dependency_error_pairs": 2,
+        "record_count": 6,
+        "available_guidance_passages": 6,
+        "unavailable_sources": 0,
+        "truncated_sources": 0
+      },
+      "semantic_review": "pending; reference validity does not establish entailment",
+      "observation_fields": 2,
+      "hypothesis_fields": 1,
+      "summary_has_field_references": false,
+      "initial_log_records": null,
+      "current_reference_status_service_checks": "passed"
+    },
+    {
+      "case_id": "b28e107b989d4827be5b673ddfaa60f7",
+      "method": "logs_only",
+      "generated_report_completed": true,
+      "termination_reason": "report_completed",
+      "elapsed_seconds": 20.081912499997998,
+      "model_starts": 1,
+      "reported_tokens": 3883,
+      "provider_outcomes": [
+        "returned"
+      ],
+      "coverage": {
+        "observed_services": [
+          "checkout"
+        ],
+        "error_services": [
+          "checkout"
+        ],
+        "correlated_dependency_error_pairs": 0,
+        "record_count": 4,
+        "available_guidance_passages": 0,
+        "unavailable_sources": 0,
+        "truncated_sources": 0
+      },
+      "semantic_review": "pending; reference validity does not establish entailment",
+      "observation_fields": 2,
+      "hypothesis_fields": 1,
+      "summary_has_field_references": false,
+      "initial_log_records": null,
+      "current_reference_status_service_checks": "passed"
+    },
+    {
+      "case_id": "b28e107b989d4827be5b673ddfaa60f7",
+      "method": "rag",
+      "generated_report_completed": true,
+      "termination_reason": "report_completed",
+      "elapsed_seconds": 13.809907700007898,
+      "model_starts": 1,
+      "reported_tokens": 4832,
+      "provider_outcomes": [
+        "returned"
+      ],
+      "coverage": {
+        "observed_services": [
+          "checkout"
+        ],
+        "error_services": [
+          "checkout"
+        ],
+        "correlated_dependency_error_pairs": 0,
+        "record_count": 4,
+        "available_guidance_passages": 6,
+        "unavailable_sources": 0,
+        "truncated_sources": 0
+      },
+      "semantic_review": "pending; reference validity does not establish entailment",
+      "observation_fields": 2,
+      "hypothesis_fields": 1,
+      "summary_has_field_references": false,
+      "initial_log_records": null,
+      "current_reference_status_service_checks": "passed"
+    },
+    {
+      "case_id": "b28e107b989d4827be5b673ddfaa60f7",
+      "method": "agent",
+      "generated_report_completed": true,
+      "termination_reason": "report_completed",
+      "elapsed_seconds": 52.12319199999911,
+      "model_starts": 3,
+      "reported_tokens": 15870,
+      "provider_outcomes": [
+        "returned",
+        "returned",
+        "returned"
+      ],
+      "coverage": {
+        "observed_services": [
+          "checkout",
+          "payment"
+        ],
+        "error_services": [
+          "checkout"
+        ],
+        "correlated_dependency_error_pairs": 0,
+        "record_count": 6,
+        "available_guidance_passages": 6,
+        "unavailable_sources": 0,
+        "truncated_sources": 0
+      },
+      "semantic_review": "pending; reference validity does not establish entailment",
+      "observation_fields": 2,
+      "hypothesis_fields": 1,
+      "summary_has_field_references": false,
+      "initial_log_records": null,
+      "current_reference_status_service_checks": "passed"
+    },
+    {
+      "case_id": "41f6f9294ed547668002497b0c987fc3",
+      "method": "logs_only",
+      "generated_report_completed": false,
+      "termination_reason": "provider_request_failed",
+      "elapsed_seconds": 3.686659900005907,
+      "model_starts": 1,
+      "reported_tokens": 0,
+      "provider_outcomes": [
+        "provider_request_failed"
+      ],
+      "coverage": {
+        "observed_services": [
+          "checkout"
+        ],
+        "error_services": [
+          "checkout"
+        ],
+        "correlated_dependency_error_pairs": 0,
+        "record_count": 4,
+        "available_guidance_passages": 0,
+        "unavailable_sources": 0,
+        "truncated_sources": 0
+      },
+      "semantic_review": "pending; reference validity does not establish entailment",
+      "observation_fields": 0,
+      "hypothesis_fields": 0,
+      "summary_has_field_references": false,
+      "initial_log_records": null,
+      "current_reference_status_service_checks": "not_applicable_no_generated_report"
+    }
+  ],
+  "method_superiority_established": false,
+  "semantic_review_complete": false,
+  "limits": [
+    "Coverage describes collected records, not correctness of the written report.",
+    "Correlated dependency errors localize a failure path, not its underlying cause.",
+    "Current narrow validators applied retrospectively do not change historical prompt/corpus or results.",
+    "Summary and suggested-check fields still need semantic review. No automated faithfulness rate is emitted.",
+    "No incident text, record bodies, request IDs, unattempted captures or fault labels are included in this summary."
+  ],
+  "source_sha256": "e548825e20a953584499041138e21b9c6d7b93ced7a094a3f32fe678df2a801a",
+  "audit_source_sha256": "92b9c69dd767f4c71f9e6c74a5806474608cc7da350b3b7a7fadd8af0fa794d2"
+}

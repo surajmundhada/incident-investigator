@@ -138,7 +138,12 @@ def test_agent_can_follow_captured_dependency_and_cite_snapshot_logs(repo, paylo
     provider = ScriptedProvider(
         [{"name": "search_logs", "arguments": {"service": "availability-api"}}, finish]
     )
-    assert run_once(repo, EvidenceTools(repo.sessions, NoLive()), provider=provider)
+    assert run_once(
+        repo,
+        EvidenceTools(repo.sessions, NoLive()),
+        provider=provider,
+        workflow="experimental_agent",
+    )
     report = repo.investigation(result["investigation_id"])["report"]
     assert report["termination_reason"] == "report_completed"
     assert report["provider_origin"] == "scripted_test"

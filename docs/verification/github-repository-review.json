@@ -1,0 +1,49 @@
+{
+  "repository": "https://github.com/surajmundhada/incident-investigator",
+  "read_only": true,
+  "observed": {
+    "main_commit": "28f9ce8b1421d36e8f0c8b207f7122a6178c8084",
+    "tree_files": 323,
+    "private_path_candidates": [],
+    "scope": "Fetched visible branch/tag history; no GitHub settings or private alerts accessed",
+    "metadata": {
+      "visibility": "public",
+      "private": false,
+      "default_branch": "main",
+      "archived": false
+    },
+    "actions": [
+      {
+        "head_sha": "28f9ce8b1421d36e8f0c8b207f7122a6178c8084",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "branch_protection": {
+      "http_status": 401,
+      "interpretation": "Not accessible anonymously; absence of protection/alerts cannot be inferred"
+    },
+    "secret_scanning_access": {
+      "http_status": 401,
+      "interpretation": "Not accessible anonymously; absence of protection/alerts cannot be inferred"
+    }
+  },
+  "safety": {
+    "configured_secret_values_checked": 7,
+    "configured_identifiers_checked": 1,
+    "matches": 0,
+    "full_fetched_history_commits": 1,
+    "gitleaks_tree_alerts": 14,
+    "gitleaks_history_alerts": 14,
+    "all_alerts_classified_as_digest_metadata": true,
+    "public_dependency_versions": {
+      "langgraph-sdk": "0.4.12",
+      "langsmith": "0.14.17",
+      "orjson": "3.13.0",
+      "filelock": "4.2.7",
+      "vite": "8.3.5"
+    },
+    "limits": "No confirmed credential leak in fetched main and its one reachable commit. This does not cover private GitHub alerts/settings, deleted refs, inaccessible forks, caches, artifacts or all possible secrets."
+  },
+  "interpretation": "No confirmed exposed credential in fetched reachable source/history; public pins remain vulnerable until separately approved update. No assurance about inaccessible private security settings/alerts."
+}

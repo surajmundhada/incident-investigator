@@ -31,6 +31,9 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: python -m pip install -r requirements-agent.lock -r requirements-cache.lock -r requirements-mcp.lock -r requirements-artifacts.lock
+      - run: python -m pip check
+      - name: Reject vulnerable legacy serializer in installed graph
+        run: python -c "import importlib.util; assert importlib.util.find_spec('orjson') is None, 'orjson must stay absent from the installed graph'"
       - run: python -m ruff check backend demo-app tests scripts evaluation/run.py evaluation/build_dataset.py evaluation/answers.py evaluation/diagnosis-v2
       - run: python -m ruff format --check backend demo-app tests scripts evaluation/run.py evaluation/build_dataset.py evaluation/answers.py evaluation/diagnosis-v2
       - run: python -m pytest -q tests evaluation/diagnosis-v2/test_scoring.py

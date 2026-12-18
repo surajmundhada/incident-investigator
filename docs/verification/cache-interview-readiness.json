@@ -1,0 +1,164 @@
+{
+  "kind": "local-cache-latency-v1",
+  "trials": 40,
+  "corpus": {
+    "revision": "78eb353e0c3c82ab99ecfd98f492a01cefcc5d79a21dde86979363cbe314782e",
+    "application": "shopping-demo",
+    "documents": 13,
+    "passages": 32,
+    "reused": false
+  },
+  "embedding_id": "e57d370ae8ffec51cbd6d785c694dc86628160fb21f3d491b52491335aabcecd",
+  "same_results": true,
+  "repeated_median_improvement_percent": 74.98047531386734,
+  "target_20_percent_met": true,
+  "measurements": {
+    "disabled/cold": {
+      "requests": 4,
+      "p50_ms": 5.997986999773275,
+      "p95_ms": 6.1298929995246,
+      "metrics": {
+        "encoder_inputs": 4,
+        "ranking_executions": 4,
+        "lexical_queries": 4,
+        "semantic_queries": 4,
+        "search_calls": 4
+      }
+    },
+    "disabled/warm_repeated": {
+      "requests": 40,
+      "p50_ms": 5.211991499891155,
+      "p95_ms": 6.033603000105359,
+      "metrics": {
+        "encoder_inputs": 40,
+        "ranking_executions": 40,
+        "lexical_queries": 40,
+        "semantic_queries": 40,
+        "search_calls": 40
+      }
+    },
+    "disabled/unique": {
+      "requests": 40,
+      "p50_ms": 5.500021500211005,
+      "p95_ms": 5.873024000720761,
+      "metrics": {
+        "encoder_inputs": 40,
+        "ranking_executions": 40,
+        "lexical_queries": 40,
+        "semantic_queries": 40,
+        "search_calls": 40
+      }
+    },
+    "embeddings/cold": {
+      "requests": 4,
+      "p50_ms": 7.222299500426743,
+      "p95_ms": 8.039240000471182,
+      "metrics": {
+        "io_operations": 8,
+        "io_seconds": 0.0043434890003482,
+        "embedding_misses": 4,
+        "encoder_inputs": 4,
+        "encoder_inputs_avoided": 0,
+        "ranking_executions": 4,
+        "lexical_queries": 4,
+        "semantic_queries": 4,
+        "search_calls": 4
+      }
+    },
+    "embeddings/warm_repeated": {
+      "requests": 40,
+      "p50_ms": 3.4120850000363134,
+      "p95_ms": 4.94478199925652,
+      "metrics": {
+        "io_operations": 40,
+        "io_seconds": 0.015830922997338348,
+        "embedding_misses": 0,
+        "encoder_inputs": 0,
+        "encoder_inputs_avoided": 40,
+        "ranking_executions": 40,
+        "lexical_queries": 40,
+        "semantic_queries": 40,
+        "search_calls": 40,
+        "embedding_hits": 40
+      }
+    },
+    "embeddings/unique": {
+      "requests": 40,
+      "p50_ms": 6.839906499862991,
+      "p95_ms": 8.391297999878589,
+      "metrics": {
+        "io_operations": 80,
+        "io_seconds": 0.036746021997714706,
+        "embedding_misses": 40,
+        "encoder_inputs": 40,
+        "encoder_inputs_avoided": 0,
+        "ranking_executions": 40,
+        "lexical_queries": 40,
+        "semantic_queries": 40,
+        "search_calls": 40,
+        "embedding_hits": 0
+      }
+    },
+    "both/cold": {
+      "requests": 4,
+      "p50_ms": 8.327972000643058,
+      "p95_ms": 8.470930000839871,
+      "metrics": {
+        "io_operations": 16,
+        "io_seconds": 0.007222799999908602,
+        "retrieval_misses": 4,
+        "embedding_misses": 4,
+        "encoder_inputs": 4,
+        "encoder_inputs_avoided": 0,
+        "ranking_executions": 4,
+        "lexical_queries": 4,
+        "semantic_queries": 4,
+        "search_calls": 4
+      }
+    },
+    "both/warm_repeated": {
+      "requests": 40,
+      "p50_ms": 1.304015499954403,
+      "p95_ms": 1.6253189996859874,
+      "metrics": {
+        "io_operations": 40,
+        "io_seconds": 0.013157238999156107,
+        "retrieval_misses": 0,
+        "embedding_misses": 0,
+        "encoder_inputs": 0,
+        "encoder_inputs_avoided": 40,
+        "ranking_executions": 0,
+        "lexical_queries": 0,
+        "semantic_queries": 0,
+        "search_calls": 40,
+        "retrieval_hits": 40,
+        "ranking_executions_avoided": 40
+      }
+    },
+    "both/unique": {
+      "requests": 40,
+      "p50_ms": 7.856840999920678,
+      "p95_ms": 8.736245999898529,
+      "metrics": {
+        "io_operations": 160,
+        "io_seconds": 0.06510330999753933,
+        "retrieval_misses": 40,
+        "embedding_misses": 40,
+        "encoder_inputs": 40,
+        "encoder_inputs_avoided": 0,
+        "ranking_executions": 40,
+        "lexical_queries": 40,
+        "semantic_queries": 40,
+        "search_calls": 40,
+        "retrieval_hits": 0,
+        "ranking_executions_avoided": 0
+      }
+    }
+  },
+  "limits": [
+    "Tiny authored corpus; cache benefit depends on exact repeated queries.",
+    "Sequential single-process trials, fixed mode order; not a load test.",
+    "Cold four-query measurements are descriptive, not stable percentiles.",
+    "Local inference and SQL only; no generative token savings measured."
+  ]
+}

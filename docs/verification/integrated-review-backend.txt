@@ -1,0 +1,17 @@
+ Container iifeatures80-redis-1 Running 
+ Container iifeatures80-postgres-1 Recreate 
+ Container iifeatures80-postgres-1 Recreated 
+ Container iifeatures80-postgres-1 Starting 
+ Container iifeatures80-postgres-1 Started 
+ Container iifeatures80-redis-1 Waiting 
+ Container iifeatures80-postgres-1 Waiting 
+ Container iifeatures80-redis-1 Healthy 
+ Container iifeatures80-postgres-1 Healthy 
+ Container iifeatures80-verify-run-cda5e1bed4b8 Creating 
+ Container iifeatures80-verify-run-cda5e1bed4b8 Created 
+........................................................................ [ 22%]
+........................................................................ [ 44%]
+........................................................................ [ 67%]
+........................................................................ [ 89%]
+.................................                                        [100%]
+321 passed in 46.92s

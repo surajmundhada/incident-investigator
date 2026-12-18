@@ -1,0 +1,30 @@
+{
+  "attempts": [
+    {
+      "run": "first-report",
+      "source_sha256": "b30688e032f4dc4e8346b020a18645e82a9ffe89e8288fce63a868438d962509",
+      "model": "groq:qwen/qwen3.8-27b",
+      "provider_starts": 1,
+      "outcome": "provider_request_failed",
+      "http_status": 400,
+      "provider_code": null,
+      "usage": null,
+      "generated_report_completed": false
+    },
+    {
+      "run": "diagnostic-report-v2",
+      "source_sha256": "9c58744715d70722aa8d314c336b2ebd64e8065a4a4dd5a12c40c0840925e8a2",
+      "model": "groq:qwen/qwen3.8-27b",
+      "provider_starts": 1,
+      "outcome": "provider_request_failed",
+      "http_status": 400,
+      "provider_code": "tool_use_failed",
+      "usage": null,
+      "generated_report_completed": false
+    }
+  ],
+  "model_metadata_status": 200,
+  "known_model_available": true,
+  "raw_error_or_incident_bodies_included": false,
+  "new_candidate_protocol": "GROQ_QUALIFICATION_MATRIX.md"
+}

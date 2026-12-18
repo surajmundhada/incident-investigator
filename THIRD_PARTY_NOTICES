@@ -56,7 +56,8 @@ TypeScript / Playwright            Apache-2.0; https://github.com/microsoft/Type
 MCP Python SDK                    MIT; https://github.com/modelcontextprotocol/python-sdk
 Certifi                           MPL-2.0; https://github.com/certifi/python-certifi
 Lightning CSS                     MPL-2.0; https://github.com/parcel-bundler/lightningcss
-orjson                            MPL-2.0 AND (Apache-2.0 OR MIT); installed notices
+meteorjson                        MPL-2.0 AND (Apache-2.0 OR MIT); upstream package notices
+                                  retains upstream orjson notices
 
 The locked Redis server image is 7.4.12-alpine. Redis 7.4.x to 7.8.x is offered
 under RSALv2/SSPLv1. The separately installed redis-py 7.4.1 client is MIT.
@@ -79,3 +80,38 @@ data/ and are excluded from the public source tree.
 Pinned revisions/checksums: knowledge/embedding-lock.json and
 knowledge/reranker-lock.json. Model cards and upstream notices remain attached
 to the separately downloaded artifacts. No Gemini model weights are included.
+
+
+## Overview UI component sources and dependencies
+
+The Overview-only Button, Badge, Card and Input primitives are adapted from
+shadcn/ui registry component source (https://github.com/shadcn-ui/ui; MIT).
+The upstream license is retained in frontend/src/components/ui/LICENSE-shadcn.txt.
+Adaptations limit the primitives to used variants, prefix Tailwind utilities
+and apply the application's own design tokens; no Stripe code or brand assets
+are included. Registry source: https://ui.shadcn.com/r/styles/new-york-v4/
+
+Declared licenses for the pinned frontend additions:
+tailwindcss 4.3.4: MIT
+@tailwindcss/vite 4.3.4: MIT
+lucide-react 1.69.0: ISC
+class-variance-authority 0.7.1: Apache-2.0
+clsx 2.1.1: MIT
+tailwind-merge 3.7.0: MIT
+
+Dependency distributions retain their upstream notices; this does not change
+their license terms. The locally installed Lucide ISC notice covers its icons.
+
+
+Overview font: Inter, Copyright 2016 The Inter Project Authors
+(https://github.com/rsms/inter), distributed through @fontsource/inter 5.3.0.
+Font files use SIL Open Font License 1.1; the full license is retained in
+frontend/public/fonts/OFL-Inter.txt and is shipped with the frontend assets.
+The page-specific CSS font-family alias does not modify the font binaries.
+
+Security dependency update: the current optional-agent lock uses LangSmith
+0.16.12 and LangGraph SDK 0.4.17 with meteorjson 3.13.0; orjson and the
+meteorjson-orjson compatibility extra are not installed. Historical frozen
+evaluation metadata still names its original dependencies. Meteorjson
+distributions retain the upstream orjson copyright/license notices; the root
+MIT license does not relicense either serializer.

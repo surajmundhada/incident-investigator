@@ -203,7 +203,9 @@ test("register an application, upload JSONL and investigate its pinned capture",
   expect(state.uploaded()?.synthetic_example).toBe(true);
   expect(state.admitted()?.snapshot_id).toBe(snapshotId);
   expect(state.admitted()?.configuration_revision).toBe(revision);
-  expect(state.admitted()?.starts_at).toBe(state.uploaded()?.starts_at);
+  expect(state.admitted()?.starts_at).toBe(
+    Date.parse(state.uploaded()?.starts_at as string) / 1000,
+  );
   expect(state.admitted()?.service).toBe("booking-api");
 });
 
@@ -212,7 +214,7 @@ test("application onboarding fits a narrow screen", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/#applications");
   await expect(
-    page.getByRole("heading", { name: "Bring your own context." }),
+    page.getByRole("heading", { name: "Applications", exact: true }),
   ).toBeVisible();
   expect(
     await page.evaluate(
